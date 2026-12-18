@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>한결 네일 스튜디오 | 성수동 1:1 네일·속눈썹 예약</title>
+<meta name="description" content="성수동 1:1 네일 스튜디오. 젤 네일·프렌치·아트·속눈썹 펌을 예약제로 진행합니다. 예약·문의는 온라인으로 30초 만에 신청하세요. 영업시간·오시는 길·네이버 지도 안내.">
+<link rel="canonical" href="https://jinkweonjeong.github.io/smb-booking-demos/demos/salon-nail.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한결 네일 스튜디오">
+<meta property="og:title" content="한결 네일 스튜디오 | 성수동 1:1 네일·속눈썹 예약">
+<meta property="og:description" content="성수동 1:1 네일 스튜디오. 예약·문의를 남겨주시면 확인 후 바로 연락드립니다.">
+<meta property="og:url" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/salon-nail.html">
+<meta property="og:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/salon-hero.jpg">
+<meta property="og:image:width" content="864">
+<meta property="og:image:height" content="1152">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한결 네일 스튜디오 | 성수동 1:1 네일·속눈썹 예약">
+<meta name="twitter:description" content="성수동 1:1 네일 스튜디오. 예약·문의를 남겨주시면 확인 후 바로 연락드립니다.">
+<meta name="twitter:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/salon-hero.jpg">
+<meta name="theme-color" content="#8a4b3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238a4b3c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%ED%95%9C%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NailSalon","name":"한결 네일 스튜디오","description":"성수동 1:1 네일·속눈썹 스튜디오","telephone":"02-000-0000","address":{"@type":"PostalAddress","streetAddress":"서울 성동구 연무장길 00, 2층","addressLocality":"서울","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"10:00","closes":"18:00"}],"url":"https://jinkweonjeong.github.io/smb-booking-demos/demos/salon-nail.html"}
+</script>
+<!-- =====================================================================
+  데모 1 · 네일·속눈썹 숍 (예약폼 데모 3종)
+  작성: 인아2 피클 · [담당: 인아2 피클] · 샘플 매장 정보(상호·주소·전화·가격)는 모두 예시입니다.
+  폼 연결: 아래 스크립트의 FORM_ENDPOINT 에 Apps Script 웹앱 주소를 넣으면
+           실제 접수(구글시트·알림)로 바뀝니다. 비우면 데모 모드.
+===================================================================== -->
+<style>
+:root{
+  --brand:#8a4b3c; --brand-dark:#6f3a2d; --brand-soft:#f7e9e3; --accent:#c98a4b;
+  --bg:#fbf8f5; --surface:#fff; --ink:#231c18; --muted:#6f655e; --line:#eadfd8;
+  --ok:#1c7a4f; --ok-soft:#e7f4ec; --err:#b3261e;
+  --radius:18px; --shadow:0 10px 30px rgba(60,35,20,.08);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#e9e2da;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:99;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.skip-link:focus{left:12px}
+section[id],.section{scroll-margin-top:64px}
+:focus-visible{outline:3px solid rgba(138,75,60,.55);outline-offset:2px}
+.page{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 50px rgba(0,0,0,.08)}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(251,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(234,223,216,.75)}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800}
+.top-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+
+.hero{padding:26px 20px 30px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
+.hero h1{margin:16px 0 12px;font-size:32px;line-height:1.26;font-weight:800;letter-spacing:-.03em}
+.hero h1 .hl{color:var(--brand)}
+.lead{margin:0 0 20px;color:var(--muted);font-size:15.5px}
+.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--brand-soft);box-shadow:var(--shadow)}
+.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-badge{position:absolute;left:14px;bottom:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.hero-badge strong{display:block;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(138,75,60,.28)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+.section{padding:34px 20px;border-top:1px solid var(--line)}
+.section-head{margin-bottom:18px}
+.kicker{display:block;margin-bottom:2px;color:var(--brand);font-size:12px;font-weight:800;letter-spacing:.12em}
+.section h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* 디자인 갤러리 */
+.art-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.art-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.art-art{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:112px;padding-bottom:16px}
+.art-art i{display:block;width:20px;height:42px;border-radius:11px 11px 9px 9px;background:rgba(255,255,255,.72);box-shadow:inset 0 -6px 10px rgba(0,0,0,.06)}
+.art-art i:nth-child(2){height:48px;background:rgba(255,255,255,.86)}
+.art-1{background:linear-gradient(150deg,#f6ded6,#e8b7ac)}
+.art-2{background:linear-gradient(150deg,#efd9c4,#d9b48c)}
+.art-3{background:linear-gradient(150deg,#f3e6e2,#f9f5f2)}
+.art-4{background:linear-gradient(150deg,#7c4a3f,#5d342c)}
+.art-2 i{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,241,214,.75))}
+.art-3 i{background:linear-gradient(180deg,#f7ded3 55%,#fff 56%)}
+.art-4 i{background:linear-gradient(180deg,#b88273,#8f5a4c);box-shadow:none}
+.art-body{padding:12px 14px 14px}
+.art-body h3{margin:0 0 2px;font-size:15px;font-weight:800}
+.art-body p{margin:0;color:var(--muted);font-size:13px}
+
+.cards{display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;padding:18px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.card-ico{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-size:20px}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+.price-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.price-list li:last-child{border-bottom:0}
+.price-name{font-weight:800}
+.price-meta{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:500}
+.price-val{flex:0 0 auto;color:var(--brand-dark);font-weight:800;white-space:nowrap}
+.menu-note{margin:10px 2px 0;color:var(--muted);font-size:13px}
+
+.booking{background:linear-gradient(180deg,var(--bg) 0%,#f6efe9 100%)}
+.demo-note{display:block;margin:0 0 16px;padding:10px 12px;border:1px solid #f0dca8;border-radius:12px;background:#fff8e6;color:#6b5210;font-size:13px;line-height:1.55;font-weight:600}
+#bookingForm{display:grid;gap:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:14px;font-weight:800}
+.req{color:var(--brand)}
+.field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease}
+.field textarea{min-height:96px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#a89e97}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(138,75,60,.15);outline:none}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--err);background:#fffafa}
+.field-err{margin:0;color:var(--err);font-size:13px;font-weight:600}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden;opacity:0;pointer-events:none}
+.consent{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.consent.has-error{border-color:var(--err)}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:700;line-height:1.45}
+.check input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--brand)}
+.consent-detail{margin:8px 0 0 32px;color:var(--muted);font-size:13px}
+.consent-detail summary{padding:4px 0;color:var(--brand-dark);font-weight:700;cursor:pointer}
+.consent-detail p{margin:4px 0}
+.form-note{margin:0;color:var(--muted);font-size:12.5px;text-align:center}
+.form-status{margin:0;font-size:14px;font-weight:700;text-align:center}
+.form-status.is-error{color:var(--err)}
+.done{padding:26px 18px;border:1px solid #bfe3cf;border-radius:var(--radius);background:var(--ok-soft);text-align:center}
+.done-ico{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;font-size:26px;font-weight:800}
+.done h3{margin:0 0 6px;font-size:20px}
+.done p{margin:0 0 16px;color:#2c5a41;font-size:14px}
+
+.map-card{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.map-card svg{display:block;width:100%;height:auto}
+.loc-info{padding:0 2px 14px}
+.addr{margin:0 0 4px;font-size:16px;font-weight:800}
+.landmark{margin:0;color:var(--muted);font-size:14px}
+.loc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc-actions .btn:first-child{grid-column:1/-1}
+
+.hours-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.hours-list li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.hours-list li:last-child{border-bottom:0}
+.hours-list .day{font-weight:800}
+.hours-list .time{color:var(--muted);font-weight:600}
+.hours-list .closed .time{color:var(--brand)}
+.notes{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.notes li{margin:4px 0}
+
+.footer{padding:26px 20px 118px;border-top:1px solid var(--line);background:#f6f1ec;color:var(--muted);font-size:12.5px;line-height:1.7}
+.footer .biz{display:grid;gap:2px;margin:0 0 10px}
+.footer strong{color:var(--ink);font-size:14px}
+.footer .copy{margin:0 0 6px}
+.sample-note{margin:0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:12px}
+
+.cta-bar{position:fixed;left:50%;bottom:0;z-index:40;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1.35fr;gap:8px;width:100%;max-width:480px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,245,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s ease,opacity .25s ease}
+.cta-bar.is-hidden{transform:translate(-50%,110%);opacity:0;pointer-events:none}
+.cta-bar .btn{min-height:50px;padding:10px 12px}
+@media (min-width:600px){.cta-bar{display:none}.footer{padding-bottom:26px}}
+@media (max-width:359px){.hero h1{font-size:27px}.hero-cta,.loc-actions{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+
+<body data-place-query="한결 네일 스튜디오 성수동" data-place-url="" data-tel="02-000-0000">
+
+<a class="skip-link" href="#booking">예약·문의 바로가기</a>
+
+<div class="page" id="top">
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">한</span>한결 네일</a>
+    <a class="top-call" data-nav="call" href="#location">☎ 전화 문의</a>
+  </header>
+
+  <main>
+
+    <!-- 히어로 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">성수동 · 예약제 1:1 케어</p>
+      <h1 id="hero-title">손끝에서 시작되는<br><span class="hl">기분 좋은 하루</span></h1>
+      <p class="lead">한 번에 한 분만 집중하는 네일 스튜디오입니다. 원하는 디자인을 충분히 상담하고, 서두르지 않고 시술합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#booking">예약하기</a>
+        <a class="btn btn-ghost" data-nav="place" href="#location" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+      </div>
+      <div class="hero-media">
+        <img src="assets/salon-hero.jpg" alt="한결 네일 스튜디오 내부 — 창가 케어 테이블" width="864" height="1152" fetchpriority="high">
+        <div class="hero-badge"><strong>1:1 예약제</strong>하루 여섯 팀만 받습니다</div>
+      </div>
+      <ul class="chips">
+        <li>예약제 운영</li>
+        <li>속눈썹 펌 함께</li>
+        <li>건물 뒤 주차 2대</li>
+      </ul>
+    </section>
+
+    <!-- 디자인 -->
+    <section class="section" aria-labelledby="art-title">
+      <div class="section-head">
+        <span class="kicker">DESIGN</span>
+        <h2 id="art-title">많이 찾는 디자인</h2>
+        <p>사진을 가져오셔도 됩니다. 손톱 모양과 길이에 맞춰 다시 잡아드립니다.</p>
+      </div>
+      <div class="art-grid">
+        <article class="art-card">
+          <div class="art-art art-1" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="art-body"><h3>시럽 네일</h3><p>맑게 비치는 결 · 약 70분</p></div>
+        </article>
+        <article class="art-card">
+          <div class="art-art art-2" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="art-body"><h3>글리터·자개</h3><p>잔잔하게 반짝 · 약 80분</p></div>
+        </article>
+        <article class="art-card">
+          <div class="art-art art-3" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="art-body"><h3>프렌치</h3><p>깔끔한 라인 · 약 80분</p></div>
+        </article>
+        <article class="art-card">
+          <div class="art-art art-4" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="art-body"><h3>무광 컬러</h3><p>차분한 분위기 · 약 70분</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 혜택 -->
+    <section class="section" aria-labelledby="why-title">
+      <div class="section-head">
+        <span class="kicker">WHY US</span>
+        <h2 id="why-title">이런 점이 다릅니다</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">✳</div>
+          <div><h3>한 사람만, 한 시간</h3><p>예약 시간에 한 분만 응대합니다. 대기 없이 앉아서 상담부터 시작합니다.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">✦</div>
+          <div><h3>도구는 손님마다 소독</h3><p>파일·버퍼는 1회용, 기구는 손님마다 세척·소독 후 사용합니다.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">⌂</div>
+          <div><h3>영업시간 내 30분 회신</h3><p>예약·문의는 영업시간 기준 30분 안에 전화나 문자로 확인해 드립니다.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 가격 -->
+    <section class="section" aria-labelledby="menu-title">
+      <div class="section-head">
+        <span class="kicker">MENU</span>
+        <h2 id="menu-title">시술·가격</h2>
+        <p>손톱 상태와 길이에 따라 시간과 금액이 조금 달라질 수 있습니다.</p>
+      </div>
+      <ul class="price-list">
+        <li><div><span class="price-name">젤 네일 원컬러</span><span class="price-meta">약 70분 · 손톱 정리 포함</span></div><span class="price-val">45,000원</span></li>
+        <li><div><span class="price-name">프렌치·그라데이션</span><span class="price-meta">약 80분</span></div><span class="price-val">55,000원</span></li>
+        <li><div><span class="price-name">아트 (2~4손톱)</span><span class="price-meta">약 90분 · 디자인 상담 후</span></div><span class="price-val">65,000원~</span></li>
+        <li><div><span class="price-name">손톱 케어</span><span class="price-meta">약 40분 · 젤 제거 포함</span></div><span class="price-val">25,000원</span></li>
+        <li><div><span class="price-name">속눈썹 펌</span><span class="price-meta">약 50분 · 영양 코팅 포함</span></div><span class="price-val">35,000원</span></li>
+        <li><div><span class="price-name">첫 방문 세트</span><span class="price-meta">약 100분 · 케어 + 원컬러</span></div><span class="price-val">60,000원</span></li>
+      </ul>
+      <p class="menu-note">* 샘플 가격입니다. 매장의 실제 메뉴·가격으로 바꿔 사용합니다.</p>
+    </section>
+
+    <!-- 예약 폼 -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="section-head">
+        <span class="kicker">BOOKING</span>
+        <h2 id="booking-title">예약·문의</h2>
+        <p>남겨주시면 확인 후 <strong>영업시간 기준 30분 내</strong> 연락드립니다.</p>
+      </div>
+
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="field" data-field="name">
+          <label for="f-name">이름 <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
+          <p class="field-err" id="err-name" hidden>이름을 입력해 주세요.</p>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="f-phone">연락처 <span class="req">*</span></label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required>
+          <p class="field-err" id="err-phone" hidden>연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+        </div>
+
+        <div class="field" data-field="topic">
+          <label for="f-topic">시술 항목 <span class="req">*</span></label>
+          <select id="f-topic" name="topic" required>
+            <option value="">선택해 주세요</option>
+            <option value="젤 네일 원컬러">젤 네일 원컬러</option>
+            <option value="프렌치·그라데이션">프렌치·그라데이션</option>
+            <option value="아트 (2~4손톱)">아트 (2~4손톱)</option>
+            <option value="손톱 케어">손톱 케어</option>
+            <option value="속눈썹 펌">속눈썹 펌</option>
+            <option value="첫 방문 세트">첫 방문 세트</option>
+            <option value="상담 후 결정">상담 후 결정</option>
+          </select>
+          <p class="field-err" id="err-topic" hidden>시술 항목을 선택해 주세요.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-staff">담당</label>
+            <select id="f-staff" name="staff">
+              <option value="무관">무관</option>
+              <option value="원장">원장</option>
+              <option value="실장">실장</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-visit">방문</label>
+            <select id="f-visit" name="visit">
+              <option value="첫 방문">첫 방문</option>
+              <option value="재방문">재방문</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" data-field="date">
+            <label for="f-date">희망 날짜</label>
+            <input id="f-date" name="date" type="date">
+            <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="f-time">희망 시간</label>
+            <select id="f-time" name="time">
+              <option value="">선택 안 함</option>
+              <option value="10:00">오전 10:00</option>
+              <option value="11:00">오전 11:00</option>
+              <option value="12:00">낮 12:00</option>
+              <option value="13:00">오후 1:00</option>
+              <option value="14:00">오후 2:00</option>
+              <option value="15:00">오후 3:00</option>
+              <option value="16:00">오후 4:00</option>
+              <option value="17:00">오후 5:00</option>
+              <option value="18:00">오후 6:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-people">인원</label>
+          <select id="f-people" name="people">
+            <option value="1명">1명</option>
+            <option value="2명">2명 (같이 오시는 경우)</option>
+            <option value="3명 이상">3명 이상 (단체 문의)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">요청 내용</label>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1000" placeholder="원하는 디자인(사진 링크도 좋아요), 손톱 상태, 주차 문의 등을 적어 주세요."></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">웹사이트</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent" data-field="consent">
+          <label class="check" for="f-consent">
+            <input id="f-consent" name="consent" type="checkbox" required>
+            <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <details class="consent-detail">
+            <summary>수집 항목·이용 목적·보유 기간 보기</summary>
+            <p>· 수집 항목: 이름, 연락처, 시술 항목, 담당·방문 구분, 희망 날짜·시간, 인원, 요청 내용</p>
+            <p>· 이용 목적: 예약 확인 및 상담 연락</p>
+            <p>· 보유 기간: 예약·상담 완료 후 6개월 이내 파기(법령에 별도 규정이 있는 경우 제외)</p>
+            <p>· 동의를 거부할 권리가 있으며, 거부 시 예약·상담 접수가 어렵습니다.</p>
+          </details>
+          <p class="field-err" id="err-consent" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">예약 접수하기</button>
+        <p class="form-note">접수된 내용은 예약 확인 및 연락 목적으로만 사용합니다.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="done" id="formDone" hidden tabindex="-1">
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <h3>접수되었습니다</h3>
+        <p id="doneText">확인 후 30분 내 연락드리겠습니다.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="againBtn">다른 예약 남기기</button>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="section-head">
+        <span class="kicker">LOCATION</span>
+        <h2 id="location-title">찾아오시는 길</h2>
+        <p>네이버 지도에서 ‘한결 네일’로 검색하셔도 됩니다.</p>
+      </div>
+      <figure class="map-card">
+        <svg viewBox="0 0 1000 520" role="img" aria-label="한결 네일 스튜디오 약도 — 성수역 2번 출구 도보 3분">
+          <rect width="1000" height="520" fill="#f4efe9"/>
+          <rect y="196" width="1000" height="54" fill="#fff"/>
+          <rect y="196" width="1000" height="54" fill="none" stroke="#ded3c8" stroke-width="2"/>
+          <rect y="208" width="1000" height="6" fill="#f2c94c" opacity=".55"/>
+          <rect x="420" width="46" height="520" fill="#fff"/>
+          <rect x="420" width="46" height="520" fill="none" stroke="#ded3c8" stroke-width="2"/>
+          <rect x="60" y="50" width="300" height="110" rx="12" fill="#e3d7cb"/>
+          <rect x="60" y="290" width="300" height="170" rx="12" fill="#e3d7cb"/>
+          <rect x="510" y="50" width="210" height="110" rx="12" fill="#e3d7cb"/>
+          <rect x="510" y="290" width="210" height="170" rx="12" fill="#e3d7cb"/>
+          <rect x="830" y="50" width="120" height="410" rx="12" fill="#e8ddd2"/>
+          <circle cx="443" cy="225" r="17" fill="#2f6fed"/>
+          <text x="443" y="231" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="800" fill="#fff">2</text>
+          <text x="482" y="232" font-family="sans-serif" font-size="19" font-weight="700" fill="#5b5048">성수역 2번 출구</text>
+          <g transform="translate(620 262)">
+            <ellipse cx="0" cy="104" rx="34" ry="10" fill="#000" opacity=".12"/>
+            <path d="M0 96 C-12 74 -44 40 -44 2 A44 44 0 1 1 44 2 C44 40 12 74 0 96 Z" fill="#8a4b3c"/>
+            <circle cx="0" cy="2" r="17" fill="#fff"/>
+            <circle cx="0" cy="2" r="8" fill="#c98a4b"/>
+          </g>
+          <rect x="548" y="372" width="300" height="46" rx="12" fill="#fff" opacity=".95"/>
+          <text x="698" y="401" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="800" fill="#6f3a2d">한결 네일 · 2층</text>
+        </svg>
+      </figure>
+      <div class="loc-info">
+        <p class="addr">서울 성동구 연무장길 00, 2층 (성수동)</p>
+        <p class="landmark">성수역 2번 출구 도보 3분 · 건물 뒤 주차 2대</p>
+      </div>
+      <div class="loc-actions">
+        <a class="btn btn-primary" data-nav="place" href="#location" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+        <a class="btn btn-ghost" data-nav="route" href="#location" target="_blank" rel="noopener noreferrer">길찾기</a>
+        <a class="btn btn-ghost" data-nav="call" href="#location">전화하기</a>
+      </div>
+    </section>
+
+    <!-- 영업시간 -->
+    <section class="section" id="hours" aria-labelledby="hours-title">
+      <div class="section-head">
+        <span class="kicker">HOURS</span>
+        <h2 id="hours-title">영업시간</h2>
+      </div>
+      <ul class="hours-list">
+        <li><span class="day">화요일 – 금요일</span><span class="time">10:00 – 19:00</span></li>
+        <li><span class="day">토요일</span><span class="time">10:00 – 18:00</span></li>
+        <li class="closed"><span class="day">일요일 · 월요일</span><span class="time">휴무</span></li>
+      </ul>
+      <ul class="notes">
+        <li>예약제로 운영합니다. 방문 전 예약을 권장합니다.</li>
+        <li>예약 변경·취소는 하루 전까지 알려주세요. 당일 취소는 다음 예약이 어려울 수 있습니다.</li>
+        <li>10분 이상 늦으시면 시술 시간이 줄어들 수 있습니다.</li>
+        <li>주차: 건물 뒤 2대 (만차 시 인근 공영주차장 이용)</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="biz">
+      <strong>한결 네일 스튜디오</strong>
+      <span>대표 ○○○ · 사업자등록번호 000-00-00000</span>
+      <span>서울 성동구 연무장길 00, 2층 · 02-000-0000</span>
+    </div>
+    <p class="copy">© 2026 한결 네일 스튜디오</p>
+    <p class="sample-note">예약폼 데모용 샘플 페이지입니다. 상호·주소·전화·가격은 모두 예시이며, 매장 정보로 교체해 사용합니다.</p>
+  </footer>
+
+</div>
+
+<nav class="cta-bar" id="ctaBar" aria-label="바로 연락하기">
+  <a class="btn btn-ghost" data-nav="call" href="#location">전화 상담</a>
+  <a class="btn btn-primary" href="#booking">예약하기</a>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
+  var FORM_ENDPOINT = '';
+  var DEMO_LATENCY_MS = 450;
+  var STORAGE_KEY = 'smb-booking-demo-submissions';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* 1. 지도·전화 링크 */
+  var body = document.body;
+  var placeQuery = (body.getAttribute('data-place-query') || '').trim();
+  var placeUrlOverride = (body.getAttribute('data-place-url') || '').trim();
+  var tel = (body.getAttribute('data-tel') || '').replace(/[^\d+]/g, '');
+  var placeUrl = placeUrlOverride || (placeQuery ? 'https://map.naver.com/p/search/' + encodeURIComponent(placeQuery) : '');
+
+  $$('[data-nav="place"]').forEach(function (a) {
+    if (!placeUrl) return;
+    a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+  $$('[data-nav="route"]').forEach(function (a) {
+    if (!placeUrl) return;
+    a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+  $$('[data-nav="call"]').forEach(function (a) {
+    if (tel) a.href = 'tel:' + tel;
+  });
+
+  /* 2. 데모 안내 */
+  var isDemo = !FORM_ENDPOINT;
+  var demoNotice = $('#demoNotice');
+  if (isDemo && demoNotice) demoNotice.hidden = false;
+
+  /* 3. 희망 날짜 최소값 */
+  var dateInput = $('#f-date');
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  if (dateInput) dateInput.min = todayStr();
+
+  /* 4. 제출 */
+  var form = $('#bookingForm');
+  var doneBox = $('#formDone');
+  var doneText = $('#doneText');
+  var againBtn = $('#againBtn');
+  var submitBtn = $('#submitBtn');
+  var formStatus = $('#formStatus');
+  var loadedAt = Date.now();
+  var submitting = false;
+
+  function digits(v) { return String(v || '').replace(/\D/g, ''); }
+  function validPhone(v) {
+    var d = digits(v);
+    return d.length >= 9 && d.length <= 11 && /^0\d+$/.test(d);
+  }
+  function makeId() {
+    return 'sub-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+  function collect() {
+    return {
+      submissionId: makeId(),
+      name: ($('#f-name').value || '').trim(),
+      phone: ($('#f-phone').value || '').trim(),
+      topic: $('#f-topic').value || '',
+      staff: $('#f-staff').value || '',
+      visit: $('#f-visit').value || '',
+      date: ($('#f-date').value || '').trim(),
+      time: $('#f-time').value || '',
+      people: $('#f-people').value || '',
+      message: ($('#f-msg').value || '').trim(),
+      consent: $('#f-consent').checked === true,
+      website: ($('#f-website').value || '').trim(),
+      elapsedMs: Date.now() - loadedAt,
+      page: window.location.href.slice(0, 200),
+      referrer: document.referrer ? document.referrer.slice(0, 200) : ''
+    };
+  }
+
+  function setError(field, show) {
+    var wrap = $('[data-field="' + field + '"]');
+    var err = $('#err-' + field);
+    if (!wrap || !err) return;
+    wrap.classList.toggle('has-error', !!show);
+    err.hidden = !show;
+    var input = wrap.querySelector('input, select, textarea');
+    if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
+  }
+
+  function validate(data) {
+    var ok = true;
+    var first = null;
+    function check(field, valid) {
+      setError(field, !valid);
+      if (!valid) { ok = false; if (!first) first = field; }
+    }
+    check('name', data.name.length >= 1);
+    check('phone', validPhone(data.phone));
+    check('topic', data.topic !== '');
+    check('date', !data.date || data.date >= todayStr());
+    check('consent', data.consent);
+    if (first) {
+      var el = $('[data-field="' + first + '"] input, [data-field="' + first + '"] select');
+      if (el) el.focus();
+    }
+    return ok;
+  }
+
+  function saveDemo(data) {
+    try {
+      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
+    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
+  }
+
+  function send(endpoint, payload) {
+    var text = JSON.stringify(payload);
+    var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text };
+    return fetch(endpoint, Object.assign({}, opts, { redirect: 'follow' })).then(function (res) {
+      if (res.type === 'opaque') return { ok: true };
+      return res.text().then(function (t) {
+        var json = null;
+        try { json = JSON.parse(t); } catch (e) { /* JSON이 아닐 수 있음 */ }
+        if (json && json.ok === false) throw new Error(json.error || 'rejected');
+        if (!res.ok) throw new Error('http_' + res.status);
+        return json || { ok: true };
+      });
+    }, function () {
+      return fetch(endpoint, Object.assign({}, opts, { mode: 'no-cors' })).then(function () { return { ok: true }; });
+    });
+  }
+
+  function showDone(data) {
+    form.hidden = true;
+    doneBox.hidden = false;
+    doneText.textContent = isDemo
+      ? data.name + '님, 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다. (미리보기 시안이라 실제 접수·연락은 연결 후 시작됩니다.)'
+      : data.name + '님, 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다.';
+    doneBox.focus();
+    doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var data = collect();
+      formStatus.textContent = '';
+      formStatus.classList.remove('is-error');
+      ['name', 'phone', 'topic', 'date', 'consent'].forEach(function (f) { setError(f, false); });
+
+      if (!validate(data)) return;
+      if (data.website) { showDone(data); return; }
+
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '접수 중…';
+
+      var job = isDemo
+        ? new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); })
+        : send(FORM_ENDPOINT, data);
+
+      job.then(function () {
+        if (isDemo) saveDemo(data);
+        showDone(data);
+      }).catch(function () {
+        formStatus.textContent = '접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.';
+        formStatus.classList.add('is-error');
+      }).then(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '예약 접수하기';
+      });
+    });
+
+    form.addEventListener('input', function (e) {
+      var wrap = e.target.closest ? e.target.closest('[data-field]') : null;
+      if (wrap) setError(wrap.getAttribute('data-field'), false);
+    });
+  }
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      form.reset();
+      form.hidden = false;
+      doneBox.hidden = true;
+      formStatus.textContent = '';
+      if (dateInput) dateInput.min = todayStr();
+      loadedAt = Date.now();
+      var first = $('#f-name');
+      if (first) first.focus();
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* 5. 예약 폼이 보이면 하단 고정 버튼 숨김 */
+  var ctaBar = $('#ctaBar');
+  var booking = $('#booking');
+  if (ctaBar && booking && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { ctaBar.classList.toggle('is-hidden', en.isIntersecting); });
+    }, { threshold: 0.28 });
+    io.observe(booking);
+  }
+})();
+</script>
+</body>
+</html>
