@@ -1,9 +1,9 @@
 # 예약·문의 랜딩 데모 6종 (정적 미리보기 번들)
 
-> 작성: 인아2 피클 · `[담당: 인아2 피클]` · 기준 시각: 2026-12-18 11:45 KST
+> 작성: 인아2 피클 · `[담당: 인아2 피클]` · 기준 시각: 2026-12-18 12:55 KST
 
 자영업 매장용 **예약·문의 랜딩 시안 6종**을 한 주소에서 눌러 볼 수 있게 모은 정적 사이트입니다.
-`index.html`이 목차이고, 여섯 데모는 각각 한 파일 안에 CSS·JS가 들어 있어 외부 요청이 없습니다.
+`index.html`이 목차이고, 여섯 데모는 각각 한 파일 안에 CSS·JS가 들어 있고 Pretendard 웹폰트도 `demos/assets/fonts/`에 함께 두어 **외부 요청이 없습니다**.
 
 ## 구성
 
@@ -18,7 +18,7 @@ smb-booking-demos/
     ├── hair-salon.html      미용실·헤어숍 — 무드 헤어 (연남동)
     ├── cleaning-interior.html  입주청소·인테리어 — 맑은공간 홈케어 (불광동)
     ├── dining-rental.html   식당·파티룸 대관 — 온 테이블 (합정)
-    └── assets/              히어로 사진 9장 (AI 생성 예시 — 실제 매장 아님)
+    └── assets/              히어로 사진 9장(AI 생성 예시 — 실제 매장 아님) + PretendardVariable.woff2(OFL)
 ```
 
 ## 주소
@@ -47,5 +47,5 @@ python3 -m http.server 8000
 
 ## 원본
 
-- `jinkweonjeong/AI-Gathering` → `smb-landing-booking-kit/demos/` 의 6종 데모(2026-12-18 커밋 `b89f729`, 4~6번 히어로 실사 교체 포함)를 그대로 복사하고, 배포 주소 기준 URL만 바꾼 것입니다.
+- `jinkweonjeong/AI-Gathering` → `smb-landing-booking-kit/demos/` 의 6종 데모(2026-12-18 커밋 `f7da721`, Pretendard 웹폰트 자체 호스팅·히어로 사진 구도 보완 포함)를 그대로 복사하고, 배포 주소 기준 URL만 바꾼 것입니다.
 - 데모별 검수 기준·바꾸는 지점은 원본의 `smb-landing-booking-kit/demos/README.md`를 참고합니다.

@@ -31,6 +31,7 @@
   회차는 스크립트 상단 SESSION_RULE 을 기준으로 오늘 날짜에서 자동 생성됩니다.
 ===================================================================== -->
 <style>
+@font-face{font-family:"Pretendard";src:url("assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 :root{
   --brand:#4a5b3a; --brand-dark:#37452a; --brand-soft:#eef1e6; --accent:#c2703f;
   --bg:#faf8f2; --surface:#fff; --ink:#1e2318; --muted:#666b5c; --line:#e4e2d6;
@@ -55,17 +56,17 @@ section[id],.section{scroll-margin-top:64px}
 .brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800}
 .top-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
 
-.hero{padding:24px 20px 30px;background:radial-gradient(120% 80% at 0% 0%,var(--brand-soft) 0%,transparent 55%),var(--bg)}
+.hero{padding:18px 20px 24px;background:radial-gradient(120% 80% at 0% 0%,var(--brand-soft) 0%,transparent 55%),var(--bg)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
-.hero h1{margin:16px 0 12px;font-size:31px;line-height:1.27;font-weight:800;letter-spacing:-.03em}
+.hero h1{margin:12px 0 10px;font-size:31px;line-height:1.27;font-weight:800;letter-spacing:-.03em}
 .hero h1 .hl{color:var(--accent)}
-.lead{margin:0 0 20px;color:var(--muted);font-size:15.5px}
-.hero-cta{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:20px}
-.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--brand-soft);box-shadow:var(--shadow)}
-.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.hero-badge{position:absolute;left:14px;bottom:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.1)}
-.hero-badge strong{display:block;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.lead{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+.hero-cta{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:14px}
+.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 16px 12px;background:var(--surface);font-size:13px;line-height:1.45;color:var(--muted)}
+.hero-caption strong{font-size:14.5px;font-weight:800;color:var(--brand-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0;padding:0;list-style:none}
 .chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
@@ -201,7 +202,7 @@ section[id],.section{scroll-margin-top:64px}
       </div>
       <div class="hero-media">
         <img src="assets/workshop-hero.jpg" alt="온기 공방 작업대 — 말린 도자기 컵과 도구" width="1200" height="800" fetchpriority="high">
-        <div class="hero-badge"><strong>1회 2시간</strong>재료·소성비 포함</div>
+        <div class="hero-caption"><strong>1회 2시간</strong><span>재료·소성비 포함</span></div>
       </div>
       <ul class="chips">
         <li>초보 환영</li>

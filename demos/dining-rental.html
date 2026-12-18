@@ -35,6 +35,7 @@
            같은 자리 <img>의 src·alt·width·height만 바꿔 넣습니다.
 ===================================================================== -->
 <style>
+@font-face{font-family:"Pretendard";src:url("assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 :root{
   --brand:#7c2f38; --brand-dark:#5c2029; --brand-soft:#f6e6e4; --accent:#b8843c;
   --bg:#fbf7f4; --surface:#fff; --ink:#241b18; --muted:#6f6259; --line:#ecdfd7;
@@ -63,18 +64,17 @@ section[id],.section{scroll-margin-top:64px}
 .hero{position:relative;background:var(--brand-dark);color:#fff}
 .hero-media{position:relative}
 .hero-media svg,.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,10,12,.02) 0%,rgba(28,10,12,.32) 42%,rgba(28,10,12,.9) 100%)}
-.hero-copy{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.34);font-size:12.5px;font-weight:700;backdrop-filter:blur(4px)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,10,12,0) 0%,rgba(28,10,12,.1) 30%,rgba(28,10,12,.58) 60%,rgba(28,10,12,.92) 100%)}
+.hero-copy{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.34);font-size:12.5px;font-weight:700;backdrop-filter:blur(4px)}
 .hero h1{margin:0 0 8px;font-size:29px;line-height:1.28;font-weight:800;letter-spacing:-.025em;text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .hero h1 .hl{color:#f2d6a8}
-.hero .lead{margin:0;font-size:14.5px;color:rgba(255,255,255,.92)}
+.hero .lead{margin:0;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.22)}
 .hero-body{padding:20px 20px 28px;background:var(--bg)}
 .hero-cta{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
-.hero-badge{position:absolute;right:16px;top:16px;z-index:2;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.94);color:var(--brand-dark);font-size:12.5px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.16)}
-.hero-badge strong{display:block;font-size:15px;font-weight:800}
+.chips li.is-key{background:var(--brand);color:#fff}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
 .btn:active{transform:translateY(1px)}
@@ -185,7 +185,6 @@ section[id],.section{scroll-margin-top:64px}
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
         <img src="assets/dining-hero.jpg" alt="온 테이블 단체석 — 따뜻한 펜던트 조명 아래 긴 원목 테이블과 와인색 벽" width="1200" height="675" fetchpriority="high">
-        <div class="hero-badge"><strong>최대 30명</strong>단체석·파티룸</div>
         <div class="hero-copy">
           <p class="eyebrow">합정 · 단체석·파티룸 대관</p>
           <h1 id="hero-title">여덟 명도, 스무 명도<br><span class="hl">한 테이블에</span></h1>
@@ -198,6 +197,7 @@ section[id],.section{scroll-margin-top:64px}
           <a class="btn btn-ghost" href="#space">공간·요금</a>
         </div>
         <ul class="chips">
+          <li class="is-key">최대 30명 · 단체 가능</li>
           <li>단체석 3개 공간</li>
           <li>케이크·꽃 반입 가능</li>
           <li>건물 주차 4대</li>

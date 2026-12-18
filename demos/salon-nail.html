@@ -32,6 +32,7 @@
            실제 접수(구글시트·알림)로 바뀝니다. 비우면 데모 모드.
 ===================================================================== -->
 <style>
+@font-face{font-family:"Pretendard";src:url("assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 :root{
   --brand:#8a4b3c; --brand-dark:#6f3a2d; --brand-soft:#f7e9e3; --accent:#c98a4b;
   --bg:#fbf8f5; --surface:#fff; --ink:#231c18; --muted:#6f655e; --line:#eadfd8;
@@ -56,17 +57,17 @@ section[id],.section{scroll-margin-top:64px}
 .brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800}
 .top-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
 
-.hero{padding:26px 20px 30px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
+.hero{padding:22px 20px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
-.hero h1{margin:16px 0 12px;font-size:32px;line-height:1.26;font-weight:800;letter-spacing:-.03em}
+.hero h1{margin:14px 0 10px;font-size:32px;line-height:1.26;font-weight:800;letter-spacing:-.03em}
 .hero h1 .hl{color:var(--brand)}
-.lead{margin:0 0 20px;color:var(--muted);font-size:15.5px}
-.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
-.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--brand-soft);box-shadow:var(--shadow)}
-.hero-media img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.hero-badge{position:absolute;left:14px;bottom:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.1)}
-.hero-badge strong{display:block;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 16px 12px;background:var(--surface);font-size:13px;line-height:1.45;color:var(--muted)}
+.hero-caption strong{font-size:14.5px;font-weight:800;color:var(--brand-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
@@ -199,7 +200,7 @@ section[id],.section{scroll-margin-top:64px}
       </div>
       <div class="hero-media">
         <img src="assets/salon-hero.jpg" alt="한결 네일 스튜디오 내부 — 창가 케어 테이블" width="864" height="1152" fetchpriority="high">
-        <div class="hero-badge"><strong>1:1 예약제</strong>하루 여섯 팀만 받습니다</div>
+        <div class="hero-caption"><strong>1:1 예약제</strong><span>하루 여섯 팀만 받습니다</span></div>
       </div>
       <ul class="chips">
         <li>예약제 운영</li>
