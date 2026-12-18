@@ -131,6 +131,9 @@ section[id],.section{scroll-margin-top:64px}
 .done-ico{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;font-size:26px;font-weight:800}
 .done h3{margin:0 0 6px;font-size:20px}
 .done p{margin:0 0 16px;color:#2c5a41;font-size:14px}
+.done.is-pending{border-color:#e7d9a8;background:#fdf7e3}
+.done.is-pending .done-ico{background:#a47a12}
+.done.is-pending p{color:#6b5410}
 
 .map-card{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
 .map-card svg{display:block;width:100%;height:auto}
@@ -534,6 +537,10 @@ section[id],.section{scroll-margin-top:64px}
   var form = $('#bookingForm');
   var doneBox = $('#formDone');
   var doneText = $('#doneText');
+  var doneIco = doneBox ? doneBox.querySelector('.done-ico') : null;
+  var doneTitle = doneBox ? doneBox.querySelector('h3') : null;
+  var doneIcoDefault = doneIco ? doneIco.textContent : '';
+  var doneTitleDefault = doneTitle ? doneTitle.textContent : '';
   var againBtn = $('#againBtn');
   var submitBtn = $('#submitBtn');
   var formStatus = $('#formStatus');
@@ -606,29 +613,50 @@ section[id],.section{scroll-margin-top:64px}
     } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
   }
 
+  function errorText(code) {
+    switch (code) {
+      case 'daily_limit': return '오늘 예약 접수가 마감되었습니다. 매장으로 전화 문의해 주세요.';
+      case 'too_fast': return '잠시 후 다시 눌러 주세요.';
+      case 'busy': return '지금 접수가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.';
+      case 'missing_name': return '이름을 입력해 주세요.';
+      case 'invalid_phone': return '연락처를 다시 확인해 주세요.';
+      case 'consent_required': return '개인정보 수집·이용에 동의해 주세요.';
+      case 'invalid_date': return '날짜를 다시 확인해 주세요.';
+      case 'bad_request': return '입력 내용을 확인한 뒤 다시 시도해 주세요.';
+      default: return '접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.';
+    }
+  }
+
   function send(endpoint, payload) {
     var text = JSON.stringify(payload);
     var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text };
     return fetch(endpoint, Object.assign({}, opts, { redirect: 'follow' })).then(function (res) {
-      if (res.type === 'opaque') return { ok: true };
+      if (res.type === 'opaque') return { ok: true, pending: true };
       return res.text().then(function (t) {
         var json = null;
-        try { json = JSON.parse(t); } catch (e) { /* JSON이 아닐 수 있음 */ }
+        try { json = JSON.parse(t); } catch (e) { /* JSON 응답이 아닐 수 있음 */ }
         if (json && json.ok === false) throw new Error(json.error || 'rejected');
         if (!res.ok) throw new Error('http_' + res.status);
         return json || { ok: true };
       });
     }, function () {
-      return fetch(endpoint, Object.assign({}, opts, { mode: 'no-cors' })).then(function () { return { ok: true }; });
+      /* CORS·네트워크로 응답을 못 읽을 때: 같은 submissionId 로 한 번 더 보냄(서버가 중복 무시).
+         응답을 읽을 수 없으므로 완료로 단정하지 않고 '접수 확인 중'(pending)으로 표시한다. */
+      return fetch(endpoint, Object.assign({}, opts, { mode: 'no-cors' })).then(function () { return { ok: true, pending: true }; });
     });
   }
 
-  function showDone(data) {
+  function showDone(data, pending) {
     form.hidden = true;
     doneBox.hidden = false;
-    doneText.textContent = isDemo
-      ? data.name + '님, 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다. (미리보기 시안이라 실제 접수·연락은 연결 후 시작됩니다.)'
-      : data.name + '님, 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다.';
+    doneBox.classList.toggle('is-pending', !!pending);
+    if (doneIco) doneIco.textContent = pending ? '…' : doneIcoDefault;
+    if (doneTitle) doneTitle.textContent = pending ? '접수 확인 중' : doneTitleDefault;
+    doneText.textContent = pending
+      ? data.name + '님, 접수 확인 중입니다 — 매장 확정 연락을 받아야 최종 완료됩니다.'
+      : (isDemo
+        ? data.name + '님, 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다. (미리보기 시안이라 실제 접수·연락은 연결 후 시작됩니다.)'
+        : data.name + '님, 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다.');
     doneBox.focus();
     doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -654,11 +682,11 @@ section[id],.section{scroll-margin-top:64px}
         ? new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); })
         : send(FORM_ENDPOINT, data);
 
-      job.then(function () {
+      job.then(function (result) {
         if (isDemo) saveDemo(data);
-        showDone(data);
-      }).catch(function () {
-        formStatus.textContent = '접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.';
+        showDone(data, !!(result && result.pending));
+      }).catch(function (err) {
+        formStatus.textContent = errorText(err && err.message);
         formStatus.classList.add('is-error');
       }).then(function () {
         submitting = false;

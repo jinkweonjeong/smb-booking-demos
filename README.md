@@ -1,6 +1,6 @@
 # 예약·문의 랜딩 데모 6종 (정적 미리보기 번들)
 
-> 작성: 인아2 피클 · `[담당: 인아2 피클]` · 기준 시각: 2026-12-18 12:55 KST
+> 작성: 인아2 피클 · `[담당: 인아2 피클]` · 최신 반영: 2026-12-19 05:10 KST (AI-Gathering `b5ca444`, 데모 6종 최신본 + 예약폼 오류 안내·`no-cors` 확인 중 처리)
 
 자영업 매장용 **예약·문의 랜딩 시안 6종**을 한 주소에서 눌러 볼 수 있게 모은 정적 사이트입니다.
 `index.html`이 목차이고, 여섯 데모는 각각 한 파일 안에 CSS·JS가 들어 있고 Pretendard 웹폰트도 `demos/assets/fonts/`에 함께 두어 **외부 요청이 없습니다**.
@@ -26,6 +26,7 @@ smb-booking-demos/
 - 목차: `https://jinkweonjeong.github.io/smb-booking-demos/`
 - 데모: `https://jinkweonjeong.github.io/smb-booking-demos/demos/<파일>.html`
 - GitHub Pages는 이 저장소의 `main` 브랜치 `/ (root)`를 그대로 배포합니다.
+- **GitHub Pages 활성화 필요**: 2026-12-19 기준 저장소 Settings → Pages가 아직 꺼져 있어(저장소 소유자 설정 필요) 위 주소는 Pages를 켠 뒤부터 열립니다. 켜기: Settings → Pages → Source: Deploy from a branch → Branch: `main`, Folder: `/ (root)` → Save.
 - 각 데모의 `canonical`·`og:url`·`og:image`·`twitter:image`와 JSON-LD `url`은 위 주소 기준으로 맞춰 두었습니다.
   저장소 이름을 바꾸면 `demos/*.html`과 `index.html`에서 `https://jinkweonjeong.github.io/smb-booking-demos` 부분을 같은 방식으로 바꿉니다.
 
@@ -47,5 +48,5 @@ python3 -m http.server 8000
 
 ## 원본
 
-- `jinkweonjeong/AI-Gathering` → `smb-landing-booking-kit/demos/` 의 6종 데모(2026-12-18 커밋 `f7da721`, Pretendard 웹폰트 자체 호스팅·히어로 사진 구도 보완 포함)를 그대로 복사하고, 배포 주소 기준 URL만 바꾼 것입니다.
+- `jinkweonjeong/AI-Gathering` → `smb-landing-booking-kit/demos/` 의 6종 데모(2026-12-19 커밋 `b5ca444`, 라벨 `for="f-msg"`·청소 JSON-LD `HomeAndConstructionBusiness`·55평 기준 안내·예약폼 서버 거부 사유별 안내·`no-cors` 확인 중 처리 포함)를 그대로 복사하고, 배포 주소 기준 URL만 바꾼 것입니다.
 - 데모별 검수 기준·바꾸는 지점은 원본의 `smb-landing-booking-kit/demos/README.md`를 참고합니다.
