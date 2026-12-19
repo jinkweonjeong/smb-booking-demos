@@ -445,9 +445,9 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
         <p>시술을 고르면 <strong>예상 시간·금액이 자동 합산</strong>됩니다. 남겨주시면 영업시간 기준 30분 내 연락드립니다.</p>
       </div>
 
-      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 이 시안에서 입력한 내용은 서버나 브라우저에 저장되지 않습니다. 연결되면 이 안내는 사라집니다.</p>
 
-      <form id="bookingForm" novalidate>
+      <form id="bookingForm" method="post" novalidate>
         <div class="field" data-field="name">
           <label for="f-name">이름 <span class="req">*</span></label>
           <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
@@ -562,7 +562,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
             <input id="f-date" name="date" type="date">
             <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
           </div>
-          <div class="field">
+          <div class="field" data-field="time">
             <label for="f-time">희망 시작 시간</label>
             <select id="f-time" name="time">
               <option value="">선택 안 함</option>
@@ -577,6 +577,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
               <option value="18:00" data-start="1080">오후 6:00</option>
               <option value="19:00" data-start="1140">오후 7:00</option>
             </select>
+            <p class="field-err" id="err-time" hidden>선택한 날짜·시술에 맞는 시작 시간을 골라 주세요.</p>
           </div>
         </div>
         <p class="field-hint" id="timeHint">예상 소요시간을 반영해 영업 마감(20:00) 전에 끝나는 시작 시간만 고를 수 있습니다. 토요일은 18:00 마감이라 늦은 시간은 상담 후 확정합니다.</p>
@@ -769,7 +770,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
   /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
   var FORM_ENDPOINT = '';
   var DEMO_LATENCY_MS = 450;
-  var STORAGE_KEY = 'smb-booking-demo-submissions';
   var CLOSE_MIN = 20 * 60; /* 평일 마감 20:00 */
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -849,6 +849,21 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   if (dateInput) dateInput.min = todayStr();
+
+  /* 휴무(일·월) · 토요일 18:00 마감 · 평일 CLOSE_MIN(20:00) — 날짜별 마감 계산 */
+  function parseDateOnly(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+    var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (d.getFullYear() !== +p[0] || d.getMonth() !== +p[1] - 1 || d.getDate() !== +p[2]) return null;
+    return d;
+  }
+  function closeMinFor(dateStr) {
+    var d = parseDateOnly(dateStr);
+    if (!d) return CLOSE_MIN;
+    if (d.getDay() === 0 || d.getDay() === 1) return null; /* 일·월 휴무 */
+    if (d.getDay() === 6) return 18 * 60; /* 토요일 18:00 마감 */
+    return CLOSE_MIN;
+  }
 
   /* 4. 시술 카테고리 → 세부 시술 / 합산 계산 */
   var topicSelect = $('#f-topic');
@@ -949,27 +964,36 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     if (!timeSelect) return;
     var chosen = timeSelect.value;
     var chosenDisabled = false;
+    var dateStr = dateInput ? dateInput.value : '';
+    var closeMin = closeMinFor(dateStr);
+    var nw = new Date();
+    var nowMin = nw.getHours() * 60 + nw.getMinutes();
     $$('option', timeSelect).forEach(function (o, i) {
       if (i === 0) return;
       var start = Number(o.getAttribute('data-start') || 0);
       if (!o.getAttribute('data-label')) o.setAttribute('data-label', o.textContent);
       var label = o.getAttribute('data-label');
       var end = start + (est.minutes || 0);
-      var over = est.ready && est.minutes > 0 && end > CLOSE_MIN;
-      o.disabled = over;
-      o.textContent = over ? label + ' (마감 전 종료 불가)' : label;
-      if (over && chosen === o.value) chosenDisabled = true;
+      var closed = closeMin === null;
+      var over = !closed && est.ready && est.minutes > 0 && end > closeMin;
+      var past = !closed && dateStr === todayStr() && start <= nowMin;
+      var off = closed || over || past;
+      o.disabled = off;
+      o.textContent = closed ? label + ' (휴무일)' : (over ? label + ' (마감 전 종료 불가)' : (past ? label + ' (지난 시간)' : label));
+      if (off && chosen === o.value) chosenDisabled = true;
     });
     if (chosenDisabled) { timeSelect.value = ''; chosen = ''; }
     if (timeHint) {
-      if (!est.ready) {
-        timeHint.textContent = '예상 소요시간을 반영해 영업 마감(20:00) 전에 끝나는 시작 시간만 고를 수 있습니다. 토요일은 18:00 마감이라 늦은 시간은 상담 후 확정합니다.';
+      if (closeMin === null) {
+        timeHint.textContent = '선택한 날짜는 휴무일(일요일·월요일)입니다. 다른 날짜를 선택해 주세요.';
+      } else if (!est.ready) {
+        timeHint.textContent = '예상 소요시간을 반영해 영업 마감 전에 끝나는 시작 시간만 고를 수 있습니다. 토요일은 18:00 마감, 일·월은 휴무입니다.';
       } else if (chosen) {
         var opt = timeSelect.options[timeSelect.selectedIndex];
         var start = Number(opt.getAttribute('data-start') || 0);
-        timeHint.textContent = chosen + ' 시작 → 예상 ' + hm(start + est.minutes) + ' 종료 (' + est.dur + ' 소요, 영업 마감 20:00 기준).';
+        timeHint.textContent = chosen + ' 시작 → 예상 ' + hm(start + est.minutes) + ' 종료 (' + est.dur + ' 소요, 영업 마감 ' + hm(closeMin) + ' 기준).';
       } else {
-        timeHint.textContent = '예상 ' + est.dur + ' 시술입니다. 마감(20:00) 전에 끝나지 않는 시작 시간은 아래에서 고를 수 없습니다.';
+        timeHint.textContent = '예상 ' + est.dur + ' 시술입니다. 마감(' + hm(closeMin) + ') 전에 끝나지 않는 시작 시간은 아래에서 고를 수 없습니다.';
       }
     }
   }
@@ -1003,6 +1027,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
   if (hairSelect) hairSelect.addEventListener('change', updateEstimate);
   $$('#addonList input[type=checkbox]').forEach(function (el) { el.addEventListener('change', updateEstimate); });
   if (timeSelect) timeSelect.addEventListener('change', function () { updateEstimate(); });
+  if (dateInput) dateInput.addEventListener('change', function () { updateEstimate(); });
 
   /* 5. 모발·두피 현재 상태 칩 — '해당 없음'은 단독 선택 */
   $$('#stateChips input[type=checkbox]').forEach(function (el) {
@@ -1173,11 +1198,42 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       setError(field, !valid);
       if (!valid) { ok = false; if (!first) first = field; }
     }
+    var errDate = $('#err-date'), errTime = $('#err-time');
+    if (errDate) errDate.textContent = '오늘 이후 날짜를 선택해 주세요. (일·월 휴무)';
+    if (errTime) errTime.textContent = '선택한 날짜·시술에 맞는 시작 시간을 골라 주세요.';
+    var d = parseDateOnly(data.date);
+    var closed = !!d && (d.getDay() === 0 || d.getDay() === 1);
     check('name', data.name.length >= 1);
     check('phone', validPhone(data.phone));
     check('topic', data.topic !== '');
     check('detail', data.detail !== '');
-    check('date', !data.date || data.date >= todayStr());
+    check('date', !data.date || (!!d && data.date >= todayStr() && !closed));
+    if (closed && errDate) errDate.textContent = '일요일·월요일은 휴무입니다. 다른 날짜를 선택해 주세요.';
+    /* 하드 차단: 휴무일 · 영업 마감 후 종료 · 오늘 이미 지난 시간 */
+    var timeOk = true;
+    if (data.time) {
+      var opt = null;
+      if (timeSelect) Array.prototype.forEach.call(timeSelect.options, function (o) { if (o.value === data.time) opt = o; });
+      var est = computeEstimate();
+      var closeMin = d ? closeMinFor(data.date) : CLOSE_MIN;
+      var start = opt ? Number(opt.getAttribute('data-start') || 0) : NaN;
+      if (closed) {
+        timeOk = false;
+        if (errTime) errTime.textContent = '선택한 날짜는 휴무일입니다. 다른 날짜를 선택해 주세요.';
+      } else if (!opt || isNaN(start)) {
+        timeOk = false;
+      } else if (est.ready && est.minutes > 0 && start + est.minutes > closeMin) {
+        timeOk = false;
+        if (errTime) errTime.textContent = '영업 마감(' + hm(closeMin) + ') 전에 끝나지 않아 접수할 수 없습니다. 시간을 앞당겨 주세요.';
+      } else if (data.date === todayStr()) {
+        var nw = new Date();
+        if (start <= nw.getHours() * 60 + nw.getMinutes()) {
+          timeOk = false;
+          if (errTime) errTime.textContent = '이미 지난 시간입니다. 다른 시간을 선택해 주세요.';
+        }
+      }
+    }
+    check('time', timeOk);
     check('policy', data.policy);
     check('consent', data.consent);
     if (first) {
@@ -1187,13 +1243,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     return ok;
   }
 
-  function saveDemo(data) {
-    try {
-      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date, time: data.time });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
-    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
-  }
 
   function errorText(code) {
     switch (code) {
@@ -1260,7 +1309,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       window.__lastBookingPayload = data;
       formStatus.textContent = '';
       formStatus.classList.remove('is-error');
-      ['name', 'phone', 'topic', 'detail', 'date', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
+      ['name', 'phone', 'topic', 'detail', 'date', 'time', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
 
       if (!validate(data)) return;
       if (data.website) { showDone(data); return; }
@@ -1270,7 +1319,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       submitBtn.textContent = '접수 중…';
 
       submitBooking(data).then(function (result) {
-        if (isDemo) saveDemo(data);
         showDone(data, !!(result && result.pending));
       }).catch(function (err) {
         formStatus.textContent = errorText(err && err.message);

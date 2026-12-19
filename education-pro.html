@@ -623,9 +623,9 @@ section[id],.section{scroll-margin-top:64px}
         <p id="bookingLead">아래 내용을 남겨 주시면 확인 후 <strong>영업시간 기준 30분 내</strong> 연락드려 상담 일정을 안내합니다.</p>
       </div>
 
-      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 이 시안에서 입력한 내용은 서버나 브라우저에 저장되지 않습니다. 연결되면 이 안내는 사라집니다.</p>
 
-      <form id="bookingForm" novalidate>
+      <form id="bookingForm" method="post" novalidate>
         <div class="form-grid">
           <div class="field" data-field="name">
             <label for="f-name"><span id="nameLabel">신청자(학부모·본인) 이름</span> <span class="req">*</span></label>
@@ -653,7 +653,7 @@ section[id],.section{scroll-margin-top:64px}
             <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
           </div>
 
-          <div class="field">
+          <div class="field" data-field="time">
             <label for="f-time">희망 시간대 <span class="opt">(선택)</span></label>
             <select id="f-time" name="time">
               <option value="">상관없음</option>
@@ -662,6 +662,7 @@ section[id],.section{scroll-margin-top:64px}
               <option value="평일 저녁">평일 저녁 (18:00~21:00)</option>
               <option value="토요일 오전">토요일 오전 (10:00~13:00)</option>
             </select>
+            <p class="field-err" id="err-time" hidden>선택한 날짜에 가능한 시간대를 골라 주세요.</p>
           </div>
 
           <!-- 학원형 전용 필드 -->
@@ -1018,7 +1019,6 @@ section[id],.section{scroll-margin-top:64px}
   /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
   var FORM_ENDPOINT = '';
   var DEMO_LATENCY_MS = 450;
-  var STORAGE_KEY = 'smb-booking-demo-submissions';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1169,6 +1169,22 @@ section[id],.section{scroll-margin-top:64px}
   function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   var fDate = $('#f-date');
   if (fDate) fDate.min = todayStr();
+  var fTimeEdu = $('#f-time');
+  /* 하드 차단 보조: 일요일은 전체 비활성, 토요일은 평일 시간대 비활성, 평일은 토요일 시간대 비활성 */
+  function updateEduTimeOptions() {
+    if (!fTimeEdu) return;
+    var v = fDate ? fDate.value : '';
+    var wd = -1;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { var p = v.split('-'); wd = new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
+    Array.prototype.forEach.call(fTimeEdu.options, function (o) {
+      if (!o.value) return;
+      var weekdayOnly = o.value.indexOf('평일') === 0;
+      var satOnly = o.value.indexOf('토요일') === 0;
+      o.disabled = (wd === 0) || (wd === 6 && weekdayOnly) || ((wd >= 1 && wd <= 5) && satOnly);
+    });
+    if (fTimeEdu.options[fTimeEdu.selectedIndex] && fTimeEdu.options[fTimeEdu.selectedIndex].disabled) fTimeEdu.value = '';
+  }
+  if (fDate) { fDate.addEventListener('change', updateEduTimeOptions); fDate.addEventListener('input', updateEduTimeOptions); }
 
   /* ---------- 파일명 요약 ---------- */
   var fFile = $('#f-file');
@@ -1263,10 +1279,29 @@ section[id],.section{scroll-margin-top:64px}
       setError(field, !valid);
       if (!valid) { ok = false; if (!first) first = field; }
     }
+    var errDate = $('#err-date'), errTime = $('#err-time');
+    if (errDate) errDate.textContent = '오늘 이후 날짜를 선택해 주세요. (일요일·공휴일 휴무)';
+    if (errTime) errTime.textContent = '선택한 날짜에 가능한 시간대를 골라 주세요.';
+    var dateOk = true, wd = -1;
+    if (data.date) {
+      dateOk = data.date >= todayStr();
+      var dp = data.date.split('-');
+      var dd = new Date(+dp[0], +dp[1] - 1, +dp[2]);
+      if (isNaN(dd.getTime())) dateOk = false; else wd = dd.getDay();
+      if (wd === 0) { dateOk = false; if (errDate) errDate.textContent = '일요일은 휴무입니다. 다른 날짜를 선택해 주세요.'; }
+    }
     check('name', data.name.length >= 1);
     check('phone', validPhone(data.phone));
     check('topic', data.topic !== '');
-    check('date', !data.date || data.date >= todayStr());
+    check('date', dateOk);
+    /* 하드 차단: 일요일 휴무 · 토요일에 평일 시간대 · 평일에 토요일 시간대 */
+    var timeOk = true;
+    if (data.time) {
+      if (wd === 0) timeOk = false;
+      else if (wd === 6 && data.time.indexOf('평일') === 0) { timeOk = false; if (errTime) errTime.textContent = '토요일은 오전 상담만 받습니다. 토요일 오전을 선택해 주세요.'; }
+      else if (wd >= 1 && wd <= 5 && data.time.indexOf('토요일') === 0) { timeOk = false; if (errTime) errTime.textContent = '토요일 상담은 토요일 날짜를 선택해 주세요.'; }
+    }
+    check('time', timeOk);
     check('consent', data.consent === true);
     if (current === 'academy') {
       check('grade', data.grade !== '');
@@ -1282,13 +1317,6 @@ section[id],.section{scroll-margin-top:64px}
     return ok;
   }
 
-  function saveDemo(data) {
-    try {
-      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, mode: data.mode });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
-    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
-  }
 
   function errorText(code) {
     switch (code) {
@@ -1348,7 +1376,7 @@ section[id],.section{scroll-margin-top:64px}
       var data = collect();
       formStatus.textContent = '';
       formStatus.classList.remove('is-error');
-      ['name', 'phone', 'topic', 'date', 'grade', 'subject', 'field', 'confidential', 'consent'].forEach(function (f) { setError(f, false); });
+      ['name', 'phone', 'topic', 'date', 'time', 'grade', 'subject', 'field', 'confidential', 'consent'].forEach(function (f) { setError(f, false); });
 
       if (!validate(data)) return;
       if (data.website) { showDone(data); return; }
@@ -1362,7 +1390,6 @@ section[id],.section{scroll-margin-top:64px}
         : send(FORM_ENDPOINT, data);
 
       job.then(function (result) {
-        if (isDemo) saveDemo(data);
         showDone(data, !!(result && result.pending));
       }).catch(function (err) {
         formStatus.textContent = errorText(err && err.message);

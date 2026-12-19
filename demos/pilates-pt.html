@@ -487,9 +487,9 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
         <p>남겨주시면 가능한 시간과 함께 <strong>영업시간 기준 30분 내</strong> 연락드립니다.</p>
       </div>
 
-      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 이 시안에서 입력한 내용은 서버나 브라우저에 저장되지 않습니다. 연결되면 이 안내는 사라집니다.</p>
 
-      <form id="bookingForm" novalidate>
+      <form id="bookingForm" method="post" novalidate>
         <div class="field" data-field="name">
           <label for="f-name">이름 <span class="req">*</span></label>
           <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
@@ -603,6 +603,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
           <select id="f-time" name="time">
             <option value="">선택 안 함 (상담에서 조율)</option>
           </select>
+          <p class="field-err" id="err-time" hidden>선택한 회차를 확인해 주세요.</p>
           <p class="field-hint" id="timeHint">강사를 고르면 그 강사의 이번 주 수업이 표시됩니다. 잔여 자리가 0인 슬롯은 마감입니다.</p>
         </div>
 
@@ -752,7 +753,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
   /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
   var FORM_ENDPOINT = '';
   var DEMO_LATENCY_MS = 450;
-  var STORAGE_KEY = 'smb-booking-demo-submissions';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -842,13 +842,20 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
   function isoOf(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-  /* 이번 주(오늘 포함 7일 안) 같은 요일의 날짜 — 시간표 슬롯을 날짜로 바꿀 때 쓴다 */
-  function nextDateForDay(dayChar) {
+  /* 오늘 포함 다음 같은 요일 — 오늘 그 시각이 이미 지났으면 다음 주 같은 요일로 넘긴다 */
+  function nextDateForDay(dayChar, timeStr) {
     var base = new Date();
     base.setHours(0, 0, 0, 0);
-    for (var i = 0; i < 7; i++) {
+    var nw = new Date();
+    var nowMin = nw.getHours() * 60 + nw.getMinutes();
+    for (var i = 0; i < 14; i++) {
       var d = new Date(base.getTime() + i * 86400000);
-      if (DAY_CHARS[d.getDay()] === dayChar) return isoOf(d);
+      if (DAY_CHARS[d.getDay()] !== dayChar) continue;
+      if (i === 0 && timeStr) {
+        var tp = String(timeStr).split(':');
+        if (parseInt(tp[0], 10) * 60 + parseInt(tp[1], 10) <= nowMin) continue;
+      }
+      return isoOf(d);
     }
     return todayStr();
   }
@@ -954,7 +961,10 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
 
   function fillTimeOptions() {
     if (!timeSelect) return;
-    var keep = timeSelect.value;
+    var keepOpt = timeSelect.selectedIndex >= 0 ? timeSelect.options[timeSelect.selectedIndex] : null;
+    var keep = keepOpt ? keepOpt.value : '';
+    var keepDay = keepOpt ? keepOpt.getAttribute('data-day') : '';
+    var keepStaff = keepOpt ? keepOpt.getAttribute('data-staff') : '';
     var staff = staffSelect ? staffSelect.value : '무관';
     timeSelect.innerHTML = '';
     var opt0 = document.createElement('option');
@@ -973,10 +983,12 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
         timeSelect.appendChild(o);
       });
     });
-    /* 이전 선택값이 남아 있으면 유지 */
-    var found = false;
-    Array.prototype.forEach.call(timeSelect.options, function (o) { if (o.value === keep && !o.disabled) found = true; });
-    timeSelect.value = found ? keep : '';
+    /* 이전 선택과 같은 요일·시각·강사 옵션만 유지 (같은 시각의 다른 요일 옵션과 섞이지 않게) */
+    var foundIdx = -1;
+    Array.prototype.forEach.call(timeSelect.options, function (o, i) {
+      if (foundIdx < 0 && !o.disabled && o.value && o.value === keep && o.getAttribute('data-day') === keepDay && o.getAttribute('data-staff') === keepStaff) foundIdx = i;
+    });
+    timeSelect.selectedIndex = foundIdx >= 0 ? foundIdx : 0;
     updateTimeHint();
   }
 
@@ -996,8 +1008,15 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       if (staffHint) staffHint.innerHTML = '<strong>' + slot.staff + '</strong> — ' + slot.name + ' · ' + dayChar + '요일 ' + slot.time + ' (잔여 ' + slot.seat + '). 아래 희망 시간표에 이 강사의 수업만 표시됩니다.';
     }
     fillTimeOptions();
-    if (dateInput) dateInput.value = nextDateForDay(dayChar);
-    if (timeSelect) timeSelect.value = slot.time;
+    if (dateInput) dateInput.value = nextDateForDay(dayChar, slot.time);
+    if (timeSelect) {
+      /* 같은 시각이라도 누른 슬롯의 요일·강사를 정확히 골라야 기록이 다른 요일로 바뀌지 않는다 */
+      var pickIdx = -1;
+      Array.prototype.forEach.call(timeSelect.options, function (o, i) {
+        if (pickIdx < 0 && !o.disabled && o.value === slot.time && o.getAttribute('data-day') === dayChar && o.getAttribute('data-staff') === slot.staff) pickIdx = i;
+      });
+      timeSelect.selectedIndex = pickIdx >= 0 ? pickIdx : 0;
+    }
     updateTimeHint();
     var sel = $('#f-topic') || $('#booking');
     if (sel && sel.scrollIntoView) sel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1151,7 +1170,49 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     check('name', data.name.length >= 1);
     check('phone', validPhone(data.phone));
     check('topic', data.topic !== '');
-    check('date', !data.date || data.date >= todayStr());
+    var errDate = $('#err-date'), errTime = $('#err-time');
+    if (errDate) errDate.textContent = '오늘 이후 날짜를 선택해 주세요.';
+    if (errTime) errTime.textContent = '선택한 회차를 확인해 주세요.';
+    var dd = null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(data.date || '')) {
+      var dp = data.date.split('-');
+      dd = new Date(+dp[0], +dp[1] - 1, +dp[2]);
+    }
+    var dateOk = !data.date || (!!dd && data.date >= todayStr());
+    /* 하드 차단: 정원 마감(잔여 0) 슬롯 · 슬롯 요일과 희망 날짜 요일 불일치 · 오늘 이미 지난 시각 */
+    var timeOk = true;
+    if (data.time && data.slotDay) {
+      var matched = null;
+      TIMETABLE.forEach(function (day) {
+        if (day.day !== data.slotDay) return;
+        day.slots.forEach(function (s) {
+          if (matched) return;
+          if (s.time === data.time && (data.staff === '무관' || !data.staff || s.staff === data.staff)) matched = s;
+        });
+      });
+      if (!matched) {
+        timeOk = false;
+        if (errTime) errTime.textContent = '선택한 시간표 슬롯을 찾을 수 없습니다. 다시 선택해 주세요.';
+      } else if (matched.seat === 0) {
+        timeOk = false;
+        if (errTime) errTime.textContent = '선택한 슬롯은 정원이 마감되었습니다. 다른 회차를 선택해 주세요.';
+      }
+      if (timeOk && dd && DAY_CHARS[dd.getDay()] !== data.slotDay) {
+        timeOk = false;
+        if (errDate) errDate.textContent = '선택한 슬롯은 ' + data.slotDay + '요일입니다. 희망 날짜를 ' + data.slotDay + '요일로 맞춰 주세요.';
+      }
+      if (timeOk && dd && data.date === todayStr()) {
+        var tp = data.time.split(':');
+        var tmin = parseInt(tp[0], 10) * 60 + parseInt(tp[1], 10);
+        var nw = new Date();
+        if (tmin <= nw.getHours() * 60 + nw.getMinutes()) {
+          timeOk = false;
+          if (errTime) errTime.textContent = '이미 지난 시간입니다. 다른 회차를 선택해 주세요.';
+        }
+      }
+    }
+    check('date', dateOk);
+    check('time', timeOk);
     check('policy', data.policy);
     check('consent', data.consent);
     if (first) {
@@ -1161,13 +1222,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     return ok;
   }
 
-  function saveDemo(data) {
-    try {
-      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date, time: data.time });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
-    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
-  }
 
   function errorText(code) {
     switch (code) {
@@ -1235,7 +1289,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       window.__lastBookingPayload = data;
       formStatus.textContent = '';
       formStatus.classList.remove('is-error');
-      ['name', 'phone', 'topic', 'date', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
+      ['name', 'phone', 'topic', 'date', 'time', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
 
       if (!validate(data)) return;
       if (data.website) { showDone(data); return; }
@@ -1245,7 +1299,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       submitBtn.textContent = '접수 중…';
 
       submitBooking(data).then(function (result) {
-        if (isDemo) saveDemo(data);
         showDone(data, !!(result && result.pending));
       }).catch(function (err) {
         formStatus.textContent = errorText(err && err.message);

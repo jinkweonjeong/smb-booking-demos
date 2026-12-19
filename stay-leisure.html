@@ -546,9 +546,9 @@ section[id],.section{scroll-margin-top:64px}
         <p>날짜·객실·인원을 남겨 주시면 빈 객실 확인 후 <strong>영업시간 기준 30분 내</strong> 입금 안내를 드립니다.</p>
       </div>
 
-      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 이 시안에서 입력한 내용은 서버나 브라우저에 저장되지 않습니다. 연결되면 이 안내는 사라집니다.</p>
 
-      <form id="bookingForm" novalidate>
+      <form id="bookingForm" method="post" novalidate>
         <div class="form-grid">
           <div class="field" data-field="name">
             <label for="f-name">예약자 이름 <span class="req">*</span></label>
@@ -829,7 +829,6 @@ section[id],.section{scroll-margin-top:64px}
   /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
   var FORM_ENDPOINT = '';
   var DEMO_LATENCY_MS = 450;
-  var STORAGE_KEY = 'smb-booking-demo-submissions';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1220,13 +1219,6 @@ section[id],.section{scroll-margin-top:64px}
     return ok;
   }
 
-  function saveDemo(data) {
-    try {
-      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date, checkout: data.checkout });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
-    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
-  }
 
   function errorText(code) {
     switch (code) {
@@ -1297,7 +1289,6 @@ section[id],.section{scroll-margin-top:64px}
         : send(FORM_ENDPOINT, data);
 
       job.then(function (result) {
-        if (isDemo) saveDemo(data);
         showDone(data, !!(result && result.pending));
       }).catch(function (err) {
         formStatus.textContent = errorText(err && err.message);

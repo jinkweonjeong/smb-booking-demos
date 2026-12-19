@@ -417,9 +417,9 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
         <p>클래스와 회차·인원을 골라 남겨주시면 <strong>영업시간 기준 30분 내</strong> 확인 연락을 드립니다.</p>
       </div>
 
-      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 이 시안에서 입력한 내용은 서버나 브라우저에 저장되지 않습니다. 연결되면 이 안내는 사라집니다.</p>
 
-      <form id="bookingForm" novalidate>
+      <form id="bookingForm" method="post" novalidate>
         <div class="field" data-field="name">
           <label for="f-name">이름 <span class="req">*</span></label>
           <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
@@ -465,6 +465,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
               <option value="5명">5명</option>
               <option value="6명 이상 (단체·프라이빗 문의)">6명 이상 (단체·프라이빗)</option>
             </select>
+            <p class="field-err" id="err-people" hidden>선택한 회차의 잔여 자리에 맞춰 인원을 골라 주세요.</p>
             <p class="field-hint">회차 정원은 4명입니다. 인원이 많으면 단체 문의로 안내합니다.</p>
           </div>
           <div class="field" data-field="exp">
@@ -673,7 +674,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
   /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
   var FORM_ENDPOINT = '';
   var DEMO_LATENCY_MS = 450;
-  var STORAGE_KEY = 'smb-booking-demo-submissions';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1087,6 +1087,28 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     check('phone', validPhone(data.phone));
     check('topic', data.topic !== '');
     check('slot', data.slot !== '' || data.topic === '단체·프라이빗 문의');
+    /* 하드 차단: 잔여 자리보다 많은 인원 · 정원(4명) 초과 일반 회차 · 6명 이상인데 단체 문의가 아닌 경우 */
+    var errPeople = $('#err-people'), errSlot = $('#err-slot');
+    if (errPeople) errPeople.textContent = '선택한 회차의 잔여 자리에 맞춰 인원을 골라 주세요.';
+    if (errSlot) errSlot.textContent = '희망 회차를 선택해 주세요.';
+    var peopleN = parseInt(String(data.people || '').replace(/[^0-9]/g, ''), 10) || 0;
+    var isGroup = data.topic === '단체·프라이빗 문의' || String(data.people || '').indexOf('6명 이상') === 0;
+    var peopleOk = true;
+    if (isGroup) {
+      if (data.topic !== '단체·프라이빗 문의') {
+        peopleOk = false;
+        if (errPeople) errPeople.textContent = '6명 이상은 단체·프라이빗 문의로 접수해 주세요. 클래스를 ‘단체·프라이빗 문의’로 바꾸면 됩니다.';
+      }
+    } else if (picked) {
+      if (peopleN > 4) {
+        peopleOk = false;
+        if (errPeople) errPeople.textContent = '회차 정원은 4명입니다. 6명 이상은 단체·프라이빗 문의로 접수해 주세요.';
+      } else if (picked.seat > 0 && peopleN > picked.seat) {
+        peopleOk = false;
+        if (errPeople) errPeople.textContent = '선택한 회차의 잔여 자리는 ' + picked.seat + '자리입니다. 인원을 줄이거나 다른 회차를 골라 주세요.';
+      }
+    }
+    check('people', peopleOk);
     check('policy', data.policy);
     check('consent', data.consent);
     if (first) {
@@ -1096,13 +1118,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     return ok;
   }
 
-  function saveDemo(data) {
-    try {
-      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date, time: data.time });
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
-    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
-  }
 
   function errorText(code) {
     switch (code) {
@@ -1170,7 +1185,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       window.__lastBookingPayload = data;
       formStatus.textContent = '';
       formStatus.classList.remove('is-error');
-      ['name', 'phone', 'topic', 'slot', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
+      ['name', 'phone', 'topic', 'slot', 'people', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
 
       if (!validate(data)) return;
       if (data.website) { showDone(data); return; }
@@ -1180,7 +1195,6 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
       submitBtn.textContent = '접수 중…';
 
       submitBooking(data).then(function (result) {
-        if (isDemo) saveDemo(data);
         showDone(data, !!(result && result.pending));
       }).catch(function (err) {
         formStatus.textContent = errorText(err && err.message);
