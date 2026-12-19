@@ -923,6 +923,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
   var ELEVATOR = { '엘리베이터 있음': 0, '계단만 있음 (2~5층)': 20000, '계단만 있음 (6층 이상)': 40000, '1층': 0 };
   var PARKING = { '주차 가능(건물)': 0, '주차 불가(공영주차장)': 10000, '모름': 0 };
   var STUFF = { '짐 없음(빈집)': 0, '짐 일부 있음': 0, '짐 많음(이동 필요)': 30000 };
+  var ROOMS_ADD = { '원룸(방1·화장실1)': 0, '방2·화장실1': 0, '방3·화장실2': 15000, '방4 이상·화장실2': 30000, '잘 모름': 0 };
 
   /* 1. 지도·전화 링크 */
   var body = document.body;
@@ -1005,6 +1006,9 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
         mid = mid * mult;
         lines.push({ k: '오염도 ' + dirt, v: ((mult - 1) > 0 ? '+' : '') + Math.round((mult - 1) * 100) + '%' });
       }
+      var rooms = selVal('#f-rooms');
+      var rAdd = ROOMS_ADD[rooms] || 0;
+      if (rAdd) { adds += rAdd; lines.push({ k: '방·화장실 · ' + rooms, v: wonSigned(rAdd) }); }
       var states = stateChips();
       STATE_ADD.forEach(function (s) {
         if (s.price && states.indexOf(s.label) >= 0) {
@@ -1254,6 +1258,7 @@ table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:6
     if (token === 'clean' || token === 'office') {
       if (sizeSelect && sizeSelect.value) parts.push(sizeSelect.value);
       if (selVal('#f-dirt')) parts.push('오염 ' + selVal('#f-dirt'));
+      if (ROOMS_ADD[selVal('#f-rooms')]) parts.push(selVal('#f-rooms'));
       if (states.length) parts.push('상태 ' + states.join('·'));
     } else if (token === 'move') {
       parts.push('짐량 ' + selVal('#f-move-load'));
