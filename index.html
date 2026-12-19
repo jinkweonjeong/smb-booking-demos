@@ -4,148 +4,304 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>예약·문의 랜딩 데모 7종 | 업종별 라이브 시안 (v2 1차 리뉴얼)</title>
-<meta name="description" content="자영업자 예약·문의 랜딩 샘플 7종. 네일·헤어(v2), 방문 청소·이사·가전·방역(v2), 시공·수리·인테리어(v2 신규), 필라테스·공방·파티룸 대관을 눌러 바로 체험해 보세요. 모든 폼이 실제로 동작하는 미리보기입니다.">
+<title>업종별 예약폼 데모 100개 업종 · 11개 그룹 | 예약·문의 랜딩 라이브 시안 (v2)</title>
+<meta name="description" content="자영업자 예약·문의 랜딩 라이브 시안 12종. 100개 업종을 11개 그룹으로 묶고, 업종명·동의어를 검색하면 소속 그룹과 체험할 데모로 바로 연결합니다. 미용실·필라테스·공방·대관·펜션·청소·시공·학원·펫·웨딩·병의원.">
 <link rel="canonical" href="https://jinkweonjeong.github.io/smb-booking-demos/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="예약·문의 랜딩 데모 7종">
-<meta property="og:title" content="예약·문의 랜딩 데모 7종 | 업종별 라이브 시안">
-<meta property="og:description" content="네일·헤어·방문청소·이사·가전·방역·시공·수리 — 눌러서 바로 체험하는 모바일 예약폼 시안 7종.">
+<meta property="og:site_name" content="업종별 예약폼 라이브 데모 12종">
+<meta property="og:title" content="100개 업종 검색 → 11개 그룹 → 예약폼 데모 12종">
+<meta property="og:description" content="업종명·동의어를 검색하면 맞는 그룹과 라이브 데모로 바로 연결됩니다. 모든 가격·수치는 시연용 예시.">
 <meta property="og:url" content="https://jinkweonjeong.github.io/smb-booking-demos/">
 <meta property="og:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/hair-hero.jpg">
 <meta property="og:image:width" content="1152">
 <meta property="og:image:height" content="864">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="예약·문의 랜딩 데모 7종 | 업종별 라이브 시안">
-<meta name="twitter:description" content="네일·헤어·방문청소·이사·가전·방역·시공·수리 — 눌러서 바로 체험하는 모바일 예약폼 시안 7종.">
+<meta name="twitter:title" content="100개 업종 검색 → 11개 그룹 → 예약폼 데모 12종">
+<meta name="twitter:description" content="업종명·동의어를 검색하면 맞는 그룹과 라이브 데모로 바로 연결됩니다.">
 <meta name="twitter:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/hair-hero.jpg">
 <meta name="theme-color" content="#2b2724">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b2724'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%EC%98%88%3C/text%3E%3C/svg%3E">
 <!-- =====================================================================
-  예약·문의 랜딩 데모 7종 — 목차 페이지
+  예약·문의 랜딩 데모 12종 — 100개 업종 검색 허브 (v2 2차)
   작성: 인아2 피클 · [담당: 인아2 피클] · 샘플 매장 정보(상호·주소·전화·가격)는 모두 예시입니다.
   배포 주소: https://jinkweonjeong.github.io/smb-booking-demos/
-  원본: jinkweonjeong/AI-Gathering · smb-landing-booking-kit/demos/
-  외부 요청 없음(폰트·이미지 모두 로컬 파일). 7번 G7은 SVG 일러스트.
+  · 업종 → 그룹 매핑·동의어: AI-Gathering research/2026-12-19-smb-100-industries-ux-grouping.md
+  · 라이브 데모 12종 = demos/ 7종(인아2 피클) + 루트 5종(정인우 피클 G5·G8·G9·G10·G11)
+  · 외부 요청 없음(폰트·이미지 모두 로컬). 모든 가격·기간·수치는 시연용 예시.
 ===================================================================== -->
 <style>
 @font-face{font-family:"Pretendard";src:url("demos/assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
 :root{
   --brand:#2b2724; --accent:#b1774a; --bg:#f4efe9; --surface:#fff; --ink:#241e1a; --muted:#6f655d; --line:#e6dcd1;
   --radius:20px; --shadow:0 10px 30px rgba(60,45,30,.08);
+  --ok:#1c7a4f; --ok-soft:#e7f4ec;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid rgba(177,119,74,.6);outline-offset:3px}
-.page{max-width:1040px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px) 48px}
-.head{max-width:680px;margin-bottom:clamp(22px,4vw,34px)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.page{max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px) 56px}
+.head{max-width:780px;margin-bottom:clamp(18px,3vw,26px)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand);font-size:13px;font-weight:700}
-h1{margin:0 0 12px;font-size:clamp(28px,5.4vw,42px);line-height:1.22;font-weight:800;letter-spacing:-.03em}
+h1{margin:0 0 12px;font-size:clamp(28px,5.4vw,44px);line-height:1.22;font-weight:800;letter-spacing:-.03em}
 h1 .hl{color:var(--accent)}
-.lead{margin:0 0 16px;color:var(--muted);font-size:clamp(15px,2.2vw,17px)}
-.notice{margin:0;padding:11px 14px;border:1px dashed #d9b98f;border-radius:12px;background:#fff8ee;color:#6b4d2c;font-size:13.5px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin:0;padding:0;list-style:none}
+.lead{margin:0 0 14px;color:var(--muted);font-size:clamp(15px,2.2vw,17px)}
+.notice{margin:0;padding:11px 14px;border:1px dashed #d9b98f;border-radius:12px;background:#fff8ee;color:#6b4d2c;font-size:13.5px;line-height:1.55}
+.notice strong{font-weight:800}
+
+/* 검색 패널 */
+.search-panel{padding:clamp(16px,2.6vw,22px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);margin-bottom:clamp(24px,4vw,34px)}
+.search-form{position:relative;display:flex;align-items:center}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:19px;pointer-events:none}
+#industrySearch{width:100%;min-height:56px;padding:12px 48px 12px 42px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:16px;font-weight:700}
+#industrySearch::-webkit-search-cancel-button,#industrySearch::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+#industrySearch::placeholder{color:#a89e97;font-weight:500}
+#industrySearch:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(177,119,74,.2)}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:17px;font-weight:800;cursor:pointer}
+.pop-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pop-label{color:var(--muted);font-size:12.5px;font-weight:800}
+.pop-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pop-chip{min-height:44px;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer}
+.pop-chip:hover{border-color:var(--accent);color:var(--brand)}
+.pop-chip[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.search-status{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.search-status strong{color:var(--brand)}
+.results{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.result a{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-decoration:none}
+.result a:hover{border-color:var(--accent);background:#fffaf4}
+.result .r-no{display:grid;place-items:center;min-width:30px;height:30px;padding:0 5px;border-radius:9px;background:var(--brand);color:#fff;font-size:12px;font-weight:800}
+.result strong{font-size:15px;font-weight:800}
+.result mark{padding:1px 3px;border-radius:5px;background:#ffe7c2;color:inherit}
+.result .r-kw{flex:1 1 140px;min-width:0;color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result .r-go{flex:0 0 auto;color:var(--accent);font-size:13.5px;font-weight:800}
+.empty{padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
+
+/* 그룹 배지 색 */
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.b1{background:#f6e1e0;color:#8a3b3a}.b2{background:#e5e0f4;color:#4f3580}.b3{background:#e4eddb;color:#3c5528}.b4{background:#f5e3e5;color:#7c2f38}
+.b5{background:#dcebf0;color:#275366}.b6{background:#d9eeec;color:#1f6a68}.b7{background:#dfe8f2;color:#27435c}.b8{background:#f4ead6;color:#6e4f17}
+.b9{background:#fbe5d6;color:#8a4a17}.b10{background:#f0e2ea;color:#6f2f52}.b11{background:#e3ecda;color:#3e571f}
+
+.sec-head{margin:0 0 14px}
+.sec-head h2{margin:0 0 6px;font-size:clamp(22px,3.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.sec-head p{margin:0;color:var(--muted);font-size:14.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.tab{min-height:44px;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer}
+.tab .cnt{display:inline-block;margin-left:4px;color:var(--muted);font-size:12px;font-weight:700}
+.tab[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.tab[aria-pressed="true"] .cnt{color:rgba(255,255,255,.75)}
+.group-note{margin:0 0 16px;color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin:0;padding:0;list-style:none}
 .card{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(60,45,30,.14)}
-.card:active{transform:translateY(0)}
 .thumb{position:relative;background:#e9e1d8}
 .thumb img,.thumb svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.num{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.94);color:var(--brand);font-size:15px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.v2{position:absolute;right:14px;top:14px;padding:4px 9px;border-radius:999px;background:#b1774a;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.01em}
-.body{display:flex;flex-direction:column;gap:6px;flex:1;padding:18px 18px 20px}
-.tag{align-self:flex-start;padding:5px 10px;border-radius:999px;background:#f3e9df;color:#6b4d2c;font-size:12.5px;font-weight:800}
-.card h2{margin:2px 0 0;font-size:19px;font-weight:800;letter-spacing:-.02em}
-.card p{margin:0;color:var(--muted);font-size:14.5px}
+.thumb .badge{position:absolute;left:12px;top:12px;min-height:26px;padding:3px 9px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.thumb .ver{position:absolute;right:12px;top:12px;padding:3px 9px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800}
+.body{display:flex;flex-direction:column;gap:6px;flex:1;padding:16px 16px 18px}
+.kind{align-self:flex-start;padding:4px 9px;border-radius:999px;background:#f3e9df;color:#6b4d2c;font-size:12px;font-weight:800}
+.card h3{margin:2px 0 0;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.card .feat{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.tags span{padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:#fbf8f4;color:var(--brand);font-size:11.5px;font-weight:700}
 .go{margin-top:auto;padding-top:10px;color:var(--accent);font-size:14.5px;font-weight:800}
-footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+
+/* 100개 업종 인덱스 */
+.index{margin-top:clamp(30px,5vw,44px)}
+.idx-details{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.idx-details summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:14px 18px;cursor:pointer;font-size:15.5px;font-weight:800;list-style:none}
+.idx-details summary::-webkit-details-marker{display:none}
+.idx-details summary::before{content:"▸";color:var(--accent);font-size:14px}
+.idx-details[open] summary::before{content:"▾"}
+.idx-details summary .cnt{color:var(--muted);font-size:13px;font-weight:700}
+.idx-body{padding:4px 18px 20px;border-top:1px solid var(--line)}
+.idx-group{padding:16px 0 4px;border-bottom:1px dashed var(--line)}
+.idx-group:last-child{border-bottom:0}
+.idx-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.idx-head h3{margin:0;font-size:16px;font-weight:800}
+.idx-meta{color:var(--muted);font-size:12.5px;font-weight:600}
+.idx-meta a{color:var(--accent);font-weight:800;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.ind-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
+.ind-chip:hover{border-color:var(--accent);background:#fffaf4}
+.ind-chip .n{color:var(--muted);font-size:11px;font-weight:800}
+.ind-chip[aria-current="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.ind-chip[aria-current="true"] .n{color:rgba(255,255,255,.75)}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer p{margin:0 0 6px}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
+
 <body>
 <main class="page">
   <header class="head">
-    <p class="eyebrow">예약·문의 랜딩 샘플 · 7종 (v2 1차 리뉴얼)</p>
-    <h1>눌러서 체험하는<br><span class="hl">업종별 예약폼 7종</span></h1>
-    <p class="lead">카드를 누르면 모바일 시안이 열립니다. 예약 버튼·입력칸·예상 시간·금액 자동 합산·가견적 계산·조건부 입력칸·완료 화면까지 모두 실제로 동작합니다.</p>
-    <p class="notice">미리보기 안내 — 상호·주소·전화·가격은 모두 예시이고, 접수 내용은 저장되지 않습니다. <strong>v2</strong> 표시는 2026-12-19 1차 리뉴얼(G1 뷰티 · G6 방문 청소·이사·방역 · G7 시공·수리 신규)입니다.</p>
+    <p class="eyebrow">예약·문의 랜딩 라이브 시안 · 12개 데모 · 11개 그룹 · 100개 업종</p>
+    <h1>사장님 업종을 검색하면<br><span class="hl">맞는 예약폼 데모</span>가 바로 열립니다</h1>
+    <p class="lead">100개 업종을 11개 그룹으로 묶었습니다. 업종명이나 동의어(예: 에어컨 청소, 속눈썹, 주문제작 케이크, 세무사, 애견미용, 한의원, 캠핑장)를 치면 소속 그룹과 체험할 데모로 연결됩니다.</p>
+    <p class="notice">안내 — <strong>모든 가격·기간·수치는 시연용 예시</strong>입니다. 상호·주소·전화·가격은 실제 매장 정보가 아니며, 예약 폼의 접수 내용은 저장·전송되지 않습니다.</p>
   </header>
 
-  <ul class="grid">
+  <section class="search-panel" aria-labelledby="search-title">
+    <h2 class="sr-only" id="search-title">업종 검색</h2>
+    <form id="searchForm" role="search" class="search-form" autocomplete="off">
+      <label class="sr-only" for="industrySearch">업종 검색</label>
+      <span class="search-ico" aria-hidden="true">⌕</span>
+      <input id="industrySearch" type="search" inputmode="search" enterkeyhint="search" placeholder="업종·동의어 검색 — 예: 에어컨 청소, 속눈썹, 세무사" autocomplete="off" aria-controls="searchResults" aria-describedby="searchStatus">
+      <button type="button" class="search-clear" id="searchClear" hidden aria-label="검색어 지우기">✕</button>
+    </form>
+    <div class="pop-row">
+      <span class="pop-label">인기 검색</span>
+      <div class="pop-chips" id="popularChips" role="group" aria-label="인기 검색어"><button type="button" class="pop-chip" data-q="미용실">미용실</button><button type="button" class="pop-chip" data-q="입주청소">입주청소</button><button type="button" class="pop-chip" data-q="누수·수리">누수·수리</button><button type="button" class="pop-chip" data-q="필라테스">필라테스</button><button type="button" class="pop-chip" data-q="공방">공방</button><button type="button" class="pop-chip" data-q="세무·변호사">세무·변호사</button><button type="button" class="pop-chip" data-q="애견호텔">애견호텔</button><button type="button" class="pop-chip" data-q="케이크">케이크</button><button type="button" class="pop-chip" data-q="한의원">한의원</button><button type="button" class="pop-chip" data-q="펜션">펜션</button></div>
+    </div>
+    <p class="search-status" id="searchStatus" role="status" aria-live="polite">100개 업종 중 검색어를 입력하면 바로 매칭합니다.</p>
+    <ul class="results" id="searchResults" hidden></ul>
+  </section>
+
+  <section class="groups" aria-labelledby="demo-title">
+    <div class="sec-head">
+      <h2 id="demo-title">11개 그룹 · 라이브 데모 12종</h2>
+      <p>그룹을 누르면 해당 그룹의 데모와 업종만 볼 수 있습니다. 카드를 누르면 모바일 데모가 열립니다.</p>
+    </div>
+    <div class="tabs" id="groupTabs" role="group" aria-label="그룹 필터">
+    <button type="button" class="tab" data-group="all" aria-pressed="true">전체 11그룹 <span class="cnt">12</span></button>
+    <button type="button" class="tab" data-group="G1" aria-pressed="false">G1 뷰티 <span class="cnt">2</span></button>
+    <button type="button" class="tab" data-group="G2" aria-pressed="false">G2 운동·레슨 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G3" aria-pressed="false">G3 클래스·공방 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G4" aria-pressed="false">G4 식음·대관 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G5" aria-pressed="false">G5 숙박·레저 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G6" aria-pressed="false">G6 청소·이사 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G7" aria-pressed="false">G7 시공·수리 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G8" aria-pressed="false">G8 교육·전문직 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G9" aria-pressed="false">G9 펫·돌봄 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G10" aria-pressed="false">G10 웨딩·주문제작 <span class="cnt">1</span></button>
+    <button type="button" class="tab" data-group="G11" aria-pressed="false">G11 병의원 <span class="cnt">1</span></button>
+    </div>
+    <p class="group-note" id="groupStatus" aria-live="polite"></p>
+    <ul class="grid" id="demoGrid">
     <li>
-      <a class="card" href="demos/salon-nail.html">
-        <div class="thumb"><img src="demos/assets/salon-hero.jpg" alt="한결 네일 스튜디오 시안 미리보기 — 창가 케어 테이블" width="864" height="1152" loading="lazy"><span class="num">1</span><span class="v2">v2 · G1</span></div>
-        <div class="body">
-          <span class="tag">G1 뷰티 · 네일·속눈썹 숍</span>
-          <h2>한결 네일 스튜디오</h2>
-          <p>시술·손톱 상태(젤 제거·연장)를 고르면 예상 시간·금액이 자동 합산</p>
-          <span class="go">데모 열기 →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="demos/pilates-pt.html">
-        <div class="thumb"><img src="demos/assets/pilates-hero.jpg" alt="바름 필라테스 시안 미리보기 — 창가 리포머" width="1200" height="676" loading="lazy"><span class="num">2</span></div>
-        <div class="body">
-          <span class="tag">필라테스·PT</span>
-          <h2>바름 필라테스</h2>
-          <p>요일별 시간표에서 잔여 자리를 보고 체험 수업 신청</p>
-          <span class="go">데모 열기 →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="demos/workshop-class.html">
-        <div class="thumb"><img src="demos/assets/workshop-hero.jpg" alt="온기 공방 시안 미리보기 — 도자기 원데이 클래스 작업대" width="1200" height="800" loading="lazy"><span class="num">3</span></div>
-        <div class="body">
-          <span class="tag">공방·원데이 클래스</span>
-          <h2>온기 공방</h2>
-          <p>날짜별 회차를 자동으로 만들어 회차·인원 선택</p>
-          <span class="go">데모 열기 →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="demos/hair-salon.html">
-        <div class="thumb"><img src="demos/assets/hair-hero.jpg" alt="무드 헤어 시안 미리보기 — 원형 거울과 스타일링 체어" width="1152" height="864" loading="lazy"><span class="num">4</span><span class="v2">v2 · G1</span></div>
-        <div class="body">
-          <span class="tag">G1 뷰티 · 미용실·헤어숍</span>
-          <h2>무드 헤어</h2>
-          <p>기장·옵션까지 예상 소요시간·금액 합산, 마감 전 종료 시간대 계산</p>
-          <span class="go">데모 열기 →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="demos/cleaning-interior.html">
-        <div class="thumb"><img src="demos/assets/cleaning-hero.jpg" alt="맑은공간 홈케어 시안 미리보기 — 청소를 마친 밝은 거실" width="1152" height="864" loading="lazy"><span class="num">5</span><span class="v2">v2 · G6</span></div>
-        <div class="body">
-          <span class="tag">G6 · 방문 청소·이사·가전·방역</span>
-          <h2>맑은공간 홈케어</h2>
-          <p>기본 포함·별도 추가비 공개, 서비스 유형 전환 조건부 가견적 계산기</p>
-          <span class="go">데모 열기 →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="demos/dining-rental.html">
-        <div class="thumb"><img src="demos/assets/dining-hero.jpg" alt="온 테이블 시안 미리보기 — 따뜻한 조명의 단체석" width="1200" height="675" loading="lazy"><span class="num">6</span></div>
-        <div class="body">
-          <span class="tag">식당·파티룸 대관</span>
-          <h2>온 테이블</h2>
-          <p>인원과 목적에 맞는 공간·정원·이용 기준 안내</p>
-          <span class="go">데모 열기 →</span>
-        </div>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="demos/renovation-repair.html">
+      <a class="card" data-group="G1" href="demos/hair-salon.html">
         <div class="thumb">
-          <svg viewBox="0 0 800 600" role="img" aria-label="바른시공 시안 미리보기 — 시공·수리 예시 일러스트">
+          <img src="demos/assets/hair-hero.jpg" alt="무드 헤어 데모 미리보기 — 원형 거울과 스타일링 체어" width="864" height="576" loading="lazy">
+          <span class="badge b1">G1</span>
+          <span class="ver">v2</span>
+        </div>
+        <div class="body">
+          <span class="kind">G1 뷰티 시술 예약형 · 미용실·헤어숍</span>
+          <h3>무드 헤어</h3>
+          <p class="feat">시술·기장·옵션을 고르면 예상 소요시간·금액 자동 합산 — 마감 전에 끝나는 시작 시간만 고를 수 있음</p>
+          <div class="tags"><span>미용실</span><span>헤어샵</span><span>커트·펌·염색</span><span>바버샵</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G1" href="demos/salon-nail.html">
+        <div class="thumb">
+          <img src="demos/assets/salon-hero.jpg" alt="한결 네일 스튜디오 데모 미리보기 — 창가 케어 테이블" width="864" height="576" loading="lazy">
+          <span class="badge b1">G1</span>
+          <span class="ver">v2</span>
+        </div>
+        <div class="body">
+          <span class="kind">G1 뷰티 시술 예약형 · 네일·속눈썹 숍</span>
+          <h3>한결 네일 스튜디오</h3>
+          <p class="feat">손톱 상태(타샵 젤·연장·손상) 칩 + 젤 제거 옵션 → 소요시간·금액 자동 합산, 스타일 갤러리</p>
+          <div class="tags"><span>네일숍</span><span>속눈썹 연장·펌</span><span>젤네일</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G2" href="demos/pilates-pt.html">
+        <div class="thumb">
+          <img src="demos/assets/pilates-hero.jpg" alt="바름 필라테스 데모 미리보기 — 창가 리포머 4대" width="864" height="576" loading="lazy">
+          <span class="badge b2">G2</span>
+          <span class="ver">v2</span>
+        </div>
+        <div class="body">
+          <span class="kind">G2 운동·레슨 예약형 · 필라테스·PT·요가</span>
+          <h3>바름 필라테스</h3>
+          <p class="feat">이번 주 시간표·강사별 잔여 자리, 체험 1회 vs 정규 등록 구분, 목적·운동 경험·부상 이력 체크, 수강권·환불·휴강 규정</p>
+          <div class="tags"><span>필라테스 스튜디오</span><span>PT 짐</span><span>요가원</span><span>헬스클럽</span><span>태권도·합기도</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G3" href="demos/workshop-class.html">
+        <div class="thumb">
+          <img src="demos/assets/workshop-hero.jpg" alt="온기 공방 데모 미리보기 — 도자기 작업대" width="864" height="576" loading="lazy">
+          <span class="badge b3">G3</span>
+          <span class="ver">v2</span>
+        </div>
+        <div class="body">
+          <span class="kind">G3 원데이 클래스·공방 회차형 · 원데이 클래스·공방</span>
+          <h3>온기 공방</h3>
+          <p class="feat">회차별 잔여석 칩(마감 회차는 대기 신청 전환), 난이도·완성품·재료비 포함 표시, 6인+ 단체·프라이빗 안내, 수령 방식 선택</p>
+          <div class="tags"><span>도자기 공방</span><span>베이킹 클래스</span><span>캔들·석고공방</span><span>가죽공예</span><span>미술 드로잉</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G4" href="demos/dining-rental.html">
+        <div class="thumb">
+          <img src="demos/assets/dining-hero.jpg" alt="온 테이블 데모 미리보기 — 단체석" width="864" height="576" loading="lazy">
+          <span class="badge b4">G4</span>
+          <span class="ver">v2</span>
+        </div>
+        <div class="body">
+          <span class="kind">G4 식음·공간 대관형 · 식음·공간 대관</span>
+          <h3>온 테이블</h3>
+          <p class="feat">룸·이용 시작~종료 시간·인원·메뉴 선택 → 대관료+최소 주문+옵션+봉사료 예상 총액·계약금 20% 실시간 계산</p>
+          <div class="tags"><span>단체석 음식점</span><span>파티룸 대관</span><span>스터디룸·회의실</span><span>연습실 대관</span><span>촬영 스튜디오</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G5" href="stay-leisure.html">
+        <div class="thumb">
+          <img src="demos/assets/dining-hero.jpg" alt="물결재 독채펜션 데모 미리보기" width="864" height="576" loading="lazy">
+          <span class="badge b5">G5</span>
+          <span class="ver">신규</span>
+        </div>
+        <div class="body">
+          <span class="kind">G5 숙박·레저 예약형 · 숙박·레저</span>
+          <h3>물결재 독채펜션</h3>
+          <p class="feat">날짜·박수 선택 → 빈 객실·예상 요금 실시간 계산, 반려동물·바비큐·조식 옵션, 환불 규정 동의</p>
+          <div class="tags"><span>펜션·독채</span><span>글램핑·캠핑장</span><span>게스트하우스</span><span>카라반</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G6" href="demos/cleaning-interior.html">
+        <div class="thumb">
+          <img src="demos/assets/cleaning-hero.jpg" alt="맑은공간 홈케어 데모 미리보기 — 청소를 마친 거실" width="864" height="576" loading="lazy">
+          <span class="badge b6">G6</span>
+          <span class="ver">v2</span>
+        </div>
+        <div class="body">
+          <span class="kind">G6 방문 청소·이사·방역 견적형 · 방문 청소·이사·가전·방역</span>
+          <h3>맑은공간 홈케어</h3>
+          <p class="feat">서비스 전환 조건부 가견적 계산기(평수·오염도·방·화장실), 기본 포함/별도 추가비 항목 공개, 현장 사진 미리보기</p>
+          <div class="tags"><span>입주·이사 청소</span><span>가전제품 청소</span><span>방역·해충</span><span>가정이사</span><span>용달·화물</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G7" href="demos/renovation-repair.html">
+        <div class="thumb">
+          <svg viewBox="0 0 800 600" role="img" aria-label="바른시공 데모 미리보기 — 시공·수리 예시 일러스트">
             <rect width="800" height="600" fill="#e9eef4"/>
             <rect x="70" y="60" width="660" height="410" rx="16" fill="#ffffff"/>
             <rect x="70" y="60" width="230" height="410" rx="16" fill="#cfc7ba"/>
@@ -158,22 +314,432 @@ footer p{margin:0 0 6px}
             <g transform="translate(120 392)"><rect x="0" y="20" width="150" height="72" rx="10" fill="#27435c"/><rect x="0" y="20" width="150" height="16" rx="8" fill="#3a5a77"/><circle cx="112" cy="58" r="12" fill="#d0792a"/></g>
             <rect x="0" y="500" width="800" height="100" fill="#dfe6ee"/>
           </svg>
-          <span class="num">7</span><span class="v2">v2 · G7 신규</span>
+          <span class="badge b7">G7</span>
+          <span class="ver">v2 신규</span>
         </div>
         <div class="body">
-          <span class="tag">G7 · 시공·수리·인테리어</span>
-          <h2>바른시공</h2>
-          <p>부위·증상·현장 사진으로 30초 상담 — 예상 기간·가격대, 비포·애프터 사례</p>
+          <span class="kind">G7 시공·수리·인테리어 현장견적형 · 시공·수리·인테리어</span>
+          <h3>바른시공</h3>
+          <p class="feat">부위·증상·현장 사진으로 30초 상담 — 유형별 예상 기간·가격대, 비포·애프터 사례, 자재·하자보증 비교</p>
+          <div class="tags"><span>도배·장판</span><span>욕실 리모델링</span><span>누수·방수</span><span>수도·보일러</span><span>도어락·창호</span></div>
           <span class="go">데모 열기 →</span>
         </div>
       </a>
     </li>
-  </ul>
+    <li>
+      <a class="card" data-group="G8" href="education-pro.html">
+        <div class="thumb">
+          <img src="demos/assets/workshop-hero.jpg" alt="한빛 입시·보습학원·세무·법률·노무 데모 미리보기" width="864" height="576" loading="lazy">
+          <span class="badge b8">G8</span>
+          <span class="ver">신규</span>
+        </div>
+        <div class="body">
+          <span class="kind">G8 교육·학원·상담·전문직 신청형 · 교육·학원·상담·전문직</span>
+          <h3>한빛 입시·보습학원 / 한빛 세무·법률·노무</h3>
+          <p class="feat">학원 상담·레벨테스트 ↔ 세무·법률·노무 전문직 상담을 한 페이지에서 전환, 커리큘럼·수강료·비밀 유지 안내</p>
+          <div class="tags"><span>보습학원</span><span>어학원</span><span>음악 레슨</span><span>심리상담</span><span>세무사</span><span>변호사·노무사</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G9" href="pet-care.html">
+        <div class="thumb">
+          <img src="demos/assets/salon-hero.jpg" alt="포롱 케어 데모 미리보기" width="864" height="576" loading="lazy">
+          <span class="badge b9">G9</span>
+          <span class="ver">신규</span>
+        </div>
+        <div class="body">
+          <span class="kind">G9 펫·돌봄 예약형 · 펫·돌봄</span>
+          <h3>포롱 케어</h3>
+          <p class="feat">반려동물 정보 3가지만 넣으면 예약 — 미용·호텔·유치원·시터·동물병원, 이용 조건·안전·사고 보상 안내</p>
+          <div class="tags"><span>반려동물 미용실</span><span>펫 호텔·유치원</span><span>펫 시터</span><span>동물병원</span><span>아동 돌봄·간병</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G10" href="wedding-custom.html">
+        <div class="thumb">
+          <img src="demos/assets/hair-hero.jpg" alt="하루결 스튜디오 데모 미리보기" width="864" height="576" loading="lazy">
+          <span class="badge b10">G10</span>
+          <span class="ver">신규</span>
+        </div>
+        <div class="body">
+          <span class="kind">G10 웨딩·이벤트·촬영·주문제작 · 웨딩·이벤트·촬영·주문제작</span>
+          <h3>하루결 스튜디오</h3>
+          <p class="feat">예약 가능 날짜 확인 → 패키지·예약금·취소 규정, 웨딩 스냅·헤어·부케·맞춤 케이크까지 한 흐름</p>
+          <div class="tags"><span>웨딩 스냅</span><span>웨딩 헤어·메이크업</span><span>꽃다발·꽃바구니</span><span>맞춤 케이크</span><span>청첩장</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" data-group="G11" href="clinic-health.html">
+        <div class="thumb">
+          <img src="demos/assets/pilates-hero.jpg" alt="늘봄의원 데모 미리보기" width="864" height="576" loading="lazy">
+          <span class="badge b11">G11</span>
+          <span class="ver">신규</span>
+        </div>
+        <div class="body">
+          <span class="kind">G11 병의원·건강 예약형 · 병의원·건강</span>
+          <h3>늘봄의원</h3>
+          <p class="feat">진료과·의사·초진/재진 선택 → 오늘·내일 빈 시간 확인, 비급여 진료비 사전 안내, 민감정보 별도 동의</p>
+          <div class="tags"><span>한의원</span><span>치과의원</span><span>피부과·비뇨기과</span><span>내과·소아과</span><span>안과·이비인후과</span><span>정신건강의학과</span></div>
+          <span class="go">데모 열기 →</span>
+        </div>
+      </a>
+    </li>
+    </ul>
+  </section>
+
+  <section class="index" id="industries" aria-labelledby="idx-title">
+    <div class="sec-head">
+      <h2 id="idx-title">100개 업종 전체 인덱스</h2>
+      <p>업종을 누르면 소속 그룹의 데모로 바로 이동합니다. 100개 업종 · 11개 그룹(중복 0).</p>
+    </div>
+    <details class="idx-details" id="idxDetails" open>
+      <summary>G1~G11 100개 업종 목록 <span class="cnt" id="idxCount">(100개)</span></summary>
+      <div class="idx-body" id="idxGroups">
+    <div class="idx-group" data-group="G1">
+      <div class="idx-head">
+        <span class="badge b1">G1</span>
+        <h3>뷰티 시술 예약형</h3>
+        <span class="idx-meta">11개 업종 · 대표 데모 <a href="demos/hair-salon.html">무드 헤어 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G1" data-no="1" href="demos/hair-salon.html"><span class="n">1</span>미용실(커트·펌·염색)</a><a class="ind-chip" data-group="G1" data-no="2" href="demos/hair-salon.html"><span class="n">2</span>바버샵(남성 이발)</a><a class="ind-chip" data-group="G1" data-no="3" href="demos/salon-nail.html"><span class="n">3</span>네일숍</a><a class="ind-chip" data-group="G1" data-no="4" href="demos/salon-nail.html"><span class="n">4</span>속눈썹 연장·펌 숍</a><a class="ind-chip" data-group="G1" data-no="5" href="demos/hair-salon.html"><span class="n">5</span>피부관리실(에스테틱)</a><a class="ind-chip" data-group="G1" data-no="6" href="demos/hair-salon.html"><span class="n">6</span>왁싱숍</a><a class="ind-chip" data-group="G1" data-no="7" href="demos/hair-salon.html"><span class="n">7</span>두피·모발 관리센터</a><a class="ind-chip" data-group="G1" data-no="8" href="demos/hair-salon.html"><span class="n">8</span>탈모 관리센터</a><a class="ind-chip" data-group="G1" data-no="9" href="demos/hair-salon.html"><span class="n">9</span>얼굴 경락 관리숍</a><a class="ind-chip" data-group="G1" data-no="10" href="demos/hair-salon.html"><span class="n">10</span>반영구 메이크업 숍</a><a class="ind-chip" data-group="G1" data-no="11" href="demos/hair-salon.html"><span class="n">11</span>퍼스널컬러·이미지메이킹 스튜디오</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G2">
+      <div class="idx-head">
+        <span class="badge b2">G2</span>
+        <h3>운동·레슨 예약형</h3>
+        <span class="idx-meta">11개 업종 · 대표 데모 <a href="demos/pilates-pt.html">바름 필라테스 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G2" data-no="12" href="demos/pilates-pt.html"><span class="n">12</span>필라테스 스튜디오</a><a class="ind-chip" data-group="G2" data-no="13" href="demos/pilates-pt.html"><span class="n">13</span>퍼스널트레이닝(PT) 짐</a><a class="ind-chip" data-group="G2" data-no="14" href="demos/pilates-pt.html"><span class="n">14</span>요가원</a><a class="ind-chip" data-group="G2" data-no="15" href="demos/pilates-pt.html"><span class="n">15</span>크로스핏 박스</a><a class="ind-chip" data-group="G2" data-no="16" href="demos/pilates-pt.html"><span class="n">16</span>헬스클럽(GX·자유운동)</a><a class="ind-chip" data-group="G2" data-no="17" href="demos/pilates-pt.html"><span class="n">17</span>실내 스크린골프 연습장</a><a class="ind-chip" data-group="G2" data-no="18" href="demos/pilates-pt.html"><span class="n">18</span>골프 레슨(실외 연습장·필드)</a><a class="ind-chip" data-group="G2" data-no="19" href="demos/pilates-pt.html"><span class="n">19</span>테니스·스쿼시 레슨장</a><a class="ind-chip" data-group="G2" data-no="20" href="demos/pilates-pt.html"><span class="n">20</span>수영 교습장</a><a class="ind-chip" data-group="G2" data-no="21" href="demos/pilates-pt.html"><span class="n">21</span>복싱·주짓수·킥복싱 체육관</a><a class="ind-chip" data-group="G2" data-no="22" href="demos/pilates-pt.html"><span class="n">22</span>태권도·합기도 도장</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G3">
+      <div class="idx-head">
+        <span class="badge b3">G3</span>
+        <h3>원데이 클래스·공방 회차형</h3>
+        <span class="idx-meta">9개 업종 · 대표 데모 <a href="demos/workshop-class.html">온기 공방 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G3" data-no="23" href="demos/workshop-class.html"><span class="n">23</span>도자기 공방</a><a class="ind-chip" data-group="G3" data-no="24" href="demos/workshop-class.html"><span class="n">24</span>베이킹 클래스</a><a class="ind-chip" data-group="G3" data-no="25" href="demos/workshop-class.html"><span class="n">25</span>플라워·꽃꽂이 클래스</a><a class="ind-chip" data-group="G3" data-no="26" href="demos/workshop-class.html"><span class="n">26</span>캔들·석고공예 공방</a><a class="ind-chip" data-group="G3" data-no="27" href="demos/workshop-class.html"><span class="n">27</span>가죽공예 공방</a><a class="ind-chip" data-group="G3" data-no="28" href="demos/workshop-class.html"><span class="n">28</span>향수·디퓨저 공방</a><a class="ind-chip" data-group="G3" data-no="29" href="demos/workshop-class.html"><span class="n">29</span>라탄·매듭공예 공방</a><a class="ind-chip" data-group="G3" data-no="30" href="demos/workshop-class.html"><span class="n">30</span>레진아트 공방</a><a class="ind-chip" data-group="G3" data-no="31" href="demos/workshop-class.html"><span class="n">31</span>미술 드로잉·페인팅 클래스</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G4">
+      <div class="idx-head">
+        <span class="badge b4">G4</span>
+        <h3>식음·공간 대관형</h3>
+        <span class="idx-meta">8개 업종 · 대표 데모 <a href="demos/dining-rental.html">온 테이블 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G4" data-no="32" href="demos/dining-rental.html"><span class="n">32</span>단체석 음식점(고깃집·한식당)</a><a class="ind-chip" data-group="G4" data-no="33" href="demos/dining-rental.html"><span class="n">33</span>코스요리 레스토랑</a><a class="ind-chip" data-group="G4" data-no="34" href="demos/dining-rental.html"><span class="n">34</span>파티룸 대관</a><a class="ind-chip" data-group="G4" data-no="35" href="demos/dining-rental.html"><span class="n">35</span>스터디룸·회의실 대관</a><a class="ind-chip" data-group="G4" data-no="36" href="demos/dining-rental.html"><span class="n">36</span>음악 연습실 대관</a><a class="ind-chip" data-group="G4" data-no="37" href="demos/dining-rental.html"><span class="n">37</span>촬영 스튜디오 대관</a><a class="ind-chip" data-group="G4" data-no="38" href="demos/dining-rental.html"><span class="n">38</span>소극장·공연장 대관</a><a class="ind-chip" data-group="G4" data-no="39" href="demos/dining-rental.html"><span class="n">39</span>베이커리 카페 대관</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G5">
+      <div class="idx-head">
+        <span class="badge b5">G5</span>
+        <h3>숙박·레저 예약형</h3>
+        <span class="idx-meta">5개 업종 · 대표 데모 <a href="stay-leisure.html">물결재 독채펜션 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G5" data-no="40" href="stay-leisure.html"><span class="n">40</span>펜션·독채 숙소</a><a class="ind-chip" data-group="G5" data-no="41" href="stay-leisure.html"><span class="n">41</span>글램핑·캠핑장</a><a class="ind-chip" data-group="G5" data-no="42" href="stay-leisure.html"><span class="n">42</span>게스트하우스</a><a class="ind-chip" data-group="G5" data-no="43" href="stay-leisure.html"><span class="n">43</span>서핑·패들보드 강습</a><a class="ind-chip" data-group="G5" data-no="44" href="stay-leisure.html"><span class="n">44</span>카라반·캠핑카 대여</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G6">
+      <div class="idx-head">
+        <span class="badge b6">G6</span>
+        <h3>방문 청소·이사·방역 견적형</h3>
+        <span class="idx-meta">10개 업종 · 대표 데모 <a href="demos/cleaning-interior.html">맑은공간 홈케어 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G6" data-no="45" href="demos/cleaning-interior.html"><span class="n">45</span>입주·이사 청소</a><a class="ind-chip" data-group="G6" data-no="46" href="demos/cleaning-interior.html"><span class="n">46</span>거주 청소(정기·대청소)</a><a class="ind-chip" data-group="G6" data-no="47" href="demos/cleaning-interior.html"><span class="n">47</span>가전제품 청소(에어컨·세탁기·냉장고)</a><a class="ind-chip" data-group="G6" data-no="48" href="demos/cleaning-interior.html"><span class="n">48</span>사무실·상업공간 청소</a><a class="ind-chip" data-group="G6" data-no="49" href="demos/cleaning-interior.html"><span class="n">49</span>방역·해충 방제</a><a class="ind-chip" data-group="G6" data-no="50" href="demos/cleaning-interior.html"><span class="n">50</span>곰팡이·악취 제거</a><a class="ind-chip" data-group="G6" data-no="51" href="demos/cleaning-interior.html"><span class="n">51</span>가정이사(투룸 이상)</a><a class="ind-chip" data-group="G6" data-no="52" href="demos/cleaning-interior.html"><span class="n">52</span>원룸·소형 이사</a><a class="ind-chip" data-group="G6" data-no="53" href="demos/cleaning-interior.html"><span class="n">53</span>사무실·상업공간 이사</a><a class="ind-chip" data-group="G6" data-no="54" href="demos/cleaning-interior.html"><span class="n">54</span>용달·화물 운송</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G7">
+      <div class="idx-head">
+        <span class="badge b7">G7</span>
+        <h3>시공·수리·인테리어 현장견적형</h3>
+        <span class="idx-meta">12개 업종 · 대표 데모 <a href="demos/renovation-repair.html">바른시공 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G7" data-no="55" href="demos/renovation-repair.html"><span class="n">55</span>도배·장판 시공</a><a class="ind-chip" data-group="G7" data-no="56" href="demos/renovation-repair.html"><span class="n">56</span>욕실 리모델링</a><a class="ind-chip" data-group="G7" data-no="57" href="demos/renovation-repair.html"><span class="n">57</span>주방·싱크대 교체</a><a class="ind-chip" data-group="G7" data-no="58" href="demos/renovation-repair.html"><span class="n">58</span>타일·줄눈·코킹 시공</a><a class="ind-chip" data-group="G7" data-no="59" href="demos/renovation-repair.html"><span class="n">59</span>도색·페인트 시공</a><a class="ind-chip" data-group="G7" data-no="60" href="demos/renovation-repair.html"><span class="n">60</span>목공·붙박이장 제작</a><a class="ind-chip" data-group="G7" data-no="61" href="demos/renovation-repair.html"><span class="n">61</span>조명·전기 배선 수리</a><a class="ind-chip" data-group="G7" data-no="62" href="demos/renovation-repair.html"><span class="n">62</span>수도·보일러 설치 및 수리</a><a class="ind-chip" data-group="G7" data-no="63" href="demos/renovation-repair.html"><span class="n">63</span>누수 탐지·방수 공사</a><a class="ind-chip" data-group="G7" data-no="64" href="demos/renovation-repair.html"><span class="n">64</span>에어컨 설치·수리</a><a class="ind-chip" data-group="G7" data-no="65" href="demos/renovation-repair.html"><span class="n">65</span>문·창호·방충망·도어락 시공</a><a class="ind-chip" data-group="G7" data-no="66" href="demos/renovation-repair.html"><span class="n">66</span>가구 조립·수리·리폼</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G8">
+      <div class="idx-head">
+        <span class="badge b8">G8</span>
+        <h3>교육·학원·상담·전문직 신청형</h3>
+        <span class="idx-meta">10개 업종 · 대표 데모 <a href="education-pro.html">한빛 입시·보습학원 / 한빛 세무·법률·노무 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G8" data-no="67" href="education-pro.html"><span class="n">67</span>보습학원(초·중·고)</a><a class="ind-chip" data-group="G8" data-no="68" href="education-pro.html"><span class="n">68</span>어학원·영어교습소</a><a class="ind-chip" data-group="G8" data-no="69" href="education-pro.html"><span class="n">69</span>예체능 학원(미술·음악)</a><a class="ind-chip" data-group="G8" data-no="70" href="education-pro.html"><span class="n">70</span>음악 레슨(피아노·기타·보컬)</a><a class="ind-chip" data-group="G8" data-no="71" href="education-pro.html"><span class="n">71</span>코딩·컴퓨터 학원</a><a class="ind-chip" data-group="G8" data-no="72" href="education-pro.html"><span class="n">72</span>입시·진로 컨설팅</a><a class="ind-chip" data-group="G8" data-no="73" href="education-pro.html"><span class="n">73</span>심리상담·놀이치료 센터</a><a class="ind-chip" data-group="G8" data-no="74" href="education-pro.html"><span class="n">74</span>세무사·회계사 사무소</a><a class="ind-chip" data-group="G8" data-no="75" href="education-pro.html"><span class="n">75</span>변호사·법무사 사무소</a><a class="ind-chip" data-group="G8" data-no="76" href="education-pro.html"><span class="n">76</span>공인노무사 사무소</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G9">
+      <div class="idx-head">
+        <span class="badge b9">G9</span>
+        <h3>펫·돌봄 예약형</h3>
+        <span class="idx-meta">9개 업종 · 대표 데모 <a href="pet-care.html">포롱 케어 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G9" data-no="77" href="pet-care.html"><span class="n">77</span>반려동물 미용실</a><a class="ind-chip" data-group="G9" data-no="78" href="pet-care.html"><span class="n">78</span>펫 호텔·유치원</a><a class="ind-chip" data-group="G9" data-no="79" href="pet-care.html"><span class="n">79</span>펫 시터(방문·위탁)</a><a class="ind-chip" data-group="G9" data-no="80" href="pet-care.html"><span class="n">80</span>반려동물 훈련소</a><a class="ind-chip" data-group="G9" data-no="81" href="pet-care.html"><span class="n">81</span>동물병원</a><a class="ind-chip" data-group="G9" data-no="82" href="pet-care.html"><span class="n">82</span>반려동물 장례</a><a class="ind-chip" data-group="G9" data-no="83" href="pet-care.html"><span class="n">83</span>아동 돌봄(아이돌보미·등하원)</a><a class="ind-chip" data-group="G9" data-no="84" href="pet-care.html"><span class="n">84</span>가사 도우미</a><a class="ind-chip" data-group="G9" data-no="85" href="pet-care.html"><span class="n">85</span>간병·요양 도우미</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G10">
+      <div class="idx-head">
+        <span class="badge b10">G10</span>
+        <h3>웨딩·이벤트·촬영·주문제작</h3>
+        <span class="idx-meta">9개 업종 · 대표 데모 <a href="wedding-custom.html">하루결 스튜디오 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G10" data-no="86" href="wedding-custom.html"><span class="n">86</span>웨딩 헤어·메이크업</a><a class="ind-chip" data-group="G10" data-no="87" href="wedding-custom.html"><span class="n">87</span>웨딩 스냅·본식 사진</a><a class="ind-chip" data-group="G10" data-no="88" href="wedding-custom.html"><span class="n">88</span>스냅·프로필 사진 촬영</a><a class="ind-chip" data-group="G10" data-no="89" href="wedding-custom.html"><span class="n">89</span>웨딩 연주·축가·행사 사회자</a><a class="ind-chip" data-group="G10" data-no="90" href="wedding-custom.html"><span class="n">90</span>웨딩·행사 꽃장식</a><a class="ind-chip" data-group="G10" data-no="91" href="wedding-custom.html"><span class="n">91</span>파티·행사 기획</a><a class="ind-chip" data-group="G10" data-no="92" href="wedding-custom.html"><span class="n">92</span>맞춤 케이크</a><a class="ind-chip" data-group="G10" data-no="93" href="wedding-custom.html"><span class="n">93</span>꽃다발·꽃바구니 주문제작</a><a class="ind-chip" data-group="G10" data-no="94" href="wedding-custom.html"><span class="n">94</span>청첩장·초대장 인쇄</a>
+      </div>
+    </div>
+    <div class="idx-group" data-group="G11">
+      <div class="idx-head">
+        <span class="badge b11">G11</span>
+        <h3>병의원·건강 예약형</h3>
+        <span class="idx-meta">6개 업종 · 대표 데모 <a href="clinic-health.html">늘봄의원 →</a></span>
+      </div>
+      <div class="chips">
+        <a class="ind-chip" data-group="G11" data-no="95" href="clinic-health.html"><span class="n">95</span>한의원</a><a class="ind-chip" data-group="G11" data-no="96" href="clinic-health.html"><span class="n">96</span>치과의원</a><a class="ind-chip" data-group="G11" data-no="97" href="clinic-health.html"><span class="n">97</span>피부과·비뇨기과 의원</a><a class="ind-chip" data-group="G11" data-no="98" href="clinic-health.html"><span class="n">98</span>내과·소아과 의원</a><a class="ind-chip" data-group="G11" data-no="99" href="clinic-health.html"><span class="n">99</span>안과·이비인후과 의원</a><a class="ind-chip" data-group="G11" data-no="100" href="clinic-health.html"><span class="n">100</span>정신건강의학과 의원</a>
+      </div>
+    </div>
+      </div>
+    </details>
+  </section>
 
   <footer>
-    <p>일곱 시안 모두 한 파일 안에 CSS·JS가 들어 있어 외부 요청이 없습니다. 상호·메뉴·영업시간만 바꾸면 같은 화면으로 매장 시안이 됩니다.</p>
-    <p>샘플 사진은 AI로 만든 예시이며 실제 매장이 아닙니다. 7번 히어로·비포/애프터와 1·4번 스타일 갤러리는 예시 일러스트입니다. · [담당: 인아2 피클]</p>
+    <p>데모 12종 모두 한 파일 안에 CSS·JS가 들어 있어 외부 요청이 없습니다. 상호·메뉴·영업시간·가격만 바꾸면 같은 화면으로 매장 시안이 됩니다.</p>
+    <p>업종 분류·동의어는 <code>AI-Gathering/research/2026-12-19-smb-100-industries-ux-grouping.md</code> 매핑표를 따랐습니다. · [담당: 인아2 피클]</p>
   </footer>
 </main>
+
+<script>
+(function () {
+  'use strict';
+
+  var GROUPS = {"G1": {"code": "G1", "name": "뷰티 시술 예약형", "short": "뷰티", "demo": "demos/hair-salon.html"}, "G2": {"code": "G2", "name": "운동·레슨 예약형", "short": "운동·레슨", "demo": "demos/pilates-pt.html"}, "G3": {"code": "G3", "name": "원데이 클래스·공방 회차형", "short": "클래스·공방", "demo": "demos/workshop-class.html"}, "G4": {"code": "G4", "name": "식음·공간 대관형", "short": "식음·대관", "demo": "demos/dining-rental.html"}, "G5": {"code": "G5", "name": "숙박·레저 예약형", "short": "숙박·레저", "demo": "stay-leisure.html"}, "G6": {"code": "G6", "name": "방문 청소·이사·방역 견적형", "short": "청소·이사", "demo": "demos/cleaning-interior.html"}, "G7": {"code": "G7", "name": "시공·수리·인테리어 현장견적형", "short": "시공·수리", "demo": "demos/renovation-repair.html"}, "G8": {"code": "G8", "name": "교육·학원·상담·전문직 신청형", "short": "교육·전문직", "demo": "education-pro.html"}, "G9": {"code": "G9", "name": "펫·돌봄 예약형", "short": "펫·돌봄", "demo": "pet-care.html"}, "G10": {"code": "G10", "name": "웨딩·이벤트·촬영·주문제작", "short": "웨딩·주문제작", "demo": "wedding-custom.html"}, "G11": {"code": "G11", "name": "병의원·건강 예약형", "short": "병의원", "demo": "clinic-health.html"}};
+  var INDUSTRIES = [{"no": 1, "name": "미용실(커트·펌·염색)", "group": "G1", "keywords": "미용실, 헤어샵, 헤어살롱, 커트, 펌, 염색, 탈색, 미용원", "demo": "demos/hair-salon.html"}, {"no": 2, "name": "바버샵(남성 이발)", "group": "G1", "keywords": "바버샵, 이발소, 남성커트, 페이드컷, 이용사, 바버", "demo": "demos/hair-salon.html"}, {"no": 3, "name": "네일숍", "group": "G1", "keywords": "네일, 네일샵, 젤네일, 네일아트, 패디큐어, 네일케어", "demo": "demos/salon-nail.html"}, {"no": 4, "name": "속눈썹 연장·펌 숍", "group": "G1", "keywords": "속눈썹, 속눈썹연장, 속눈썹펌, 래쉬리프트, 아이래시", "demo": "demos/salon-nail.html"}, {"no": 5, "name": "피부관리실(에스테틱)", "group": "G1", "keywords": "피부관리, 에스테틱, 피부관리실, 아쿠아필, 스킨케어", "demo": "demos/hair-salon.html"}, {"no": 6, "name": "왁싱숍", "group": "G1", "keywords": "왁싱, 브라질리언, 슈가링, 전신왁싱, 남성왁싱", "demo": "demos/hair-salon.html"}, {"no": 7, "name": "두피·모발 관리센터", "group": "G1", "keywords": "두피관리, 모발관리, 두피케어, 탈모두피, 스캘프", "demo": "demos/hair-salon.html"}, {"no": 8, "name": "탈모 관리센터", "group": "G1", "keywords": "탈모관리, 탈모, 모발이식상담, 두피탈모", "demo": "demos/hair-salon.html"}, {"no": 9, "name": "얼굴 경락 관리숍", "group": "G1", "keywords": "경락, 얼굴경락, 얼굴축소, 윤곽관리, lymph", "demo": "demos/hair-salon.html"}, {"no": 10, "name": "반영구 메이크업 숍", "group": "G1", "keywords": "반영구, 반영구화장, 눈썹문신, 입술문신, 아이라인", "demo": "demos/hair-salon.html"}, {"no": 11, "name": "퍼스널컬러·이미지메이킹 스튜디오", "group": "G1", "keywords": "퍼스널컬러, 퍼컬, 컬러진단, 이미지메이킹, 퍼스널쇼퍼", "demo": "demos/hair-salon.html"}, {"no": 12, "name": "필라테스 스튜디오", "group": "G2", "keywords": "필라테스, 기구필라테스, 매트필라테스, 소그룹필라테스", "demo": "demos/pilates-pt.html"}, {"no": 13, "name": "퍼스널트레이닝(PT) 짐", "group": "G2", "keywords": "PT, 퍼스널트레이닝, 개인운동, 1:1PT, 헬스PT", "demo": "demos/pilates-pt.html"}, {"no": 14, "name": "요가원", "group": "G2", "keywords": "요가, 요가원, 하타요가, 빈야사, 아로마요가", "demo": "demos/pilates-pt.html"}, {"no": 15, "name": "크로스핏 박스", "group": "G2", "keywords": "크로스핏, 크로스핏박스, WOD, 크핏", "demo": "demos/pilates-pt.html"}, {"no": 16, "name": "헬스클럽(GX·자유운동)", "group": "G2", "keywords": "헬스장, 헬스클럽, 피트니스, GX, 헬스", "demo": "demos/pilates-pt.html"}, {"no": 17, "name": "실내 스크린골프 연습장", "group": "G2", "keywords": "스크린골프, 실내골프, 골프연습장, 골프레슨", "demo": "demos/pilates-pt.html"}, {"no": 18, "name": "골프 레슨(실외 연습장·필드)", "group": "G2", "keywords": "골프레슨, 필드레슨, 골프프로, 실외연습장", "demo": "demos/pilates-pt.html"}, {"no": 19, "name": "테니스·스쿼시 레슨장", "group": "G2", "keywords": "테니스, 스쿼시, 테니스레슨, 라켓볼", "demo": "demos/pilates-pt.html"}, {"no": 20, "name": "수영 교습장", "group": "G2", "keywords": "수영, 수영강습, 수영장, 생존수영, 아쿠아", "demo": "demos/pilates-pt.html"}, {"no": 21, "name": "복싱·주짓수·킥복싱 체육관", "group": "G2", "keywords": "복싱, 주짓수, 킥복싱, 무에타이, 격투기", "demo": "demos/pilates-pt.html"}, {"no": 22, "name": "태권도·합기도 도장", "group": "G2", "keywords": "태권도, 합기도, 유도, 도장, 태권도학원", "demo": "demos/pilates-pt.html"}, {"no": 23, "name": "도자기 공방", "group": "G3", "keywords": "도자기, 도예, 도자공방, 물레, 도자기원데이", "demo": "demos/workshop-class.html"}, {"no": 24, "name": "베이킹 클래스", "group": "G3", "keywords": "베이킹, 베이킹클래스, 쿠키, 케이크, 제과", "demo": "demos/workshop-class.html"}, {"no": 25, "name": "플라워·꽃꽂이 클래스", "group": "G3", "keywords": "꽃꽂이, 플라워, 플로리스트, 꽃수업, 플라워클래스", "demo": "demos/workshop-class.html"}, {"no": 26, "name": "캔들·석고공예 공방", "group": "G3", "keywords": "캔들, 캔들공방, 석고, 석고방향제, 캔들클래스", "demo": "demos/workshop-class.html"}, {"no": 27, "name": "가죽공예 공방", "group": "G3", "keywords": "가죽공예, 가죽, 키링, 카드지갑, 가죽클래스", "demo": "demos/workshop-class.html"}, {"no": 28, "name": "향수·디퓨저 공방", "group": "G3", "keywords": "향수, 향수공방, 디퓨저, 조향, 퍼퓸", "demo": "demos/workshop-class.html"}, {"no": 29, "name": "라탄·매듭공예 공방", "group": "G3", "keywords": "라탄, 매듭공예, 마크라메, 공예클래스", "demo": "demos/workshop-class.html"}, {"no": 30, "name": "레진아트 공방", "group": "G3", "keywords": "레진, 레진아트, 레진공예, UV레진", "demo": "demos/workshop-class.html"}, {"no": 31, "name": "미술 드로잉·페인팅 클래스", "group": "G3", "keywords": "드로잉, 수채화, 아크릴화, 페인팅, 미술레슨", "demo": "demos/workshop-class.html"}, {"no": 32, "name": "단체석 음식점(고깃집·한식당)", "group": "G4", "keywords": "단체석, 고깃집, 회식, 모임, 룸예약, 단체예약", "demo": "demos/dining-rental.html"}, {"no": 33, "name": "코스요리 레스토랑", "group": "G4", "keywords": "코스요리, 파인다이닝, 기념일, 와인페어링, 레스토랑예약", "demo": "demos/dining-rental.html"}, {"no": 34, "name": "파티룸 대관", "group": "G4", "keywords": "파티룸, 대관, 생일파티, 송년회, 모임공간", "demo": "demos/dining-rental.html"}, {"no": 35, "name": "스터디룸·회의실 대관", "group": "G4", "keywords": "스터디룸, 회의실, 세미나실, 대관, 회의실대여", "demo": "demos/dining-rental.html"}, {"no": 36, "name": "음악 연습실 대관", "group": "G4", "keywords": "연습실, 합주실, 댄스연습실, 연습실대관", "demo": "demos/dining-rental.html"}, {"no": 37, "name": "촬영 스튜디오 대관", "group": "G4", "keywords": "스튜디오, 촬영대관, 스튜디오대여, 화보", "demo": "demos/dining-rental.html"}, {"no": 38, "name": "소극장·공연장 대관", "group": "G4", "keywords": "소극장, 공연장, 대관, 공연장대여", "demo": "demos/dining-rental.html"}, {"no": 39, "name": "베이커리 카페 대관", "group": "G4", "keywords": "카페대관, 베이커리, 카페행사, 카페모임", "demo": "demos/dining-rental.html"}, {"no": 40, "name": "펜션·독채 숙소", "group": "G5", "keywords": "펜션, 독채, 숙소, 풀빌라, 펜션예약", "demo": "stay-leisure.html"}, {"no": 41, "name": "글램핑·캠핑장", "group": "G5", "keywords": "글램핑, 캠핑장, 오토캠핑, 텐트, 캠핑예약", "demo": "stay-leisure.html"}, {"no": 42, "name": "게스트하우스", "group": "G5", "keywords": "게스트하우스, 민박, 도미토리, 하숙", "demo": "stay-leisure.html"}, {"no": 43, "name": "서핑·패들보드 강습", "group": "G5", "keywords": "서핑, 서핑강습, 패들보드, SUP, 서핑스쿨", "demo": "stay-leisure.html"}, {"no": 44, "name": "카라반·캠핑카 대여", "group": "G5", "keywords": "카라반, 캠핑카, RV, 캠핑트레일러", "demo": "stay-leisure.html"}, {"no": 45, "name": "입주·이사 청소", "group": "G6", "keywords": "입주청소, 이사청소, 새집청소, 대청소, 입주청소업체", "demo": "demos/cleaning-interior.html"}, {"no": 46, "name": "거주 청소(정기·대청소)", "group": "G6", "keywords": "거주청소, 정기청소, 대청소, 홈클리닝, 집청소", "demo": "demos/cleaning-interior.html"}, {"no": 47, "name": "가전제품 청소(에어컨·세탁기·냉장고)", "group": "G6", "keywords": "가전청소, 에어컨청소, 세탁기청소, 냉장고청소, 분해청소", "demo": "demos/cleaning-interior.html"}, {"no": 48, "name": "사무실·상업공간 청소", "group": "G6", "keywords": "사무실청소, 상가청소, 건물청소, 계단청소, 외벽청소", "demo": "demos/cleaning-interior.html"}, {"no": 49, "name": "방역·해충 방제", "group": "G6", "keywords": "방역, 해충방제, 바퀴벌레, 소독, 쥐퇴치", "demo": "demos/cleaning-interior.html"}, {"no": 50, "name": "곰팡이·악취 제거", "group": "G6", "keywords": "곰팡이제거, 악취제거, 냄새제거, 새집증후군, 결로", "demo": "demos/cleaning-interior.html"}, {"no": 51, "name": "가정이사(투룸 이상)", "group": "G6", "keywords": "이사, 가정이사, 포장이사, 반포장이사, 손없는날", "demo": "demos/cleaning-interior.html"}, {"no": 52, "name": "원룸·소형 이사", "group": "G6", "keywords": "원룸이사, 소형이사, 용달이사, 투룸이사", "demo": "demos/cleaning-interior.html"}, {"no": 53, "name": "사무실·상업공간 이사", "group": "G6", "keywords": "사무실이사, 상가이사, 업체이사, 사무실이전", "demo": "demos/cleaning-interior.html"}, {"no": 54, "name": "용달·화물 운송", "group": "G6", "keywords": "용달, 용달차, 화물운송, 소화물, 화물이사", "demo": "demos/cleaning-interior.html"}, {"no": 55, "name": "도배·장판 시공", "group": "G7", "keywords": "도배, 장판, 도배장판, 벽지, 장판시공", "demo": "demos/renovation-repair.html"}, {"no": 56, "name": "욕실 리모델링", "group": "G7", "keywords": "욕실리모델링, 화장실리모델링, 욕실시공, 욕실리폼", "demo": "demos/renovation-repair.html"}, {"no": 57, "name": "주방·싱크대 교체", "group": "G7", "keywords": "주방리모델링, 싱크대교체, 싱크대, 주방시공", "demo": "demos/renovation-repair.html"}, {"no": 58, "name": "타일·줄눈·코킹 시공", "group": "G7", "keywords": "타일, 줄눈, 줄눈시공, 코킹, 타일시공", "demo": "demos/renovation-repair.html"}, {"no": 59, "name": "도색·페인트 시공", "group": "G7", "keywords": "페인트, 도색, 벽도색, 인테리어페인트, 몰딩", "demo": "demos/renovation-repair.html"}, {"no": 60, "name": "목공·붙박이장 제작", "group": "G7", "keywords": "붙박이장, 신발장, 목공, 수납장, 선반", "demo": "demos/renovation-repair.html"}, {"no": 61, "name": "조명·전기 배선 수리", "group": "G7", "keywords": "전기수리, 전등교체, 조명, 배선, 누전", "demo": "demos/renovation-repair.html"}, {"no": 62, "name": "수도·보일러 설치 및 수리", "group": "G7", "keywords": "수도수리, 보일러, 보일러수리, 온수기, 배관", "demo": "demos/renovation-repair.html"}, {"no": 63, "name": "누수 탐지·방수 공사", "group": "G7", "keywords": "누수탐지, 누수, 방수, 옥상방수, 천장누수", "demo": "demos/renovation-repair.html"}, {"no": 64, "name": "에어컨 설치·수리", "group": "G7", "keywords": "에어컨설치, 에어컨수리, 냉난방기, 에어컨이전설치", "demo": "demos/renovation-repair.html"}, {"no": 65, "name": "문·창호·방충망·도어락 시공", "group": "G7", "keywords": "샷시, 방충망, 도어락, 중문, 문수리, 열쇠", "demo": "demos/renovation-repair.html"}, {"no": 66, "name": "가구 조립·수리·리폼", "group": "G7", "keywords": "가구조립, 가구수리, 가구리폼, 이케아조립, 붙박이수리", "demo": "demos/renovation-repair.html"}, {"no": 67, "name": "보습학원(초·중·고)", "group": "G8", "keywords": "학원, 보습학원, 수학학원, 영어학원, 초등학원", "demo": "education-pro.html"}, {"no": 68, "name": "어학원·영어교습소", "group": "G8", "keywords": "영어학원, 어학원, 영어교습소, 회화, 토익", "demo": "education-pro.html"}, {"no": 69, "name": "예체능 학원(미술·음악)", "group": "G8", "keywords": "미술학원, 음악학원, 예술학원, 피아노학원", "demo": "education-pro.html"}, {"no": 70, "name": "음악 레슨(피아노·기타·보컬)", "group": "G8", "keywords": "피아노, 기타레슨, 보컬, 드럼, 우쿨렐레", "demo": "education-pro.html"}, {"no": 71, "name": "코딩·컴퓨터 학원", "group": "G8", "keywords": "코딩, 프로그래밍, 컴퓨터학원, 로봇, 정보올림피아드", "demo": "education-pro.html"}, {"no": 72, "name": "입시·진로 컨설팅", "group": "G8", "keywords": "입시컨설팅, 진로, 대입, 수시, 정시", "demo": "education-pro.html"}, {"no": 73, "name": "심리상담·놀이치료 센터", "group": "G8", "keywords": "심리상담, 상담센터, 놀이치료, 언어치료, 가족상담", "demo": "education-pro.html"}, {"no": 74, "name": "세무사·회계사 사무소", "group": "G8", "keywords": "세무사, 세무, 종합소득세, 부가세, 기장", "demo": "education-pro.html"}, {"no": 75, "name": "변호사·법무사 사무소", "group": "G8", "keywords": "변호사, 법무사, 내용증명, 법률상담, 소송", "demo": "education-pro.html"}, {"no": 76, "name": "공인노무사 사무소", "group": "G8", "keywords": "노무사, 노무상담, 근로계약, 해고, 산재", "demo": "education-pro.html"}, {"no": 77, "name": "반려동물 미용실", "group": "G9", "keywords": "애견미용, 반려동물미용, 강아지미용, 반려묘미용, 목욕", "demo": "pet-care.html"}, {"no": 78, "name": "펫 호텔·유치원", "group": "G9", "keywords": "펫호텔, 애견호텔, 유치원, 강아지유치원, 맡김", "demo": "pet-care.html"}, {"no": 79, "name": "펫 시터(방문·위탁)", "group": "G9", "keywords": "펫시터, 방문시터, 위탁돌봄, 강아지돌봄", "demo": "pet-care.html"}, {"no": 80, "name": "반려동물 훈련소", "group": "G9", "keywords": "반려견훈련, 훈련소, 복종훈련, 배변훈련, 입질교정", "demo": "pet-care.html"}, {"no": 81, "name": "동물병원", "group": "G9", "keywords": "동물병원, 예방접종, 중성화, 진료, 건강검진", "demo": "pet-care.html"}, {"no": 82, "name": "반려동물 장례", "group": "G9", "keywords": "반려동물장례, 애견장례, 추모, 화장, 납골", "demo": "pet-care.html"}, {"no": 83, "name": "아동 돌봄(아이돌보미·등하원)", "group": "G9", "keywords": "아이돌보미, 베이비시터, 등하원, 육아도우미", "demo": "pet-care.html"}, {"no": 84, "name": "가사 도우미", "group": "G9", "keywords": "가사도우미, 청소도우미, 정리정돈, 가사관리", "demo": "pet-care.html"}, {"no": 85, "name": "간병·요양 도우미", "group": "G9", "keywords": "간병인, 요양보호사, 병원간병, 재가간병", "demo": "pet-care.html"}, {"no": 86, "name": "웨딩 헤어·메이크업", "group": "G10", "keywords": "웨딩메이크업, 신부헤어, 스드메, 혼주메이크업, 셀프웨딩", "demo": "wedding-custom.html"}, {"no": 87, "name": "웨딩 스냅·본식 사진", "group": "G10", "keywords": "웨딩스냅, 본식스냅, 웨딩사진, 야외스냅, 스튜디오", "demo": "wedding-custom.html"}, {"no": 88, "name": "스냅·프로필 사진 촬영", "group": "G10", "keywords": "스냅사진, 프로필사진, 증명사진, 가족사진, 화보", "demo": "wedding-custom.html"}, {"no": 89, "name": "웨딩 연주·축가·행사 사회자", "group": "G10", "keywords": "축가, 웨딩연주, 사회자, MC, 하객대행", "demo": "wedding-custom.html"}, {"no": 90, "name": "웨딩·행사 꽃장식", "group": "G10", "keywords": "웨딩꽃장식, 부케, 플라워데코, 꽃장식", "demo": "wedding-custom.html"}, {"no": 91, "name": "파티·행사 기획", "group": "G10", "keywords": "파티기획, 행사기획, 이벤트, 돌잔치, 송년회", "demo": "wedding-custom.html"}, {"no": 92, "name": "맞춤 케이크", "group": "G10", "keywords": "맞춤케이크, 주문케이크, 레터링케이크, 생일케이크", "demo": "wedding-custom.html"}, {"no": 93, "name": "꽃다발·꽃바구니 주문제작", "group": "G10", "keywords": "꽃다발, 꽃바구니, 꽃배달, 주문꽃, 꽃다발제작", "demo": "wedding-custom.html"}, {"no": 94, "name": "청첩장·초대장 인쇄", "group": "G10", "keywords": "청첩장, 초대장, 모바일청첩장, 돌잔치초대장", "demo": "wedding-custom.html"}, {"no": 95, "name": "한의원", "group": "G11", "keywords": "한의원, 한방, 추나, 침, 한약", "demo": "clinic-health.html"}, {"no": 96, "name": "치과의원", "group": "G11", "keywords": "치과, 임플란트, 교정, 충치, 스케일링", "demo": "clinic-health.html"}, {"no": 97, "name": "피부과·비뇨기과 의원", "group": "G11", "keywords": "피부과, 비뇨기과, 레이저, 피부시술", "demo": "clinic-health.html"}, {"no": 98, "name": "내과·소아과 의원", "group": "G11", "keywords": "내과, 소아과, 감기, 건강검진, 예방접종", "demo": "clinic-health.html"}, {"no": 99, "name": "안과·이비인후과 의원", "group": "G11", "keywords": "안과, 이비인후과, 라식, 비염, 중이염", "demo": "clinic-health.html"}, {"no": 100, "name": "정신건강의학과 의원", "group": "G11", "keywords": "정신건강의학과, 정신과, 우울증, 불면, 상담", "demo": "clinic-health.html"}];
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var searchInput = $('#industrySearch');
+  var searchForm = $('#searchForm');
+  var searchClear = $('#searchClear');
+  var searchStatus = $('#searchStatus');
+  var searchResults = $('#searchResults');
+  var popChips = $$('#popularChips .pop-chip');
+  var tabs = $$('#groupTabs .tab');
+  var groupStatus = $('#groupStatus');
+  var idxDetails = $('#idxDetails');
+  var idxCount = $('#idxCount');
+  var indChips = $$('.ind-chip');
+
+  var state = { q: '', group: 'all' };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[\s·・\-_,/()+\[\]{}'"<>]+/g, '');
+  }
+  function tokenize(q) {
+    return String(q || '').split(/[\s·・,/()+]+/).map(norm).filter(Boolean);
+  }
+
+  function scoreIndustry(ind, tokens, joined) {
+    var nameN = norm(ind.name);
+    var kw = String(ind.keywords || '').split(',').map(norm).filter(Boolean);
+    var groupN = norm(GROUPS[ind.group].name);
+    var score = 0, matched = 0;
+    if (joined) {
+      if (nameN === joined) score += 100;
+      else if (nameN.indexOf(joined) >= 0) score += 60;
+      if (kw.indexOf(joined) >= 0) score += 50;
+      else if (kw.some(function (k) { return k.indexOf(joined) >= 0; })) score += 30;
+    }
+    tokens.forEach(function (t) {
+      var s = 0;
+      if (nameN.indexOf(t) >= 0) s = 25;
+      else if (kw.some(function (k) { return k === t; })) s = 20;
+      else if (kw.some(function (k) { return k.indexOf(t) >= 0; })) s = 12;
+      else if (groupN.indexOf(t) >= 0) s = 4;
+      if (s > 0) { matched++; score += s; }
+    });
+    if (matched === 0) return 0;
+    if (matched === tokens.length) score += 30;
+    if (tokens.length > 1 && matched < tokens.length) score -= 8 * (tokens.length - matched);
+    return score - nameN.length * 0.05;
+  }
+
+  function highlight(name, tokens) {
+    var out = name;
+    tokens.forEach(function (t) {
+      if (!t) return;
+      var lower = out.toLowerCase();
+      var idx = lower.indexOf(t);
+      if (idx < 0) return;
+      out = out.slice(0, idx) + '\u0001' + out.slice(idx, idx + t.length) + '\u0002' + out.slice(idx + t.length);
+    });
+    out = out.replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
+    return out;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function runSearch(raw) {
+    var q = String(raw || '').trim();
+    state.q = q;
+    searchClear.hidden = !q;
+
+    // 인기 검색 칩 눌림 표시
+    popChips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-q') === q ? 'true' : 'false'); });
+
+    if (!q) {
+      searchResults.hidden = true;
+      searchResults.innerHTML = '';
+      searchStatus.textContent = '100개 업종 중 검색어를 입력하면 바로 매칭합니다.';
+      applyFilters();
+      return;
+    }
+
+    var tokens = tokenize(q);
+    var joined = norm(q);
+    var matched = INDUSTRIES.map(function (ind) {
+      return { ind: ind, score: scoreIndustry(ind, tokens, joined) };
+    }).filter(function (x) { return x.score > 0; });
+    matched.sort(function (a, b) { return b.score - a.score || a.ind.no - b.ind.no; });
+    var matchedNos = {};
+    matched.forEach(function (x) { matchedNos[x.ind.no] = true; });
+
+    var top = matched.slice(0, 8);
+    searchResults.innerHTML = '';
+    if (!top.length) {
+      var li0 = document.createElement('li');
+      li0.className = 'empty';
+      li0.textContent = '‘' + q + '’에 맞는 업종이 없습니다. 업종을 짧게(예: 청소, 수리, 꽃) 입력하거나 아래 100개 업종 인덱스에서 찾아보세요.';
+      searchResults.appendChild(li0);
+    } else {
+      top.forEach(function (x) {
+        var ind = x.ind;
+        var g = GROUPS[ind.group];
+        var li = document.createElement('li');
+        li.className = 'result';
+        li.setAttribute('data-group', ind.group);
+        li.setAttribute('data-no', String(ind.no));
+        li.innerHTML = '<a href="' + esc(ind.demo) + '">' +
+          '<span class="r-no">' + ind.no + '</span>' +
+          '<strong>' + highlight(ind.name, tokens) + '</strong>' +
+          '<span class="badge b' + ind.group.slice(1) + '">' + ind.group + ' ' + esc(g.name) + '</span>' +
+          '<span class="r-kw">' + esc(ind.keywords) + '</span>' +
+          '<span class="r-go">데모 열기 →</span></a>';
+        searchResults.appendChild(li);
+      });
+    }
+    searchResults.hidden = false;
+
+    var first = top.length ? top[0].ind : null;
+    searchStatus.innerHTML = first
+      ? '‘<strong>' + esc(q) + '</strong>’ → 업종 <strong>' + matched.length + '개</strong> 매칭 · 첫 결과 <strong>' + first.group + ' ' + esc(GROUPS[first.group].name) + '</strong> (' + esc(first.name) + ')'
+      : '‘<strong>' + esc(q) + '</strong>’ → 매칭되는 업종이 없습니다.';
+
+    // 100개 업종 인덱스도 함께 필터
+    indChips.forEach(function (chip) {
+      var no = Number(chip.getAttribute('data-no'));
+      chip.setAttribute('data-match', matchedNos[no] ? '1' : '0');
+    });
+    if (idxDetails && !idxDetails.open) idxDetails.open = true;
+    applyFilters();
+  }
+
+  function applyFilters() {
+    // 그룹 탭 → 데모 카드
+    var cards = $$('#demoGrid > li');
+    var visibleCards = 0;
+    cards.forEach(function (li) {
+      var card = li.querySelector('.card');
+      var g = card ? card.getAttribute('data-group') : '';
+      var show = state.group === 'all' || g === state.group;
+      li.hidden = !show;
+      if (show) visibleCards++;
+    });
+    // 그룹 탭 → 인덱스 그룹
+    $$('#idxGroups .idx-group').forEach(function (block) {
+      var g = block.getAttribute('data-group');
+      var showGroup = state.group === 'all' || g === state.group;
+      var chips = $$('.ind-chip', block);
+      var visibleChips = 0;
+      chips.forEach(function (c) {
+        var hit = !state.q || c.getAttribute('data-match') === '1';
+        c.hidden = !(showGroup && hit);
+        if (showGroup && hit) visibleChips++;
+      });
+      block.hidden = !showGroup || (!!state.q && visibleChips === 0);
+      var meta = block.querySelector('.idx-meta');
+      if (meta && state.q) {
+        if (!meta.getAttribute('data-orig')) meta.setAttribute('data-orig', meta.textContent);
+        meta.textContent = visibleChips + '개 업종 표시';
+      } else if (meta && meta.getAttribute('data-orig')) {
+        meta.textContent = meta.getAttribute('data-orig');
+      }
+    });
+
+    // 상태 문구
+    if (state.group === 'all') {
+      var totalInd = indChips.filter(function (c) { return !c.hidden; }).length;
+      groupStatus.textContent = state.q
+        ? '전체 11그룹 · 데모 ' + visibleCards + '종 · 검색어에 맞는 업종 ' + totalInd + '개'
+        : '전체 11그룹 · 라이브 데모 12종 · 100개 업종';
+    } else {
+      var g = GROUPS[state.group];
+      var nInd = indChips.filter(function (c) { return !c.hidden; }).length;
+      groupStatus.textContent = state.group + ' ' + g.name + ' — 데모 ' + visibleCards + '종 · 업종 ' + nInd + '개 · 대표 데모 ' + g.demo;
+    }
+    if (idxCount) {
+      var shown = indChips.filter(function (c) { return !c.hidden; }).length;
+      idxCount.textContent = '(' + shown + '개' + (shown === 100 ? '' : ' / 100') + ')';
+    }
+  }
+
+  searchForm.addEventListener('submit', function (e) { e.preventDefault(); runSearch(searchInput.value); });
+  searchInput.addEventListener('input', function () { runSearch(searchInput.value); });
+  searchInput.addEventListener('search', function () { runSearch(searchInput.value); });
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    runSearch('');
+    searchInput.focus();
+  });
+  popChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var q = chip.getAttribute('data-q') || '';
+      searchInput.value = q;
+      runSearch(q);
+      searchInput.focus();
+    });
+  });
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      state.group = tab.getAttribute('data-group') || 'all';
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+      applyFilters();
+    });
+  });
+  indChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      indChips.forEach(function (c) { c.removeAttribute('aria-current'); });
+      chip.setAttribute('aria-current', 'true');
+    });
+  });
+
+  applyFilters();
+})();
+</script>
 </body>
 </html>
