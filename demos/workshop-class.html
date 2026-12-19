@@ -603,12 +603,16 @@ section[id],.section{scroll-margin-top:64px}
     return 'sub-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
   }
   function collect() {
+    var slot = $('#f-slot').value || '';
+    var slotParts = slot.split(' ');
     return {
       submissionId: makeId(),
       name: ($('#f-name').value || '').trim(),
       phone: ($('#f-phone').value || '').trim(),
       topic: $('#f-topic').value || '',
-      slot: $('#f-slot').value || '',
+      slot: slot,
+      date: slotParts[0] || '',
+      time: slotParts.slice(1).join(' ') || '',
       people: $('#f-people').value || '',
       experience: $('#f-first').value || '',
       message: ($('#f-msg').value || '').trim(),
