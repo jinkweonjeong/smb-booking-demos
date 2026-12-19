@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>하루결 스튜디오 | 연남동 웨딩 스냅·헤어·부케·맞춤 케이크 예약</title>
+<meta name="description" content="연남동 하루결 스튜디오. 웨딩 스냅, 웨딩 헤어·메이크업, 부케·꽃다발, 맞춤 케이크 주문제작. 달력에서 예약 가능한 날짜를 먼저 확인하고 패키지·포함 항목·예약금 규정을 비교하세요.">
+<link rel="canonical" href="https://jinkweonjeong.github.io/smb-booking-demos/wedding-custom.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하루결 스튜디오">
+<meta property="og:title" content="하루결 스튜디오 | 연남동 웨딩 스냅·헤어·부케·맞춤 케이크 예약">
+<meta property="og:description" content="그 날짜, 예약 가능한지 먼저 확인하세요. 웨딩 스냅·헤어·부케·맞춤 케이크 — 달력으로 가능 날짜를 확인하고 패키지로 예약·문의합니다.">
+<meta property="og:url" content="https://jinkweonjeong.github.io/smb-booking-demos/wedding-custom.html">
+<meta property="og:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/hair-hero.jpg">
+<meta property="og:image:width" content="1152">
+<meta property="og:image:height" content="864">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하루결 스튜디오 | 연남동 웨딩 스냅·헤어·부케·맞춤 케이크 예약">
+<meta name="twitter:description" content="그 날짜, 예약 가능한지 먼저 확인하세요. 웨딩 스냅·헤어·부케·맞춤 케이크.">
+<meta name="twitter:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/hair-hero.jpg">
+<meta name="theme-color" content="#7c3f55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3f55'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%ED%95%98%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"하루결 스튜디오","description":"연남동 웨딩 스냅·헤어·메이크업·부케·맞춤 케이크 주문제작 스튜디오","telephone":"02-000-0000","address":{"@type":"PostalAddress","streetAddress":"서울 마포구 동진길 00, 2층","addressLocality":"서울","addressCountry":"KR"},"url":"https://jinkweonjeong.github.io/smb-booking-demos/wedding-custom.html"}
+</script>
+<!-- =====================================================================
+  G10 · 웨딩·이벤트·촬영·주문제작 (신규 5개 그룹 데모)
+  작성: 정인우 피클 · [담당: 정인우 피클] · 샘플 스튜디오 정보(상호·주소·전화·가격)는 모두 예시입니다.
+  첫 화면: 예약 가능 날짜 달력 → 패키지 카드 → 포트폴리오 필터 → 예약금 규정 → 예약·문의 폼.
+  폼 연결: 아래 스크립트의 FORM_ENDPOINT 에 Apps Script 웹앱 주소를 넣으면 실제 접수로 바뀝니다.
+===================================================================== -->
+<style>
+@font-face{font-family:"Pretendard";src:url("demos/assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+:root{
+  --brand:#7c3f55; --brand-dark:#5a2b3d; --brand-soft:#f6e9ee; --accent:#b9884a;
+  --bg:#fbf7f8; --surface:#fff; --ink:#2a2025; --muted:#6f5f67; --line:#eddfe4;
+  --ok:#1c7a4f; --ok-soft:#e7f4ec; --err:#b3261e;
+  --radius:18px; --shadow:0 10px 30px rgba(90,43,61,.1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#eadfe3;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:99;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.skip-link:focus{left:12px}
+section[id],.section{scroll-margin-top:64px}
+:focus-visible{outline:3px solid rgba(124,63,85,.55);outline-offset:2px}
+.page{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 50px rgba(0,0,0,.08)}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(251,247,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(237,223,228,.8)}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800}
+.top-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+
+.hero{padding:22px 20px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
+.hero h1{margin:14px 0 10px;font-size:31px;line-height:1.27;font-weight:800;letter-spacing:-.03em}
+.hero h1 .hl{color:var(--accent)}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+.hero-grid{display:grid;gap:14px;min-width:0}
+.hero-copy,.hero-side{min-width:0}
+.hero-side{display:grid;gap:14px;align-content:start}
+.hero-cta{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin:0 0 14px}
+.hero-media{margin:0;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.hero-media svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.hero-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 16px 12px;background:var(--surface);font-size:13px;line-height:1.45;color:var(--muted)}
+.hero-caption strong{font-size:14.5px;font-weight:800;color:var(--brand-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(124,63,85,.26)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+
+.section{padding:34px 20px;border-top:1px solid var(--line)}
+.section-head{margin-bottom:18px}
+.kicker{display:block;margin-bottom:2px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em}
+.section h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* 예약 가능 날짜 달력 */
+.cal-wrap{display:grid;gap:16px}
+.cal-month{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:14px 12px 12px}
+.cal-title{margin:0 0 10px;font-size:16px;font-weight:800;color:var(--brand-dark);text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{display:grid;place-items:center;padding:2px 0 4px;color:var(--muted);font-size:11.5px;font-weight:700}
+.cal-dow.sun{color:#c05a5a}
+.cal-blank{min-height:40px}
+.cal-day{display:grid;place-items:center;min-height:40px;padding:0;border:1.5px solid transparent;border-radius:10px;background:transparent;font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.1}
+.cal-day.is-avail{background:var(--brand-soft);color:var(--brand-dark)}
+.cal-day.is-avail:hover{border-color:var(--brand)}
+.cal-day.is-full{background:#f6e7e5;color:#a3605a;text-decoration:line-through;cursor:not-allowed}
+.cal-day.is-off{color:#c2b7bc;cursor:default}
+.cal-day.is-today{outline:2px solid var(--accent);outline-offset:-2px}
+.cal-day.is-selected{background:var(--brand);color:#fff;border-color:var(--brand-dark);box-shadow:0 4px 10px rgba(124,63,85,.28)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 2px;padding:0;list-style:none;color:var(--muted);font-size:12.5px;font-weight:600}
+.cal-legend li{display:inline-flex;align-items:center;gap:6px}
+.cal-legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px}
+.cal-legend .sw.avail{background:var(--brand-soft);border:1px solid #e2cad4}
+.cal-legend .sw.full{background:#f6e7e5;border:1px solid #e6c6c2}
+.cal-legend .sw.sel{background:var(--brand)}
+.avail-hint{margin:0;padding:12px 14px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-size:14px;font-weight:800;line-height:1.5}
+.avail-hint.is-full{background:#f6e7e5;color:#8f3d36}
+.mini-cal{display:grid;grid-template-columns:1fr;gap:16px}
+
+/* 패키지 카드 */
+.pkg-grid{display:grid;gap:12px}
+.pkg-card{display:grid;gap:10px;padding:18px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:0 4px 14px rgba(90,43,61,.05)}
+.pkg-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pkg-title{margin:0;font-size:17px;font-weight:800}
+.pkg-price{color:var(--brand-dark);font-size:15.5px;font-weight:800;white-space:nowrap}
+.pkg-price small{color:var(--muted);font-size:12px;font-weight:600}
+.pkg-list{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.pkg-list li{position:relative;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.pkg-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;font-size:12.5px}
+.pkg-tag{justify-self:start;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.menu-note{margin:10px 2px 0;color:var(--muted);font-size:13px}
+
+/* 포트폴리오 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.filter-chip{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:13.5px;font-weight:800;cursor:pointer}
+.filter-chip.is-active{border-color:var(--brand);background:var(--brand);color:#fff}
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mood-card{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.mood-art{display:grid;place-items:center;aspect-ratio:4/3}
+.mood-art svg{width:56%;height:auto}
+.mood-a1{background:linear-gradient(135deg,#f3e4d7,#e6c9c9)}
+.mood-a2{background:linear-gradient(135deg,#efe0e6,#d9bfd0)}
+.mood-a3{background:linear-gradient(135deg,#e9e1d3,#cbd6c4)}
+.mood-a4{background:linear-gradient(135deg,#f5e6e1,#e3bfae)}
+.mood-a5{background:linear-gradient(135deg,#e8e2ee,#c8bad9)}
+.mood-a6{background:linear-gradient(135deg,#f4ece0,#d8e1cd)}
+.mood-a7{background:linear-gradient(135deg,#f7e1e5,#e6b9c3)}
+.mood-a8{background:linear-gradient(135deg,#f6ede2,#e6cdb2)}
+.mood-body{padding:12px 13px 14px}
+.mood-body h3{margin:0 0 2px;font-size:14.5px;font-weight:800}
+.mood-body p{margin:0;color:var(--muted);font-size:12.5px}
+.mood-body .mood-tag{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:11.5px;font-weight:800}
+
+.steps{margin:0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding:0 0 16px 40px;color:var(--muted);font-size:14px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:800}
+.steps li strong{display:block;color:var(--ink);font-size:15px}
+.steps li:last-child{padding-bottom:0}
+
+.cards{display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;padding:18px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.card-ico{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-size:16px;font-weight:800}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .card-meta{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800}
+
+.booking{background:linear-gradient(180deg,var(--bg) 0%,#f5ebef 100%)}
+.demo-note{display:block;margin:0 0 16px;padding:10px 12px;border:1px solid #f0dca8;border-radius:12px;background:#fff8e6;color:#6b5210;font-size:13px;line-height:1.55;font-weight:600}
+#bookingForm{display:grid;gap:14px}
+.form-grid{display:grid;gap:14px;min-width:0}
+.span-2{grid-column:1/-1}
+.subhead{grid-column:1/-1;margin:4px 0 -2px;padding-top:14px;border-top:1px dashed var(--line);color:var(--brand-dark);font-size:13px;font-weight:800;letter-spacing:.02em}
+.subhead:first-child{border-top:0;padding-top:0;margin-top:0}
+.field{display:grid;gap:6px;min-width:0}
+.field label,.field .field-label{font-size:14px;font-weight:800}
+.req{color:var(--accent)}
+.opt{color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease}
+.field textarea{min-height:92px;resize:vertical}
+.field input[type=file]{padding:10px 12px;font-size:14px}
+.field input::placeholder,.field textarea::placeholder{color:#a89aa0}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,63,85,.15);outline:none}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--err);background:#fffafa}
+.field-err{margin:0;color:var(--err);font-size:13px;font-weight:600}
+.field-hint{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.pick-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick-card{display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.pick-card input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--brand)}
+.pick-card:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.check-chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.check-chip input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--brand)}
+.check-chip:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden;opacity:0;pointer-events:none}
+.consent{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.consent.has-error{border-color:var(--err)}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:700;line-height:1.45}
+.check input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--brand)}
+.consent-detail{margin:8px 0 0 32px;color:var(--muted);font-size:13px}
+.consent-detail summary{padding:4px 0;color:var(--brand-dark);font-weight:700;cursor:pointer}
+.consent-detail p{margin:4px 0}
+.estimate{display:grid;gap:4px;padding:14px 16px;border:1.5px solid #e6cfd8;border-radius:14px;background:#fbf3f6}
+.estimate-label{color:var(--brand-dark);font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.estimate-value{color:var(--brand-dark);font-size:19px;font-weight:800;letter-spacing:-.02em}
+.estimate-detail{margin:2px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.estimate-detail:empty{display:none}
+.estimate-note{color:var(--muted);font-size:12.5px;line-height:1.5}
+.form-note{margin:0;color:var(--muted);font-size:12.5px;text-align:center}
+.form-status{margin:0;font-size:14px;font-weight:700;text-align:center}
+.form-status.is-error{color:var(--err)}
+.done{padding:26px 18px;border:1px solid #bfe3cf;border-radius:var(--radius);background:var(--ok-soft);text-align:center}
+.done-ico{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;font-size:26px;font-weight:800}
+.done h3{margin:0 0 6px;font-size:20px}
+.done p{margin:0 0 16px;color:#2c5a41;font-size:14px}
+.done.is-pending{border-color:#e7d9a8;background:#fdf7e3}
+.done.is-pending .done-ico{background:#a47a12}
+.done.is-pending p{color:#6b5410}
+
+.map-card{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.map-card svg{display:block;width:100%;height:auto}
+.loc-info{padding:0 2px 14px}
+.addr{margin:0 0 4px;font-size:16px;font-weight:800}
+.landmark{margin:0;color:var(--muted);font-size:14px}
+.loc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc-actions .btn:first-child{grid-column:1/-1}
+
+.hours-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.hours-list li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.hours-list li:last-child{border-bottom:0}
+.hours-list .day{font-weight:800}
+.hours-list .time{color:var(--muted);font-weight:600;text-align:right}
+.hours-list .closed .time{color:var(--brand)}
+.notes{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.notes li{margin:4px 0}
+
+.faq{display:grid;gap:8px;margin-top:14px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.faq-item summary{padding:14px 16px;font-size:14.5px;font-weight:800;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";float:right;color:var(--accent);font-weight:800}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:0;padding:0 16px 14px;color:var(--muted);font-size:13.5px}
+
+.footer{padding:26px 20px 118px;border-top:1px solid var(--line);background:#f5edf0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.footer .biz{display:grid;gap:2px;margin:0 0 10px}
+.footer strong{color:var(--ink);font-size:14px}
+.footer .copy{margin:0 0 6px}
+.sample-note{margin:0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:12px}
+
+.cta-bar{position:fixed;left:50%;bottom:0;z-index:40;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1.35fr;gap:8px;width:100%;max-width:480px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,248,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s ease,opacity .25s ease}
+.cta-bar.is-hidden{transform:translate(-50%,110%);opacity:0;pointer-events:none}
+.cta-bar .btn{min-height:50px;padding:10px 12px}
+@media (min-width:600px){.cta-bar{display:none}.footer{padding-bottom:26px}}
+@media (min-width:1000px){
+  .page{max-width:1120px;box-shadow:none}
+  .topbar{padding:14px 44px}
+  .hero{padding:44px 44px 40px}
+  .hero-grid{grid-template-columns:1.02fr .98fr;gap:44px;align-items:start}
+  .hero h1{font-size:42px}
+  .lead{font-size:17px}
+  .hero-cta{max-width:440px}
+  .section{padding:54px 44px}
+  .section-head p{max-width:660px}
+  .cal-wrap{grid-template-columns:1fr 1fr;gap:20px}
+  .pkg-grid{grid-template-columns:repeat(3,1fr)}
+  .mood-grid{grid-template-columns:repeat(4,1fr)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards.cols-2{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr;gap:14px 20px;align-items:start}
+  .split-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .footer{padding:30px 44px}
+}
+@media (max-width:359px){.hero h1{font-size:26px}.hero-cta,.loc-actions,.pick-cards{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+
+<body data-place-query="하루결 스튜디오 연남동" data-place-url="" data-tel="02-000-0000">
+
+<a class="skip-link" href="#booking">예약·문의 바로가기</a>
+
+<div class="page" id="top">
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">하</span>하루결 스튜디오</a>
+    <a class="top-call" data-nav="call" href="#location">☎ 전화 문의</a>
+  </header>
+
+  <main>
+
+    <!-- 히어로 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">연남동 · 웨딩 스냅 · 헤어·메이크업 · 부케 · 맞춤 케이크</p>
+          <h1 id="hero-title">그 날짜, <span class="hl">예약 가능한지</span><br>먼저 확인하세요</h1>
+          <p class="lead">달력에서 가능한 날짜를 누르고, 패키지와 포함 항목을 비교한 뒤 예약금으로 확정합니다. 부케·케이크 같은 주문제작은 픽업 날짜를 고르면 됩니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#availability">날짜 가능 확인</a>
+            <a class="btn btn-ghost" href="#packages">패키지·가격</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <figure class="hero-media">
+            <svg viewBox="0 0 800 600" role="img" aria-labelledby="hero-art-title hero-art-desc">
+              <title id="hero-art-title">하루결 스튜디오 — 웨딩 아치와 케이크 일러스트</title>
+              <desc id="hero-art-desc">꽃으로 장식한 웨딩 아치 아래 2단 케이크와 부케, 카메라가 놓인 일러스트</desc>
+              <defs>
+                <linearGradient id="g10bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8ecef"/><stop offset="1" stop-color="#fdf9fa"/></linearGradient>
+              </defs>
+              <rect width="800" height="600" fill="url(#g10bg)"/>
+              <circle cx="650" cy="112" r="44" fill="#f6dcae" opacity=".75"/>
+              <!-- 웨딩 아치 -->
+              <path d="M228 522 V268 Q228 118 400 118 Q572 118 572 268 V522" fill="none" stroke="#d7b78f" stroke-width="18" stroke-linecap="round"/>
+              <!-- 아치 꽃 장식 -->
+              <g>
+                <circle cx="232" cy="300" r="28" fill="#e8b7c6"/><circle cx="256" cy="266" r="22" fill="#f5d3dc"/><circle cx="214" cy="340" r="18" fill="#f2e4c7"/>
+                <circle cx="280" cy="200" r="26" fill="#e8b7c6"/><circle cx="320" cy="156" r="22" fill="#f5d3dc"/><circle cx="364" cy="128" r="24" fill="#f2e4c7"/>
+                <circle cx="400" cy="120" r="28" fill="#e8b7c6"/><circle cx="444" cy="132" r="20" fill="#f5d3dc"/>
+                <circle cx="512" cy="176" r="24" fill="#e8b7c6"/><circle cx="548" cy="226" r="20" fill="#f2e4c7"/>
+                <circle cx="570" cy="286" r="26" fill="#f5d3dc"/><circle cx="566" cy="340" r="18" fill="#e8b7c6"/>
+                <path d="M250 290 q-30 24 -22 56 M412 120 q26 -24 58 -8 M544 200 q32 14 30 52" fill="none" stroke="#9cb79c" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <!-- 테이블 -->
+              <rect x="90" y="520" width="620" height="16" rx="8" fill="#e2c9bd"/>
+              <!-- 2단 케이크 -->
+              <rect x="322" y="452" width="156" height="64" rx="10" fill="#fff6f0" stroke="#e6cfc2" stroke-width="4"/>
+              <rect x="350" y="392" width="100" height="64" rx="10" fill="#fbe8de" stroke="#e6cfc2" stroke-width="4"/>
+              <path d="M322 470 q26 16 52 0 t52 0 t52 0" fill="none" stroke="#e8b7c6" stroke-width="7" stroke-linecap="round"/>
+              <path d="M400 392 v-34" stroke="#7c3f55" stroke-width="6" stroke-linecap="round"/>
+              <path d="M400 336 c-10 -14 -26 -2 -12 10 l12 12 l12 -12 c14 -12 -2 -24 -12 -10 z" fill="#c9788e"/>
+              <!-- 부케 -->
+              <g>
+                <path d="M148 520 l20 -64" stroke="#7c8f68" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="150" cy="440" r="30" fill="#f5d3dc"/><circle cx="184" cy="452" r="24" fill="#e8b7c6"/><circle cx="122" cy="456" r="22" fill="#f2e4c7"/><circle cx="158" cy="412" r="20" fill="#e8b7c6"/>
+              </g>
+              <!-- 카메라 -->
+              <g transform="translate(600 430)">
+                <rect x="0" y="18" width="122" height="80" rx="14" fill="#7c3f55"/>
+                <rect x="36" y="4" width="46" height="20" rx="6" fill="#5a2b3d"/>
+                <circle cx="61" cy="58" r="28" fill="#f5e6ea"/><circle cx="61" cy="58" r="18" fill="#5a2b3d"/><circle cx="55" cy="52" r="5" fill="#fff" opacity=".7"/>
+                <circle cx="104" cy="34" r="6" fill="#f2c94c"/>
+              </g>
+              <!-- 반짝이 -->
+              <path d="M60 140 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z M742 280 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z" fill="#d7b78f" opacity=".8"/>
+            </svg>
+            <figcaption class="hero-caption"><strong>2026년 12월 · 2027년 1월 예약 가능 날짜</strong><span>예약금 20% · 취소 규정 안내</span></figcaption>
+          </figure>
+          <ul class="chips" aria-label="하루결 스튜디오">
+            <li>웨딩 스냅</li>
+            <li>헤어·메이크업</li>
+            <li>부케·꽃다발</li>
+            <li>맞춤 케이크</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 예약 가능 날짜 달력 -->
+    <section class="section" id="availability" aria-labelledby="avail-title">
+      <div class="section-head">
+        <span class="kicker">AVAILABILITY</span>
+        <h2 id="avail-title">예약 가능 날짜 확인</h2>
+        <p>가능한 날짜(분홍)를 누르면 예약 폼에 날짜가 채워집니다. 월요일은 정기 휴무입니다.</p>
+      </div>
+      <div class="cal-wrap mini-cal" id="calendarWrap" aria-live="polite"></div>
+      <ul class="cal-legend" aria-label="달력 범례">
+        <li><span class="sw avail"></span>예약 가능</li>
+        <li><span class="sw full"></span>마감</li>
+        <li><span class="sw sel"></span>선택한 날짜</li>
+      </ul>
+      <p class="avail-hint" id="availHint" role="status" aria-live="polite" style="margin-top:12px">날짜를 누르면 예약 가능 여부를 보여 드립니다.</p>
+      <p class="menu-note">* 샘플 달력입니다. 실제 예약 현황(네이버 예약·구글 캘린더 연동)으로 교체해 사용합니다. 날짜를 누르면 아래 예약 폼의 날짜도 함께 바뀝니다.</p>
+    </section>
+
+    <!-- ① 패키지·가격 -->
+    <section class="section" id="packages" aria-labelledby="packages-title">
+      <div class="section-head">
+        <span class="kicker">PACKAGE</span>
+        <h2 id="packages-title">패키지·가격</h2>
+        <p>모든 금액은 포함 항목이 정해진 패키지 기준입니다. 출장비·옵션은 별도로 더해집니다.</p>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg-card">
+          <span class="pkg-tag">웨딩 스냅 · 본식·야외</span>
+          <div class="pkg-top"><h3 class="pkg-title">스냅 A · 2시간</h3><span class="pkg-price">400,000원</span></div>
+          <ul class="pkg-list"><li>원본 전체 제공</li><li>보정본 20장</li><li>스튜디오 또는 야외 1곳</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">스냅 B · 4시간</h3><span class="pkg-price">650,000원</span></div>
+          <ul class="pkg-list"><li>원본 전체 · 보정본 40장</li><li>장소 2곳 · 의상 1벌 대여</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">종일 스냅</h3><span class="pkg-price">1,000,000원</span></div>
+          <ul class="pkg-list"><li>원본 전체 · 보정본 60장</li><li>의상 2벌 · 서울 이동 포함</li></ul>
+        </article>
+
+        <article class="pkg-card">
+          <span class="pkg-tag">웨딩 헤어·메이크업</span>
+          <div class="pkg-top"><h3 class="pkg-title">신부 헤어·메이크업</h3><span class="pkg-price">300,000원</span></div>
+          <ul class="pkg-list"><li>본식 헤어 + 메이크업</li><li>리허설 1회 포함(본식 14일 전)</li><li>가발·액세서리 대여</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">신부 + 혼주 2인</h3><span class="pkg-price">450,000원</span></div>
+          <ul class="pkg-list"><li>신부 헤어·메이크업</li><li>혼주 1인 헤어·메이크업</li><li>리허설 1회 포함</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">혼주 1인</h3><span class="pkg-price">180,000원</span></div>
+          <ul class="pkg-list"><li>혼주 헤어·메이크업</li><li>스튜디오 시술</li></ul>
+        </article>
+
+        <article class="pkg-card">
+          <span class="pkg-tag">부케·꽃다발 주문제작</span>
+          <div class="pkg-top"><h3 class="pkg-title">꽃다발 (기본)</h3><span class="pkg-price">50,000원~</span></div>
+          <ul class="pkg-list"><li>계절 꽃 계절 믹스</li><li>리본·포장 포함</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">부케 (웨딩)</h3><span class="pkg-price">80,000원~</span></div>
+          <ul class="pkg-list"><li>신부 부케 1개</li><li>시안 확인 후 제작</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">꽃바구니</h3><span class="pkg-price">70,000원~</span></div>
+          <ul class="pkg-list"><li>바구니·리본 포함</li><li>매장 픽업 또는 서울 배달</li></ul>
+        </article>
+
+        <article class="pkg-card">
+          <span class="pkg-tag">맞춤 케이크 주문제작</span>
+          <div class="pkg-top"><h3 class="pkg-title">1호 (15cm)</h3><span class="pkg-price">45,000원</span></div>
+          <ul class="pkg-list"><li>기본 시트 1종 · 생크림</li><li>레터링 카드 포함</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">2호 (18cm)</h3><span class="pkg-price">60,000원</span></div>
+          <ul class="pkg-list"><li>기본 시트 1종 · 생크림</li><li>레터링 카드 포함</li></ul>
+          <div class="pkg-top"><h3 class="pkg-title">2단 (20cm+15cm)</h3><span class="pkg-price">120,000원~</span></div>
+          <ul class="pkg-list"><li>2단 · 캐릭터 드로잉 선택</li><li>시안 확인 후 제작</li></ul>
+        </article>
+      </div>
+      <ul class="notes">
+        <li>샘플 가격입니다. 실제 패키지·포함 항목·가격으로 바꿔 사용합니다.</li>
+        <li>옵션: 시간 연장 1시간 100,000원 · 보정본 추가 10장 50,000원 · 의상 대여 1벌 80,000원 · 출장(서울) 50,000원</li>
+        <li>출장비: 서울 포함 · 경기·인천 50,000원부터(거리별) · 지방은 별도 문의</li>
+        <li>주문제작(부케·꽃다발·케이크)은 픽업 3일 전까지 시안을 확인하신 뒤 제작합니다.</li>
+      </ul>
+    </section>
+
+    <!-- ② 포트폴리오 -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-head">
+        <span class="kicker">PORTFOLIO</span>
+        <h2 id="portfolio-title">포트폴리오</h2>
+        <p>스타일·무드별로 골라 보세요. 아래 이미지는 샘플 일러스트 자리이며, 실제 촬영·제작 사진으로 교체합니다.</p>
+      </div>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="ic-wedding" viewBox="0 0 100 100">
+          <circle cx="38" cy="56" r="24" fill="none" stroke="#7c3f55" stroke-width="6"/>
+          <circle cx="62" cy="56" r="24" fill="none" stroke="#b9884a" stroke-width="6"/>
+          <path d="M50 16 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#b9884a"/>
+        </symbol>
+        <symbol id="ic-hair" viewBox="0 0 100 100">
+          <circle cx="50" cy="60" r="18" fill="#7c3f55"/>
+          <circle cx="50" cy="30" r="14" fill="#5a2b3d"/>
+          <path d="M22 62 q28 -44 56 0" fill="none" stroke="#b9884a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M70 42 l14 -12 M74 48 l16 -4" stroke="#b9884a" stroke-width="5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ic-flower" viewBox="0 0 100 100">
+          <circle cx="50" cy="44" r="12" fill="#b9884a"/>
+          <circle cx="50" cy="24" r="12" fill="#7c3f55" opacity=".8"/>
+          <circle cx="68" cy="36" r="12" fill="#7c3f55" opacity=".65"/>
+          <circle cx="62" cy="58" r="12" fill="#7c3f55" opacity=".8"/>
+          <circle cx="38" cy="58" r="12" fill="#7c3f55" opacity=".65"/>
+          <circle cx="32" cy="36" r="12" fill="#7c3f55" opacity=".8"/>
+          <path d="M50 66 v24" stroke="#6f8f68" stroke-width="6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ic-cake" viewBox="0 0 100 100">
+          <rect x="22" y="52" width="56" height="28" rx="6" fill="#f3dfd2" stroke="#7c3f55" stroke-width="4"/>
+          <rect x="32" y="34" width="36" height="22" rx="6" fill="#f8ece4" stroke="#7c3f55" stroke-width="4"/>
+          <path d="M50 34 v-14" stroke="#b9884a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M50 12 q6 8 0 12 q-6 -4 0 -12 z" fill="#b9884a"/>
+        </symbol>
+      </svg>
+
+      <ul class="filters" id="moodFilters" aria-label="포트폴리오 분류">
+        <li><button type="button" class="filter-chip is-active" data-filter="all">전체</button></li>
+        <li><button type="button" class="filter-chip" data-filter="wedding">웨딩 스냅</button></li>
+        <li><button type="button" class="filter-chip" data-filter="hair">헤어·메이크업</button></li>
+        <li><button type="button" class="filter-chip" data-filter="flower">부케·플라워</button></li>
+        <li><button type="button" class="filter-chip" data-filter="cake">맞춤 케이크</button></li>
+      </ul>
+      <div class="mood-grid" id="moodGrid">
+        <article class="mood-card" data-cat="wedding">
+          <div class="mood-art mood-a1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-wedding"/></svg></div>
+          <div class="mood-body"><h3>야외 스냅 · 자연광</h3><p>낮 자연광, 들판·공원</p><span class="mood-tag">웨딩 스냅</span></div>
+        </article>
+        <article class="mood-card" data-cat="wedding">
+          <div class="mood-art mood-a2"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-wedding"/></svg></div>
+          <div class="mood-body"><h3>스튜디오 스냅 · 단독</h3><p>배경지 2종, 2인 촬영</p><span class="mood-tag">웨딩 스냅</span></div>
+        </article>
+        <article class="mood-card" data-cat="wedding">
+          <div class="mood-art mood-a3"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-wedding"/></svg></div>
+          <div class="mood-body"><h3>본식 스냅 · 다큐</h3><p>식 진행 순서 그대로 기록</p><span class="mood-tag">웨딩 스냅</span></div>
+        </article>
+        <article class="mood-card" data-cat="hair">
+          <div class="mood-art mood-a4"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-hair"/></svg></div>
+          <div class="mood-body"><h3>신부 헤어 · 로우 번</h3><p>단정한 올림머리, 자연 웨이브</p><span class="mood-tag">헤어·메이크업</span></div>
+        </article>
+        <article class="mood-card" data-cat="hair">
+          <div class="mood-art mood-a5"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-hair"/></svg></div>
+          <div class="mood-body"><h3>혼주 메이크업 · 차분</h3><p>과하지 않은 톤, 오래 가는 베이스</p><span class="mood-tag">헤어·메이크업</span></div>
+        </article>
+        <article class="mood-card" data-cat="flower">
+          <div class="mood-art mood-a6"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-flower"/></svg></div>
+          <div class="mood-body"><h3>부케 · 화이트 가든</h3><p>화이트·아이보리 계절 꽃</p><span class="mood-tag">부케·플라워</span></div>
+        </article>
+        <article class="mood-card" data-cat="flower">
+          <div class="mood-art mood-a7"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-flower"/></svg></div>
+          <div class="mood-body"><h3>꽃다발 · 톤다운 핑크</h3><p>핑크·그린 믹스, 5~7만 원대</p><span class="mood-tag">부케·플라워</span></div>
+        </article>
+        <article class="mood-card" data-cat="cake">
+          <div class="mood-art mood-a8"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-cake"/></svg></div>
+          <div class="mood-body"><h3>맞춤 케이크 · 미니멀 레터링</h3><p>생크림 1호, 문구 카드</p><span class="mood-tag">맞춤 케이크</span></div>
+        </article>
+      </div>
+      <p class="menu-note" id="moodCount" aria-live="polite"></p>
+    </section>
+
+    <!-- ③ 진행 순서 -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <span class="kicker">PROCESS</span>
+        <h2 id="process-title">진행 순서</h2>
+        <p>문의부터 잔금까지 다섯 단계입니다. 단계마다 담당자가 문자로 안내드립니다.</p>
+      </div>
+      <ol class="steps">
+        <li><strong>날짜 확인·문의</strong>달력에서 가능 날짜를 확인하고, 예약·문의 폼을 남겨 주세요.</li>
+        <li><strong>상담</strong>방문·전화·화상 중 편한 방식으로 패키지와 스타일을 정합니다. (무료 30분)</li>
+        <li><strong>예약금 입금</strong>패키지 금액의 20%를 입금하면 날짜가 확정됩니다. 영수증·계약서를 문자로 보내드립니다.</li>
+        <li><strong>당일 진행</strong>촬영·시술·픽업을 진행합니다. 주문제작은 픽업 3일 전 시안 확인 후 제작합니다.</li>
+        <li><strong>잔금 결제·전달</strong>잔금은 행사 3일 전 또는 당일에 결제합니다. 보정본·완성품은 약속한 날짜에 전달합니다.</li>
+      </ol>
+    </section>
+
+    <!-- ④ 예약금·취소·환불·변경 규정 (폼 앞) -->
+    <section class="section" id="policy" aria-labelledby="policy-title">
+      <div class="section-head">
+        <span class="kicker">DEPOSIT &amp; REFUND</span>
+        <h2 id="policy-title">예약금·취소·환불·변경 규정</h2>
+        <p>예약금 입금으로 날짜가 확정됩니다. 아래 규정을 확인하고 신청해 주세요.</p>
+      </div>
+      <div class="cards cols-2">
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">金</div>
+          <div><h3>예약금·잔금</h3><p>예약금은 패키지 금액의 20%입니다. 입금 확인 후 날짜가 확정되고, 잔금은 행사 3일 전 또는 당일에 결제합니다.</p><span class="card-meta">예약금 20% · 계좌는 상담 시 안내</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">取</div>
+          <div><h3>취소 환불 (촬영·헤어)</h3><p>행사 30일 전 100% · 14일 전 70% · 7일 전 50% · 3일 전 30% · 2일 전~당일 0%. 리허설·시안 작업이 시작되면 비용이 공제됩니다.</p><span class="card-meta">30/14/7/3일 기준</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">作</div>
+          <div><h3>취소 환불 (주문제작)</h3><p>부케·꽃다발·케이크는 픽업 5일 전 100% · 2일 전 50% · 1일 전~당일 0%. 재료 발주 후에는 재료비가 공제됩니다.</p><span class="card-meta">픽업 5/2/1일 기준</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">變</div>
+          <div><h3>일정 변경</h3><p>행사 14일 전까지 1회 무료입니다. 가능한 날짜가 있을 때만 변경할 수 있고, 요금이 다른 날짜는 차액을 정산합니다. 천재지변은 1회 일정 변경을 도와드립니다.</p><span class="card-meta">14일 전 1회 무료</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ③ 예약·문의 폼 -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="section-head">
+        <span class="kicker">BOOKING</span>
+        <h2 id="booking-title">예약·문의</h2>
+        <p>유형·날짜·패키지를 고르면 예상 금액이 계산됩니다. 남겨 주시면 확인 후 <strong>영업시간 기준 30분 내</strong> 연락드립니다.</p>
+      </div>
+
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <div class="field span-2" data-field="topic">
+            <span class="field-label" id="type-label">행사·주문 유형 <span class="req">*</span></span>
+            <div class="pick-cards" role="radiogroup" aria-labelledby="type-label">
+              <label class="pick-card"><input type="radio" name="topicCard" value="웨딩 스냅"> 웨딩 스냅</label>
+              <label class="pick-card"><input type="radio" name="topicCard" value="웨딩 헤어·메이크업"> 웨딩 헤어·메이크업</label>
+              <label class="pick-card"><input type="radio" name="topicCard" value="부케·꽃다발 주문제작"> 부케·꽃다발 주문제작</label>
+              <label class="pick-card"><input type="radio" name="topicCard" value="맞춤 케이크 주문제작"> 맞춤 케이크 주문제작</label>
+            </div>
+            <input type="hidden" id="f-topic" name="topic" value="">
+            <p class="field-err" id="err-topic" hidden>행사·주문 유형을 선택해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="name">
+            <label for="f-name">신청자 이름 <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
+            <p class="field-err" id="err-name" hidden>이름을 입력해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="phone">
+            <label for="f-phone">연락처 <span class="req">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required>
+            <p class="field-err" id="err-phone" hidden>연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+          </div>
+
+          <p class="subhead">날짜·장소</p>
+
+          <div class="field" data-field="date">
+            <label for="f-date"><span id="dateLabel">행사 날짜</span> <span class="req">*</span></label>
+            <input id="f-date" name="date" type="date" required>
+            <p class="field-err" id="err-date" hidden>오늘 이후의 예약 가능한 날짜를 선택해 주세요.</p>
+            <p class="field-hint" id="dateHint">위 달력에서 가능한 날짜를 누르면 자동으로 채워집니다.</p>
+          </div>
+
+          <div class="field" data-field="time">
+            <label for="f-time"><span id="timeLabel">행사 시간</span> <span class="req">*</span></label>
+            <select id="f-time" name="time" required>
+              <option value="">시간을 선택해 주세요</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+              <option value="시간 협의">시간 협의</option>
+            </select>
+            <p class="field-err" id="err-time" hidden>시간을 선택해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="venue">
+            <label for="f-venue">장소·지역</label>
+            <select id="f-venue" name="venue">
+              <option value="스튜디오(연남동)">스튜디오 (연남동)</option>
+              <option value="야외 · 서울">야외 · 서울</option>
+              <option value="야외 · 경기·인천(출장비 50,000원~)">야외 · 경기·인천 (출장비 50,000원~)</option>
+              <option value="홀·본식">홀·본식</option>
+              <option value="매장 픽업(연남동)">매장 픽업 (연남동)</option>
+              <option value="배달(서울)">배달 (서울)</option>
+            </select>
+          </div>
+
+          <div class="field" data-field="people">
+            <label for="f-people"><span id="countLabel">촬영 인원</span> <span class="req">*</span></label>
+            <input id="f-people" name="count" type="number" inputmode="numeric" min="1" max="500" step="1" placeholder="예: 2" required>
+            <p class="field-err" id="err-people" hidden>인원(수량)을 1 이상 입력해 주세요.</p>
+          </div>
+
+          <p class="subhead">패키지·옵션</p>
+
+          <div class="field span-2" data-field="package">
+            <label for="f-package">패키지 <span class="req">*</span></label>
+            <select id="f-package" name="package" required>
+              <option value="">유형을 먼저 선택해 주세요</option>
+            </select>
+            <p class="field-err" id="err-package" hidden>패키지를 선택해 주세요.</p>
+          </div>
+
+          <div class="field span-2">
+            <span class="field-label" id="opt-label">추가 옵션 <span class="opt">(여러 개 선택 · 선택)</span></span>
+            <div class="checks" id="optionsWrap" role="group" aria-labelledby="opt-label"></div>
+          </div>
+
+          <!-- 유형별 상세 -->
+          <div class="field" data-type-field="hair" hidden>
+            <label for="f-hair-style">헤어 스타일</label>
+            <select id="f-hair-style" name="hairStyle">
+              <option value="상담 후 결정">상담 후 결정</option>
+              <option value="로우 번">로우 번</option>
+              <option value="하프 업">하프 업</option>
+              <option value="웨이브 다운">웨이브 다운</option>
+              <option value="올림머리">올림머리</option>
+            </select>
+          </div>
+
+          <div class="field" data-type-field="hair" hidden>
+            <label for="f-makeup">메이크업 톤</label>
+            <select id="f-makeup" name="makeup">
+              <option value="상담 후 결정">상담 후 결정</option>
+              <option value="자연 계열">자연 계열</option>
+              <option value="화사 계열">화사 계열</option>
+            </select>
+          </div>
+
+          <div class="field" data-type-field="flower" hidden>
+            <label for="f-flower">꽃 종류</label>
+            <select id="f-flower" name="flower">
+              <option value="상담 후 결정">상담 후 결정</option>
+              <option value="계절 믹스">계절 믹스</option>
+              <option value="장미">장미</option>
+              <option value="튤립">튤립</option>
+              <option value="수국">수국</option>
+              <option value="카네이션·안개꽃">카네이션·안개꽃</option>
+            </select>
+          </div>
+
+          <div class="field" data-type-field="flower" hidden>
+            <label for="f-color">색감</label>
+            <select id="f-color" name="color">
+              <option value="상담 후 결정">상담 후 결정</option>
+              <option value="화이트·아이보리">화이트·아이보리</option>
+              <option value="핑크">핑크</option>
+              <option value="레드">레드</option>
+              <option value="옐로우·오렌지">옐로우·오렌지</option>
+              <option value="퍼플">퍼플</option>
+              <option value="톤다운·그린">톤다운·그린</option>
+            </select>
+          </div>
+
+          <div class="field" data-type-field="cake" hidden>
+            <label for="f-lettering">레터링 문구</label>
+            <input id="f-lettering" name="lettering" type="text" maxlength="30" placeholder="예: 생일 축하해 ♥">
+          </div>
+
+          <div class="field" data-type-field="cake" hidden>
+            <label for="f-flavor">맛</label>
+            <select id="f-flavor" name="flavor">
+              <option value="바닐라">바닐라</option>
+              <option value="초코">초코</option>
+              <option value="딸기">딸기</option>
+              <option value="말차">말차</option>
+              <option value="당근">당근</option>
+              <option value="레몬">레몬</option>
+            </select>
+          </div>
+
+          <div class="field" data-type-field="cake" hidden>
+            <label for="f-allergy">알레르기·제외 재료 <span class="opt">(선택)</span></label>
+            <input id="f-allergy" name="allergy" type="text" maxlength="60" placeholder="예: 견과류 없이, 유제품 제외">
+          </div>
+
+          <div class="field" data-type-field="cake" hidden>
+            <label for="f-receive">수령 방식</label>
+            <select id="f-receive" name="receive">
+              <option value="매장 픽업">매장 픽업 (연남동)</option>
+              <option value="배달(서울)">배달 (서울 · 옵션 선택 시)</option>
+            </select>
+          </div>
+
+          <div class="field span-2" data-field="budget">
+            <label for="f-budget">예산 범위</label>
+            <select id="f-budget" name="budget">
+              <option value="상담 후 결정">상담 후 결정</option>
+              <option value="30만 원 이하">30만 원 이하</option>
+              <option value="30~50만 원">30~50만 원</option>
+              <option value="50~100만 원">50~100만 원</option>
+              <option value="100만 원 이상">100만 원 이상</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="f-photo">스타일 참고 사진 <span class="opt">(선택 · 무드·시안 참고)</span></label>
+            <input id="f-photo" name="photo" type="file" accept="image/*" multiple>
+            <p class="field-hint" id="photoSummary">파일 이름만 접수됩니다. 실제 업로드는 연결 시 별도 안내.</p>
+          </div>
+
+          <div class="estimate span-2" id="estimateBox" aria-live="polite">
+            <span class="estimate-label">예상 견적 (샘플 기준)</span>
+            <strong class="estimate-value" id="estimateValue">유형과 패키지를 선택하면 계산됩니다</strong>
+            <ul class="estimate-detail" id="estimateDetail"></ul>
+            <span class="estimate-note">확정 금액은 상담 후 안내드립니다. 예약금은 확정 금액의 20%입니다.</span>
+          </div>
+
+          <div class="field span-2">
+            <label for="f-msg">요청 사항·스타일 메모</label>
+            <textarea id="f-msg" name="message" rows="3" maxlength="1000" placeholder="원하는 무드, 촬영 장소, 헤어·메이크업 요청, 케이크 문구 등을 적어 주세요."></textarea>
+          </div>
+
+          <div class="hp span-2" aria-hidden="true">
+            <label for="f-website">웹사이트</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="consent span-2" data-field="deposit">
+            <label class="check" for="f-deposit">
+              <input id="f-deposit" name="deposit" type="checkbox" required>
+              <span>[필수] 예약금·취소·환불·변경 규정을 확인하고 동의합니다.</span>
+            </label>
+            <details class="consent-detail">
+              <summary>예약금·취소·환불·변경 규정 요약 보기</summary>
+              <p>· 예약금: 패키지 금액의 20% · 입금 확인 후 날짜 확정 · 잔금은 행사 3일 전 또는 당일</p>
+              <p>· 취소(촬영·헤어): 30일 전 100% / 14일 전 70% / 7일 전 50% / 3일 전 30% / 2일 전~당일 0%</p>
+              <p>· 취소(주문제작): 픽업 5일 전 100% / 2일 전 50% / 1일 전~당일 0%</p>
+              <p>· 변경: 행사 14일 전까지 1회 무료 (가능 날짜에 한해, 차액 정산)</p>
+            </details>
+            <p class="field-err" id="err-deposit" hidden>예약금·취소·환불·변경 규정에 동의해 주세요.</p>
+          </div>
+
+          <div class="consent span-2" data-field="consent">
+            <label class="check" for="f-consent">
+              <input id="f-consent" name="consent" type="checkbox" required>
+              <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+            </label>
+            <details class="consent-detail">
+              <summary>수집 항목·이용 목적·보유 기간 보기</summary>
+              <p>· 수집 항목: 신청자 이름, 연락처, 행사·주문 유형, 날짜·시간, 장소, 인원·수량, 패키지·옵션, 예산 범위, (케이크) 레터링·맛·알레르기·수령 방식, (꽃) 꽃 종류·색감, (헤어) 스타일·메이크업 톤, 참고 사진 파일 이름, 요청 사항</p>
+              <p>· 이용 목적: 예약·견적 확인 및 상담 연락</p>
+              <p>· 보유 기간: 행사·픽업 완료 후 6개월 이내 파기(법령에 별도 규정이 있는 경우 제외)</p>
+              <p>· 동의를 거부할 권리가 있으며, 거부 시 예약 접수가 어렵습니다.</p>
+            </details>
+            <p class="field-err" id="err-consent" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">예약·문의 신청하기</button>
+        <p class="form-note">접수된 내용은 예약 확인과 상담 연락 목적으로만 사용합니다.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="done" id="formDone" hidden tabindex="-1">
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <h3>예약·문의가 접수되었습니다</h3>
+        <p id="doneText">확인 후 30분 내 연락드리겠습니다.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="againBtn">다른 예약·문의 남기기</button>
+      </div>
+    </section>
+
+    <!-- ⑥ 위치·이동 범위·영업시간 / FAQ -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="section-head">
+        <span class="kicker">LOCATION</span>
+        <h2 id="location-title">찾아오시는 길</h2>
+        <p>네이버 지도에서 ‘하루결 스튜디오’로 검색하셔도 됩니다.</p>
+      </div>
+      <figure class="map-card">
+        <svg viewBox="0 0 1000 520" role="img" aria-label="하루결 스튜디오 약도 — 홍대입구역 3번 출구 도보 7분">
+          <rect width="1000" height="520" fill="#f7f0f2"/>
+          <rect y="200" width="1000" height="56" fill="#fff"/>
+          <rect y="200" width="1000" height="56" fill="none" stroke="#e6d4da" stroke-width="2"/>
+          <rect y="214" width="1000" height="6" fill="#f2c94c" opacity=".55"/>
+          <rect x="470" width="44" height="520" fill="#fff"/>
+          <rect x="470" width="44" height="520" fill="none" stroke="#e6d4da" stroke-width="2"/>
+          <rect x="60" y="52" width="320" height="112" rx="12" fill="#eedfe4"/>
+          <rect x="60" y="296" width="320" height="168" rx="12" fill="#eedfe4"/>
+          <rect x="560" y="52" width="220" height="112" rx="12" fill="#eedfe4"/>
+          <rect x="560" y="296" width="220" height="168" rx="12" fill="#f1e5e9"/>
+          <rect x="830" y="52" width="120" height="412" rx="12" fill="#f0e4e8"/>
+          <circle cx="492" cy="230" r="17" fill="#2f6fed"/>
+          <text x="492" y="236" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#fff">3</text>
+          <text x="530" y="237" font-family="sans-serif" font-size="19" font-weight="700" fill="#6a525c">홍대입구역 3번 출구</text>
+          <g transform="translate(640 268)">
+            <ellipse cx="0" cy="104" rx="34" ry="10" fill="#000" opacity=".12"/>
+            <path d="M0 96 C-12 74 -44 40 -44 2 A44 44 0 1 1 44 2 C44 40 12 74 0 96 Z" fill="#7c3f55"/>
+            <circle cx="0" cy="2" r="17" fill="#fff"/>
+            <circle cx="0" cy="2" r="8" fill="#b9884a"/>
+          </g>
+          <rect x="550" y="380" width="320" height="46" rx="12" fill="#fff" opacity=".95"/>
+          <text x="710" y="409" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#5a2b3d">하루결 스튜디오 · 2층</text>
+        </svg>
+      </figure>
+      <div class="loc-info">
+        <p class="addr">서울 마포구 동진길 00, 2층 (연남동)</p>
+        <p class="landmark">홍대입구역 3번 출구 도보 7분 · 건물 후면 주차 1대 · 출장 범위 서울 및 경기·인천</p>
+      </div>
+      <div class="loc-actions">
+        <a class="btn btn-primary" data-nav="place" href="#location" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+        <a class="btn btn-ghost" data-nav="route" href="#location" target="_blank" rel="noopener noreferrer">길찾기</a>
+        <a class="btn btn-ghost" data-nav="call" href="#location">전화하기</a>
+      </div>
+    </section>
+
+    <section class="section" id="hours" aria-labelledby="hours-title">
+      <div class="section-head">
+        <span class="kicker">HOURS</span>
+        <h2 id="hours-title">영업시간·이용 안내</h2>
+      </div>
+      <ul class="hours-list">
+        <li><span class="day">화요일 – 일요일</span><span class="time">10:00 – 19:00 (행사·픽업은 시간 협의)</span></li>
+        <li class="closed"><span class="day">월요일</span><span class="time">정기 휴무</span></li>
+        <li><span class="day">상담</span><span class="time">방문·전화·화상 (무료 30분 · 예약제)</span></li>
+        <li><span class="day">출장 범위</span><span class="time">서울 포함 · 경기·인천 50,000원~ · 지방 별도 문의</span></li>
+      </ul>
+      <ul class="notes">
+        <li>행사 시간은 이동·준비 시간을 포함해 협의합니다.</li>
+        <li>주문제작(부케·꽃다발·케이크)은 픽업 3일 전까지 시안을 확인하셔야 합니다.</li>
+        <li>우천 시 야외 촬영은 스튜디오로 1회 변경할 수 있습니다(행사 3일 전까지 연락).</li>
+      </ul>
+
+      <div class="faq">
+        <details class="faq-item">
+          <summary>달력에 마감으로 표시된 날짜는 예약이 안 되나요?</summary>
+          <p>네. 마감 표시는 이미 예약이 찬 날짜입니다. 대기 신청은 전화로 받고 있으며, 취소가 생기면 먼저 연락드립니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>주문제작 시안은 어떻게 확인하나요?</summary>
+          <p>상담 후 2~3일 안에 시안 이미지를 문자로 보내드립니다. 픽업 3일 전까지 수정 1회를 포함해 확인하시면 제작을 시작합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>예약금은 어떻게 입금하나요?</summary>
+          <p>상담·확정 후 담당자가 금액과 입금 계좌를 안내드립니다. 입금이 확인되면 날짜가 확정되고 계약서·영수증을 문자로 보내드립니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>케이크 알레르기 재료를 뺄 수 있나요?</summary>
+          <p>견과류·유제품·계란 등은 사전에 알려 주시면 최대한 조정해 드립니다. 다만 같은 작업 공간을 쓰기 때문에 완전한 교차 오염 방지는 어렵습니다.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="biz">
+      <strong>하루결 스튜디오</strong>
+      <span>대표 ○○○ · 사업자등록번호 000-00-00000</span>
+      <span>서울 마포구 동진길 00, 2층 · 02-000-0000</span>
+    </div>
+    <p class="copy">© 2026 하루결 스튜디오</p>
+    <p class="sample-note">예약폼 데모용 샘플 페이지입니다. 상호·주소·전화·가격은 모두 예시이며, 첫 화면 그림과 포트폴리오는 일러스트입니다. 실제 스튜디오 정보·사진으로 교체해 사용합니다.</p>
+  </footer>
+
+</div>
+
+<nav class="cta-bar" id="ctaBar" aria-label="바로 연락하기">
+  <a class="btn btn-ghost" href="#availability">날짜 확인</a>
+  <a class="btn btn-primary" href="#booking">예약·문의</a>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
+  var FORM_ENDPOINT = '';
+  var DEMO_LATENCY_MS = 450;
+  var STORAGE_KEY = 'smb-booking-demo-submissions';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* =====================================================================
+     [교체] 유형별 패키지·옵션 — 실제 상품·가격으로 바꾸세요.
+     ===================================================================== */
+  var TYPES = {
+    '웨딩 스냅': {
+      key: 'wedding',
+      dateLabel: '행사 날짜', timeLabel: '행사 시간', countLabel: '촬영 인원', unit: '명',
+      packages: [
+        { name: '스냅 A · 2시간 (보정 20장)', price: 400000 },
+        { name: '스냅 B · 4시간 (보정 40장)', price: 650000 },
+        { name: '종일 스냅 (보정 60장)', price: 1000000 }
+      ],
+      options: [
+        { v: '시간 연장 1시간', p: 100000 },
+        { v: '보정본 추가 10장', p: 50000 },
+        { v: '의상 대여 1벌', p: 80000 }
+      ]
+    },
+    '웨딩 헤어·메이크업': {
+      key: 'hair',
+      dateLabel: '행사 날짜', timeLabel: '시술 시간', countLabel: '시술 인원', unit: '명',
+      packages: [
+        { name: '신부 헤어·메이크업', price: 300000 },
+        { name: '신부 + 혼주 2인', price: 450000 },
+        { name: '혼주 1인', price: 180000 }
+      ],
+      options: [
+        { v: '출장 (서울)', p: 50000 },
+        { v: '리허설 1회', p: 80000 },
+        { v: '가발·액세서리 대여', p: 30000 }
+      ]
+    },
+    '부케·꽃다발 주문제작': {
+      key: 'flower',
+      dateLabel: '픽업 날짜', timeLabel: '픽업 시간', countLabel: '수량', unit: '개',
+      packages: [
+        { name: '꽃다발 (기본)', price: 50000 },
+        { name: '부케 (웨딩)', price: 80000 },
+        { name: '꽃바구니', price: 70000 }
+      ],
+      options: [
+        { v: '리본 레터링 카드', p: 5000 },
+        { v: '꽃 추가 (1단)', p: 15000 },
+        { v: '배달 (서울)', p: 10000 }
+      ]
+    },
+    '맞춤 케이크 주문제작': {
+      key: 'cake',
+      dateLabel: '픽업 날짜', timeLabel: '픽업 시간', countLabel: '수량', unit: '개',
+      packages: [
+        { name: '1호 (15cm)', price: 45000 },
+        { name: '2호 (18cm)', price: 60000 },
+        { name: '2단 (20cm+15cm)', price: 120000 }
+      ],
+      options: [
+        { v: '레터링 명판', p: 3000 },
+        { v: '캐릭터 드로잉', p: 8000 },
+        { v: '배달 (서울)', p: 5000 }
+      ]
+    }
+  };
+  var OUTREACH_FEE = { '야외 · 경기·인천(출장비 50,000원~)': 50000 };
+
+  var body = document.body;
+  var placeQuery = (body.getAttribute('data-place-query') || '').trim();
+  var placeUrlOverride = (body.getAttribute('data-place-url') || '').trim();
+  var tel = (body.getAttribute('data-tel') || '').replace(/[^\d+]/g, '');
+  var placeUrl = placeUrlOverride || (placeQuery ? 'https://map.naver.com/p/search/' + encodeURIComponent(placeQuery) : '');
+  $$('[data-nav="place"]').forEach(function (a) { if (placeUrl) { a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+  $$('[data-nav="route"]').forEach(function (a) { if (placeUrl) { a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+  $$('[data-nav="call"]').forEach(function (a) { if (tel) a.href = 'tel:' + tel; });
+
+  var isDemo = !FORM_ENDPOINT;
+  var demoNotice = $('#demoNotice');
+  if (isDemo && demoNotice) demoNotice.hidden = false;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+    var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (d.getFullYear() !== +p[0] || d.getMonth() !== +p[1] - 1 || d.getDate() !== +p[2]) return null;
+    return d;
+  }
+  function fmtDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function koDate(dateStr) {
+    var d = parseDate(dateStr); if (!d) return '';
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + wd + ')';
+  }
+
+  /* ---------- 예약 가능 달력 ---------- */
+  var calWrap = $('#calendarWrap');
+  var availHint = $('#availHint');
+  var fDate = $('#f-date');
+  var state = { selected: '' };
+
+  function isClosedDate(d) { /* 샘플 예약 현황: 월요일 정기 휴무 + 5일 주기 마감 */
+    if (d.getDay() === 1) return true;
+    var n = d.getDate() + d.getMonth() * 2;
+    return (n % 5) === 0;
+  }
+  function dateStatus(dateStr) {
+    var d = parseDate(dateStr); if (!d) return 'off';
+    if (dateStr < todayStr()) return 'off';
+    if (isClosedDate(d)) return 'full';
+    return 'avail';
+  }
+  function renderCalendar() {
+    if (!calWrap) return;
+    var now = new Date();
+    var months = [
+      { y: now.getFullYear(), m: now.getMonth() },
+      { y: now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear(), m: (now.getMonth() + 1) % 12 }
+    ];
+    var dows = ['일', '월', '화', '수', '목', '금', '토'];
+    var html = '';
+    months.forEach(function (mm) {
+      html += '<div class="cal-month">';
+      html += '<h3 class="cal-title">' + mm.y + '년 ' + (mm.m + 1) + '월</h3>';
+      html += '<div class="cal-grid" role="grid" aria-label="' + mm.y + '년 ' + (mm.m + 1) + '월 예약 현황">';
+      dows.forEach(function (dw, i) { html += '<span class="cal-dow' + (i === 0 ? ' sun' : '') + '">' + dw + '</span>'; });
+      var first = new Date(mm.y, mm.m, 1).getDay();
+      var days = new Date(mm.y, mm.m + 1, 0).getDate();
+      for (var b = 0; b < first; b++) html += '<span class="cal-blank" aria-hidden="true"></span>';
+      for (var day = 1; day <= days; day++) {
+        var ds = mm.y + '-' + pad(mm.m + 1) + '-' + pad(day);
+        var st = dateStatus(ds);
+        var cls = 'cal-day is-' + st;
+        if (ds === todayStr()) cls += ' is-today';
+        if (ds === state.selected) cls += ' is-selected';
+        var d = new Date(mm.y, mm.m, day);
+        var wd = dows[d.getDay()];
+        var label = (mm.m + 1) + '월 ' + day + '일 ' + wd + '요일 ' + (st === 'off' ? '지난 날짜' : (st === 'full' ? '마감' : '예약 가능'));
+        var dis = (st === 'off');
+        html += '<button type="button" class="' + cls + '" data-date="' + ds + '"' +
+          (dis ? ' disabled' : '') + ' aria-label="' + label + '"' +
+          (state.selected === ds ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + day + '</button>';
+      }
+      html += '</div></div>';
+    });
+    calWrap.innerHTML = html;
+  }
+  function updateAvailHint(dateStr, from) {
+    if (!availHint) return;
+    availHint.classList.remove('is-full');
+    if (!dateStr) {
+      availHint.textContent = '날짜를 누르면 예약 가능 여부를 보여 드립니다.';
+      return;
+    }
+    var st = dateStatus(dateStr);
+    if (st === 'full') {
+      availHint.classList.add('is-full');
+      availHint.textContent = koDate(dateStr) + '은 마감되었습니다. 다른 날짜를 선택해 주세요.';
+    } else if (st === 'off') {
+      availHint.classList.add('is-full');
+      availHint.textContent = koDate(dateStr) + '은 지난 날짜입니다. 오늘 이후 날짜를 선택해 주세요.';
+    } else {
+      availHint.textContent = koDate(dateStr) + ' 예약 가능 — ' + (from === 'form' ? '날짜가 입력되었습니다.' : '예약 폼에 날짜를 채웠습니다.');
+    }
+  }
+  if (calWrap) {
+    calWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.cal-day') : null;
+      if (!btn || btn.disabled) return;
+      var ds = btn.getAttribute('data-date');
+      var st = dateStatus(ds);
+      if (st === 'full') { updateAvailHint(ds); return; }
+      state.selected = ds;
+      if (fDate) { fDate.value = ds; setFormError('date', false); }
+      renderCalendar();
+      updateAvailHint(ds);
+      updateEstimate();
+    });
+  }
+  if (fDate) {
+    fDate.min = todayStr();
+    fDate.addEventListener('change', function () {
+      var v = fDate.value || '';
+      state.selected = v;
+      renderCalendar();
+      updateAvailHint(v, 'form');
+      updateEstimate();
+    });
+  }
+
+  /* ---------- 폼 유형·패키지·옵션 ---------- */
+  var topicCardRadios = $$('input[name="topicCard"]');
+  var fTopic = $('#f-topic');
+  var fPackage = $('#f-package');
+  var optionsWrap = $('#optionsWrap');
+  var fVenue = $('#f-venue');
+  var fCount = $('#f-people');
+  var estimateValue = $('#estimateValue');
+  var estimateDetail = $('#estimateDetail');
+  var currentType = '';
+
+  function typeConfig() { return TYPES[currentType] || null; }
+
+  function setType(type, opts) {
+    currentType = TYPES[type] ? type : '';
+    topicCardRadios.forEach(function (r) { r.checked = (r.value === currentType); });
+    if (fTopic) fTopic.value = currentType;
+    var cfg = typeConfig();
+    var key = cfg ? cfg.key : '';
+
+    $$('[data-type-field]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-type-field') !== key;
+    });
+
+    var dateLabel = $('#dateLabel'), timeLabel = $('#timeLabel'), countLabel = $('#countLabel');
+    if (dateLabel) dateLabel.textContent = cfg ? cfg.dateLabel : '행사 날짜';
+    if (timeLabel) timeLabel.textContent = cfg ? cfg.timeLabel : '행사 시간';
+    if (countLabel) countLabel.textContent = cfg ? cfg.countLabel : '촬영 인원';
+
+    /* 패키지 선택지 */
+    if (fPackage) {
+      fPackage.innerHTML = '';
+      var ph = document.createElement('option');
+      ph.value = ''; ph.textContent = cfg ? '패키지를 선택해 주세요' : '유형을 먼저 선택해 주세요';
+      fPackage.appendChild(ph);
+      if (cfg) cfg.packages.forEach(function (p) {
+        var o = document.createElement('option');
+        o.value = p.name; o.textContent = p.name + ' · ' + won(p.price);
+        fPackage.appendChild(o);
+      });
+    }
+    /* 옵션 체크박스 */
+    if (optionsWrap) {
+      optionsWrap.innerHTML = '';
+      if (cfg) cfg.options.forEach(function (opt, i) {
+        var id = 'f-opt-' + i;
+        var label = document.createElement('label');
+        label.className = 'check-chip';
+        label.innerHTML = '<input type="checkbox" id="' + id + '" name="options" value="' + opt.v + '" data-price="' + opt.p + '"> ' + opt.v + ' (+' + won(opt.p) + ')';
+        optionsWrap.appendChild(label);
+      });
+      $$('input[name="options"]', optionsWrap).forEach(function (cb) { cb.addEventListener('change', updateEstimate); });
+    }
+    /* 유형에 맞는 장소 기본값 */
+    if (fVenue && cfg) {
+      if (key === 'flower' || key === 'cake') fVenue.value = '매장 픽업(연남동)';
+      else if (key === 'hair') fVenue.value = '스튜디오(연남동)';
+      else if (key === 'wedding') fVenue.value = '야외 · 서울';
+    }
+    updateEstimate();
+    if (!opts || !opts.keepErrors) {
+      setFormError('topic', false); setFormError('package', false);
+    }
+  }
+  topicCardRadios.forEach(function (r) {
+    r.addEventListener('change', function () { if (r.checked) setType(r.value); });
+  });
+  if (fPackage) fPackage.addEventListener('change', function () { setFormError('package', false); updateEstimate(); });
+  if (fVenue) fVenue.addEventListener('change', updateEstimate);
+  if (fCount) fCount.addEventListener('input', updateEstimate);
+
+  function selectedOptions() {
+    return $$('input[name="options"]:checked').map(function (cb) {
+      return { v: cb.value, p: parseInt(cb.getAttribute('data-price'), 10) || 0 };
+    });
+  }
+
+  function calcEstimate() {
+    var cfg = typeConfig();
+    var out = { total: 0, detail: [], text: '' };
+    if (!cfg) return out;
+    var pkg = null;
+    for (var i = 0; i < cfg.packages.length; i++) if (cfg.packages[i].name === (fPackage ? fPackage.value : '')) pkg = cfg.packages[i];
+    if (!pkg) return out;
+    var total = pkg.price;
+    out.detail.push('패키지 · ' + pkg.name + ' ' + won(pkg.price));
+    var opts = selectedOptions();
+    opts.forEach(function (o) { total += o.p; out.detail.push('옵션 · ' + o.v + ' +' + won(o.p)); });
+    var venue = fVenue ? fVenue.value : '';
+    var fee = OUTREACH_FEE[venue] || 0;
+    if (fee > 0) { total += fee; out.detail.push('출장비 (경기·인천) +' + won(fee)); }
+    var cnt = parseInt(fCount ? fCount.value : '1', 10) || 1;
+    if (cfg.unit === '개' && cnt > 1) {
+      var unitPrice = total;
+      total = unitPrice * cnt;
+      out.detail.push('수량 ' + cnt + '개 × ' + won(unitPrice));
+    }
+    out.total = total;
+    out.text = '약 ' + won(total) + (venue.indexOf('경기·인천') >= 0 ? ' (출장비 포함)' : '');
+    return out;
+  }
+
+  function updateEstimate() {
+    if (!estimateValue) return;
+    var est = calcEstimate();
+    if (!est.total) {
+      estimateValue.textContent = currentType ? '패키지를 선택하면 계산됩니다' : '유형과 패키지를 선택하면 계산됩니다';
+      if (estimateDetail) estimateDetail.innerHTML = '';
+      return;
+    }
+    estimateValue.textContent = est.text + ' · 예약금(20%) ' + won(Math.round(est.total * 0.2 / 1000) * 1000);
+    if (estimateDetail) {
+      estimateDetail.innerHTML = '';
+      est.detail.forEach(function (line) {
+        var li = document.createElement('li'); li.textContent = line; estimateDetail.appendChild(li);
+      });
+    }
+  }
+
+  /* ---------- 파일명 요약 ---------- */
+  var fPhoto = $('#f-photo'), photoSummary = $('#photoSummary');
+  var PHOTO_DEFAULT = photoSummary ? photoSummary.textContent : '';
+  if (fPhoto) fPhoto.addEventListener('change', function () {
+    if (!photoSummary) return;
+    var names = Array.prototype.slice.call(fPhoto.files, 0, 3).map(function (f) { return f.name; });
+    photoSummary.textContent = names.length
+      ? names.join(', ') + (fPhoto.files.length > 3 ? ' 외 ' + (fPhoto.files.length - 3) + '개' : '') + ' — 파일 이름만 접수됩니다.'
+      : PHOTO_DEFAULT;
+  });
+
+  /* ---------- 포트폴리오 필터 ---------- */
+  var moodFilters = $('#moodFilters');
+  var moodCards = $$('.mood-card');
+  var moodCount = $('#moodCount');
+  function applyMoodFilter(f) {
+    var shown = 0;
+    moodCards.forEach(function (card) {
+      var on = (f === 'all' || card.getAttribute('data-cat') === f);
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    if (moodCount) moodCount.textContent = '표시 ' + shown + '개 · 실제 촬영·제작 사진으로 교체해 사용합니다.';
+  }
+  if (moodFilters) {
+    $$('.filter-chip', moodFilters).forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        $$('.filter-chip', moodFilters).forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+        applyMoodFilter(chip.getAttribute('data-filter'));
+      });
+    });
+  }
+  applyMoodFilter('all');
+
+  /* ---------- 제출 ---------- */
+  var form = $('#bookingForm');
+  var doneBox = $('#formDone');
+  var doneText = $('#doneText');
+  var doneIco = doneBox ? doneBox.querySelector('.done-ico') : null;
+  var doneTitle = doneBox ? doneBox.querySelector('h3') : null;
+  var doneIcoDefault = doneIco ? doneIco.textContent : '';
+  var doneTitleDefault = doneTitle ? doneTitle.textContent : '';
+  var againBtn = $('#againBtn');
+  var submitBtn = $('#submitBtn');
+  var formStatus = $('#formStatus');
+  var loadedAt = Date.now();
+  var submitting = false;
+
+  function digits(v) { return String(v || '').replace(/\D/g, ''); }
+  function validPhone(v) { var d = digits(v); return d.length >= 9 && d.length <= 11 && /^0\d+$/.test(d); }
+  function makeId() { return 'sub-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+  function fileNames() {
+    if (!fPhoto || !fPhoto.files) return '';
+    var names = Array.prototype.slice.call(fPhoto.files, 0, 3).map(function (f) { return f.name; });
+    return names.length ? names.join(', ') + (fPhoto.files.length > 3 ? ' 외 ' + (fPhoto.files.length - 3) + '개' : '') : '';
+  }
+  function setFormError(field, show) {
+    var wrap = $('[data-field="' + field + '"]');
+    var err = $('#err-' + field);
+    if (wrap) wrap.classList.toggle('has-error', !!show);
+    if (err) err.hidden = !show;
+    if (!wrap) return;
+    var input = wrap.querySelector('input:not([type=hidden]), select, textarea');
+    if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
+  }
+
+  function collect() {
+    var cfg = typeConfig();
+    var est = calcEstimate();
+    var cnt = parseInt(fCount ? fCount.value : '', 10) || 0;
+    var opts = selectedOptions().map(function (o) { return o.v; });
+    var venue = fVenue ? fVenue.value : '';
+    var data = {
+      submissionId: makeId(),
+      name: ($('#f-name').value || '').trim(),
+      phone: ($('#f-phone').value || '').trim(),
+      topic: currentType,
+      date: ($('#f-date').value || '').trim(),
+      time: $('#f-time').value || '',
+      people: cnt > 0 && cfg ? (cnt + cfg.unit) : '',
+      venue: venue,
+      package: fPackage ? fPackage.value || '' : '',
+      options: opts.length ? opts.join(', ') : '없음',
+      budget: $('#f-budget').value || '',
+      photo: fileNames(),
+      estimate: est.total ? (est.text + ' · 예약금 ' + won(Math.round(est.total * 0.2 / 1000) * 1000)) : '',
+      depositAgree: $('#f-deposit').checked === true ? '동의' : '',
+      message: ($('#f-msg').value || '').trim(),
+      consent: $('#f-consent').checked === true,
+      website: ($('#f-website').value || '').trim(),
+      elapsedMs: Date.now() - loadedAt,
+      page: window.location.href.slice(0, 200),
+      referrer: document.referrer ? document.referrer.slice(0, 200) : ''
+    };
+    if (cfg && cfg.key === 'hair') {
+      data.hairStyle = $('#f-hair-style').value || '';
+      data.makeup = $('#f-makeup').value || '';
+    } else if (cfg && cfg.key === 'flower') {
+      data.flower = $('#f-flower').value || '';
+      data.color = $('#f-color').value || '';
+    } else if (cfg && cfg.key === 'cake') {
+      data.lettering = ($('#f-lettering').value || '').trim();
+      data.flavor = $('#f-flavor').value || '';
+      data.allergy = ($('#f-allergy').value || '').trim();
+      data.receive = $('#f-receive').value || '';
+    }
+    return data;
+  }
+
+  function validate(data) {
+    var ok = true, first = null;
+    function check(field, valid) {
+      setFormError(field, !valid);
+      if (!valid) { ok = false; if (!first) first = field; }
+    }
+    var ci = parseDate(data.date);
+    check('name', data.name.length >= 1);
+    check('phone', validPhone(data.phone));
+    check('topic', !!typeConfig());
+    check('date', !!ci && data.date >= todayStr() && dateStatus(data.date) === 'avail');
+    check('time', data.time !== '');
+    check('people', (parseInt(fCount ? fCount.value : '', 10) || 0) >= 1);
+    check('package', !!data.package);
+    check('deposit', data.depositAgree === '동의');
+    check('consent', data.consent === true);
+    if (first) {
+      var target = $('[data-field="' + first + '"] input:not([type=hidden]), [data-field="' + first + '"] select, [data-field="' + first + '"] textarea');
+      if (target) target.focus();
+    }
+    return ok;
+  }
+
+  function saveDemo(data) {
+    try {
+      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
+    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
+  }
+
+  function errorText(code) {
+    switch (code) {
+      case 'daily_limit': return '오늘 접수가 마감되었습니다. 스튜디오로 전화 문의해 주세요.';
+      case 'too_fast': return '잠시 후 다시 눌러 주세요.';
+      case 'busy': return '지금 접수가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.';
+      case 'missing_name': return '이름을 입력해 주세요.';
+      case 'invalid_phone': return '연락처를 다시 확인해 주세요.';
+      case 'consent_required': return '개인정보 수집·이용에 동의해 주세요.';
+      case 'invalid_date': return '날짜를 다시 확인해 주세요.';
+      case 'bad_request': return '입력 내용을 확인한 뒤 다시 시도해 주세요.';
+      default: return '접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.';
+    }
+  }
+
+  function send(endpoint, payload) {
+    var text = JSON.stringify(payload);
+    var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text };
+    return fetch(endpoint, Object.assign({}, opts, { redirect: 'follow' })).then(function (res) {
+      if (res.type === 'opaque') return { ok: true, pending: true };
+      return res.text().then(function (t) {
+        var json = null;
+        try { json = JSON.parse(t); } catch (e) { /* JSON 응답이 아닐 수 있음 */ }
+        if (json && json.ok === false) throw new Error(json.error || 'rejected');
+        if (!res.ok) throw new Error('http_' + res.status);
+        return json || { ok: true };
+      });
+    }, function () {
+      return fetch(endpoint, Object.assign({}, opts, { mode: 'no-cors' })).then(function () { return { ok: true, pending: true }; });
+    });
+  }
+
+  function showDone(data, pending) {
+    form.hidden = true;
+    doneBox.hidden = false;
+    doneBox.classList.toggle('is-pending', !!pending);
+    if (doneIco) doneIco.textContent = pending ? '…' : doneIcoDefault;
+    if (doneTitle) doneTitle.textContent = pending ? '접수 확인 중' : doneTitleDefault;
+    var summary = data.topic + (data.package ? ' · ' + data.package : '') + (data.date ? ' · ' + koDate(data.date) + ' ' + (data.time || '') : '');
+    doneText.textContent = pending
+      ? data.name + '님, 접수 확인 중입니다 — 스튜디오 확정 연락을 받아야 최종 완료됩니다.'
+      : (isDemo
+        ? data.name + '님, [' + summary + '] 예약·문의가 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다. (미리보기 시안이라 실제 접수·연락은 연결 후 시작됩니다.)'
+        : data.name + '님, [' + summary + '] 예약·문의가 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다.');
+    doneBox.focus();
+    doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var data = collect();
+      formStatus.textContent = '';
+      formStatus.classList.remove('is-error');
+      ['name', 'phone', 'topic', 'date', 'time', 'people', 'package', 'deposit', 'consent'].forEach(function (f) { setFormError(f, false); });
+
+      if (!validate(data)) return;
+      if (data.website) { showDone(data); return; }
+
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '접수 중…';
+
+      var job = isDemo
+        ? new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); })
+        : send(FORM_ENDPOINT, data);
+
+      job.then(function (result) {
+        if (isDemo) saveDemo(data);
+        showDone(data, !!(result && result.pending));
+      }).catch(function (err) {
+        formStatus.textContent = errorText(err && err.message);
+        formStatus.classList.add('is-error');
+      }).then(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '예약·문의 신청하기';
+      });
+    });
+
+    form.addEventListener('input', function (e) {
+      var wrap = e.target.closest ? e.target.closest('[data-field]') : null;
+      if (wrap) setFormError(wrap.getAttribute('data-field'), false);
+    });
+  }
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      form.reset();
+      form.hidden = false;
+      doneBox.hidden = true;
+      formStatus.textContent = '';
+      if (fDate) fDate.min = todayStr();
+      if (photoSummary) photoSummary.textContent = PHOTO_DEFAULT;
+      state.selected = '';
+      renderCalendar();
+      updateAvailHint('');
+      setType('');
+      loadedAt = Date.now();
+      var first = $('#f-name');
+      if (first) first.focus();
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* ---------- 초기화 ---------- */
+  renderCalendar();
+  updateAvailHint('');
+  setType('');
+
+  var ctaBar = $('#ctaBar');
+  var booking = $('#booking');
+  if (ctaBar && booking && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { ctaBar.classList.toggle('is-hidden', en.isIntersecting); });
+    }, { threshold: 0.28 });
+    io.observe(booking);
+  }
+})();
+</script>
+</body>
+</html>

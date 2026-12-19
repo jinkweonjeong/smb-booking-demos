@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>늘봄의원 | 연남동 내과·소아청소년과·피부과 진료 예약</title>
+<meta name="description" content="연남동 늘봄의원. 내과·소아청소년과·피부과 진료과를 선택하고 오늘·내일 예약 가능한 시간을 확인하세요. 비급여 진료비 안내, 초진 준비물, 민감정보 별도 동의 안내.">
+<link rel="canonical" href="https://jinkweonjeong.github.io/smb-booking-demos/clinic-health.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="늘봄의원">
+<meta property="og:title" content="늘봄의원 | 연남동 내과·소아청소년과·피부과 진료 예약">
+<meta property="og:description" content="진료과를 선택하면 오늘·내일 예약 가능한 시간을 보여 드립니다. 비급여 진료비 게시, 초진 준비물 안내.">
+<meta property="og:url" content="https://jinkweonjeong.github.io/smb-booking-demos/clinic-health.html">
+<meta property="og:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/pilates-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="676">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="늘봄의원 | 연남동 내과·소아청소년과·피부과 진료 예약">
+<meta name="twitter:description" content="진료과를 선택하면 오늘·내일 예약 가능한 시간을 보여 드립니다.">
+<meta name="twitter:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/pilates-hero.jpg">
+<meta name="theme-color" content="#1f6475">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f6475'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%EB%8A%98%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalClinic","name":"늘봄의원","description":"연남동 내과·소아청소년과·피부과 의원","telephone":"02-000-0000","address":{"@type":"PostalAddress","streetAddress":"서울 마포구 동진길 00, 3층","addressLocality":"서울","addressCountry":"KR"},"url":"https://jinkweonjeong.github.io/smb-booking-demos/clinic-health.html"}
+</script>
+<!-- =====================================================================
+  G11 · 병의원·건강 예약형 (신규 5개 그룹 데모)
+  작성: 정인우 피클 · [담당: 정인우 피클] · 샘플 의원 정보(상호·주소·전화·진료시간·진료비)는 모두 예시입니다.
+
+  [의료광고 규제 준수]
+  - 환자 작성 글·비교 이미지·효과를 단정하는 과장 표현을 넣지 않습니다.
+  - 비급여 진료비를 항목·금액으로 게시합니다(의료법 게시 기준 형식).
+  - 민감정보(건강정보)는 일반 개인정보 동의와 별도 체크박스(f-sensitive)로 수집·이용 동의를 받습니다.
+  - 예약 폼에서 받은 건강 관련 정보는 진료 예약·준비 목적으로만 사용합니다.
+
+  폼 연결: 아래 스크립트의 FORM_ENDPOINT 에 Apps Script 웹앱 주소를 넣으면 실제 접수로 바뀝니다.
+===================================================================== -->
+<style>
+@font-face{font-family:"Pretendard";src:url("demos/assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+:root{
+  --brand:#1f6475; --brand-dark:#154a57; --brand-soft:#e2f1f5; --accent:#2f8f86;
+  --bg:#f5fafb; --surface:#fff; --ink:#182428; --muted:#5b6e74; --line:#d9e8ec;
+  --ok:#1c7a4f; --ok-soft:#e7f4ec; --err:#b3261e;
+  --radius:18px; --shadow:0 10px 30px rgba(21,74,87,.1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#dde8ec;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:99;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.skip-link:focus{left:12px}
+section[id],.section{scroll-margin-top:64px}
+:focus-visible{outline:3px solid rgba(31,100,117,.55);outline-offset:2px}
+.page{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 50px rgba(0,0,0,.08)}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(245,250,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,232,236,.8)}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800}
+.top-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+
+.hero{padding:22px 20px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
+.hero h1{margin:14px 0 10px;font-size:30px;line-height:1.28;font-weight:800;letter-spacing:-.03em}
+.hero h1 .hl{color:var(--accent)}
+.lead{margin:0 0 16px;color:var(--muted);font-size:15.5px}
+.hero-grid{display:grid;gap:14px;min-width:0}
+.hero-copy,.hero-side{min-width:0}
+.hero-side{display:grid;gap:14px;align-content:start}
+.hero-cta{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin:0 0 14px}
+.hero-media{margin:0;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.hero-media svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.hero-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 16px 12px;background:var(--surface);font-size:13px;line-height:1.45;color:var(--muted)}
+.hero-caption strong{font-size:14.5px;font-weight:800;color:var(--brand-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
+
+/* 첫 화면: 진료과 → 빈 시간 칩 */
+.quick{margin:0 0 14px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.quick-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:800;color:var(--brand-dark)}
+.quick-title .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.quick-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
+.quick .field label{font-size:12.5px}
+.quick .field select{min-height:48px;padding:10px 10px;font-size:14.5px}
+.slot-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.slot-chip{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#f7fbfc;color:var(--brand-dark);font-size:13.5px;font-weight:800;cursor:pointer}
+.slot-chip:hover{border-color:var(--brand)}
+.slot-chip small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.slot-chip.is-picked{border-color:var(--brand);background:var(--brand);color:#fff}
+.slot-chip.is-picked small{color:rgba(255,255,255,.82)}
+.quick-result{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-size:13.5px;font-weight:700;line-height:1.5}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(31,100,117,.26)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+
+.section{padding:34px 20px;border-top:1px solid var(--line)}
+.section-head{margin-bottom:18px}
+.kicker{display:block;margin-bottom:2px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em}
+.section h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:15px}
+
+.cards{display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:flex-start;padding:18px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.card-ico{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-size:16px;font-weight:800}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .card-meta{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800}
+
+/* 진료과·의료진 */
+.dept-grid{display:grid;gap:14px}
+.dept-card{display:grid;gap:10px;padding:18px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.dept-top{display:flex;gap:12px;align-items:flex-start}
+.dept-ico{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--brand-soft);color:var(--brand-dark);font-size:16px;font-weight:800}
+.dept-name{margin:0 0 2px;font-size:17px;font-weight:800}
+.dept-doc{margin:0;color:var(--muted);font-size:13.5px}
+.dept-focus{margin:0;color:var(--ink);font-size:14px}
+.dept-card .hours-list{box-shadow:none}
+.dept-card .hours-list li{padding:10px 12px;font-size:13.5px}
+
+/* 진료 안내 표 */
+.symptom-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.symptom-list li{display:grid;gap:2px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.symptom-list li:last-child{border-bottom:0}
+.symptom-list .s-main{font-size:14.5px;font-weight:800}
+.symptom-list .s-sub{color:var(--muted);font-size:13px}
+.symptom-list .s-dept{color:var(--brand-dark);font-size:12.5px;font-weight:800}
+
+/* 비급여 진료비 */
+.fee-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;font-size:13.5px}
+.fee-table caption{caption-side:top;padding:0 0 8px;text-align:left;color:var(--muted);font-size:13px}
+.fee-table th,.fee-table td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.fee-table thead th{background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800}
+.fee-table tbody tr:last-child td{border-bottom:0}
+.fee-table td:last-child,.fee-table th:last-child{text-align:right;white-space:nowrap;font-weight:800;color:var(--brand-dark)}
+.fee-table td.fee-note-cell{text-align:left;font-weight:600;color:var(--muted);white-space:normal}
+.compliance-box{margin:14px 0 0;padding:12px 14px;border:1px solid #c9e0e4;border-radius:12px;background:#eef7f9;color:var(--brand-dark);font-size:12.5px;line-height:1.6}
+.compliance-box strong{font-weight:800}
+.notes{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.notes li{margin:4px 0}
+
+.booking{background:linear-gradient(180deg,var(--bg) 0%,#e8f3f6 100%)}
+.demo-note{display:block;margin:0 0 16px;padding:10px 12px;border:1px solid #f0dca8;border-radius:12px;background:#fff8e6;color:#6b5210;font-size:13px;line-height:1.55;font-weight:600}
+#bookingForm{display:grid;gap:14px}
+.form-grid{display:grid;gap:14px;min-width:0}
+.span-2{grid-column:1/-1}
+.subhead{grid-column:1/-1;margin:4px 0 -2px;padding-top:14px;border-top:1px dashed var(--line);color:var(--brand-dark);font-size:13px;font-weight:800;letter-spacing:.02em}
+.subhead:first-child{border-top:0;padding-top:0;margin-top:0}
+.field{display:grid;gap:6px;min-width:0}
+.field label,.field .field-label{font-size:14px;font-weight:800}
+.req{color:var(--accent)}
+.opt{color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease}
+.field textarea{min-height:92px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#9fb0b6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,100,117,.15);outline:none}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--err);background:#fffafa}
+.field-err{margin:0;color:var(--err);font-size:13px;font-weight:600}
+.field-hint{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.check-chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.check-chip input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--brand)}
+.check-chip:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radio-chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.radio-chip input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--brand)}
+.radio-chip:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark)}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden;opacity:0;pointer-events:none}
+.consent{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.consent.has-error{border-color:var(--err)}
+.consent.is-sensitive{border-color:#b7dbe2;background:#f3fafb}
+.consent.is-sensitive.has-error{border-color:var(--err);background:#fffafa}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:700;line-height:1.45}
+.check input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--brand)}
+.consent-detail{margin:8px 0 0 32px;color:var(--muted);font-size:13px}
+.consent-detail summary{padding:4px 0;color:var(--brand-dark);font-weight:700;cursor:pointer}
+.consent-detail p{margin:4px 0}
+.form-note{margin:0;color:var(--muted);font-size:12.5px;text-align:center}
+.form-status{margin:0;font-size:14px;font-weight:700;text-align:center}
+.form-status.is-error{color:var(--err)}
+.done{padding:26px 18px;border:1px solid #bfe3cf;border-radius:var(--radius);background:var(--ok-soft);text-align:center}
+.done-ico{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;font-size:26px;font-weight:800}
+.done h3{margin:0 0 6px;font-size:20px}
+.done p{margin:0 0 16px;color:#2c5a41;font-size:14px}
+.done.is-pending{border-color:#e7d9a8;background:#fdf7e3}
+.done.is-pending .done-ico{background:#a47a12}
+.done.is-pending p{color:#6b5410}
+
+.map-card{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.map-card svg{display:block;width:100%;height:auto}
+.loc-info{padding:0 2px 14px}
+.addr{margin:0 0 4px;font-size:16px;font-weight:800}
+.landmark{margin:0;color:var(--muted);font-size:14px}
+.loc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc-actions .btn:first-child{grid-column:1/-1}
+
+.hours-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.hours-list li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.hours-list li:last-child{border-bottom:0}
+.hours-list .day{font-weight:800}
+.hours-list .time{color:var(--muted);font-weight:600;text-align:right}
+.hours-list .closed .time{color:var(--brand)}
+
+.faq{display:grid;gap:8px;margin-top:14px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.faq-item summary{padding:14px 16px;font-size:14.5px;font-weight:800;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";float:right;color:var(--accent);font-weight:800}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:0;padding:0 16px 14px;color:var(--muted);font-size:13.5px}
+
+.footer{padding:26px 20px 118px;border-top:1px solid var(--line);background:#eaf3f5;color:var(--muted);font-size:12.5px;line-height:1.7}
+.footer .biz{display:grid;gap:2px;margin:0 0 10px}
+.footer strong{color:var(--ink);font-size:14px}
+.footer .copy{margin:0 0 6px}
+.sample-note{margin:0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:12px}
+
+.cta-bar{position:fixed;left:50%;bottom:0;z-index:40;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1.35fr;gap:8px;width:100%;max-width:480px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(245,250,251,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s ease,opacity .25s ease}
+.cta-bar.is-hidden{transform:translate(-50%,110%);opacity:0;pointer-events:none}
+.cta-bar .btn{min-height:50px;padding:10px 12px}
+@media (min-width:600px){.cta-bar{display:none}.footer{padding-bottom:26px}}
+@media (min-width:1000px){
+  .page{max-width:1120px;box-shadow:none}
+  .topbar{padding:14px 44px}
+  .hero{padding:44px 44px 40px}
+  .hero-grid{grid-template-columns:1.02fr .98fr;gap:44px;align-items:start}
+  .hero h1{font-size:42px}
+  .lead{font-size:17px}
+  .hero-cta{max-width:440px}
+  .section{padding:54px 44px}
+  .section-head p{max-width:660px}
+  .dept-grid{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards.cols-2{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr;gap:14px 20px;align-items:start}
+  .split-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .footer{padding:30px 44px}
+}
+@media (max-width:359px){.hero h1{font-size:25px}.hero-cta,.loc-actions{grid-template-columns:1fr}.field-row,.quick-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+
+<body data-place-query="늘봄의원 연남동" data-place-url="" data-tel="02-000-0000">
+
+<a class="skip-link" href="#booking">진료 예약 바로가기</a>
+
+<div class="page" id="top">
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">늘</span>늘봄의원</a>
+    <a class="top-call" data-nav="call" href="#location">☎ 전화 문의</a>
+  </header>
+
+  <main>
+
+    <!-- 히어로: 진료과 선택 → 빈 시간 확인 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">연남동 · 내과·소아청소년과·피부과 · 예약제</p>
+          <h1 id="hero-title">진료과 선택 → <span class="hl">오늘·내일 빈 시간</span> 확인</h1>
+          <p class="lead">진료과와 초진·재진을 고르면 예약 가능한 시간을 보여 드립니다. 예약 없이 방문하시면 대기가 길어질 수 있습니다.</p>
+
+          <div class="quick" id="quickCheck">
+            <p class="quick-title"><span class="dot" aria-hidden="true"></span>예약 가능한 시간 빠른 확인</p>
+            <div class="quick-grid">
+              <div class="field">
+                <label for="q-dept">진료과</label>
+                <select id="q-dept">
+                  <option value="내과" selected>내과</option>
+                  <option value="소아청소년과">소아청소년과</option>
+                  <option value="피부과">피부과</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-visit">초진 / 재진</label>
+                <select id="q-visit">
+                  <option value="초진" selected>초진</option>
+                  <option value="재진">재진</option>
+                </select>
+              </div>
+            </div>
+            <div class="slot-chips" id="slotChips" role="group" aria-label="예약 가능한 시간"></div>
+            <p class="quick-result" id="quickResult" role="status" aria-live="polite">진료과를 고르면 가까운 빈 시간을 보여 드립니다.</p>
+          </div>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#booking">예약하기</a>
+            <a class="btn btn-ghost" href="#depts">진료과·의료진</a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <figure class="hero-media">
+            <svg viewBox="0 0 800 600" role="img" aria-labelledby="hero-art-title hero-art-desc">
+              <title id="hero-art-title">늘봄의원 — 진료 접수처 일러스트</title>
+              <desc id="hero-art-desc">밝은 창가에 놓인 접수 데스크, 대기 의자, 화분과 진료 가방이 있는 의원 로비 일러스트</desc>
+              <defs>
+                <linearGradient id="g11bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dceef2"/><stop offset="1" stop-color="#f8fcfd"/></linearGradient>
+              </defs>
+              <rect width="800" height="600" fill="url(#g11bg)"/>
+              <!-- 창 -->
+              <rect x="56" y="48" width="260" height="210" rx="12" fill="#c9e3ea"/>
+              <rect x="56" y="48" width="260" height="210" rx="12" fill="none" stroke="#9ec5d0" stroke-width="6"/>
+              <path d="M186 48 v210 M56 150 h260" stroke="#9ec5d0" stroke-width="5"/>
+              <circle cx="120" cy="106" r="22" fill="#ffe6ae" opacity=".85"/>
+              <!-- 벽 시계 -->
+              <circle cx="680" cy="110" r="44" fill="#fff" stroke="#1f6475" stroke-width="8"/>
+              <path d="M680 110 v-24 M680 110 l18 10" stroke="#1f6475" stroke-width="6" stroke-linecap="round"/>
+              <!-- 벽 안내판 -->
+              <rect x="500" y="180" width="230" height="70" rx="12" fill="#e2f1f5" stroke="#b7d8e0" stroke-width="4"/>
+              <path d="M524 206 h150 M524 226 h110" stroke="#1f6475" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+              <!-- 접수 데스크 -->
+              <rect x="92" y="392" width="420" height="34" rx="10" fill="#bfe0e6"/>
+              <rect x="92" y="426" width="420" height="86" rx="10" fill="#a9d4dc"/>
+              <rect x="120" y="448" width="120" height="46" rx="8" fill="#e2f1f5"/>
+              <rect x="360" y="448" width="120" height="46" rx="8" fill="#e2f1f5"/>
+              <!-- 모니터 -->
+              <rect x="250" y="330" width="118" height="72" rx="8" fill="#1f6475"/>
+              <rect x="262" y="342" width="94" height="48" rx="4" fill="#eaf7fa"/>
+              <path d="M300 402 h18 l8 14 h-34 z" fill="#154a57"/>
+              <!-- 대기 의자 -->
+              <rect x="548" y="392" width="180" height="26" rx="10" fill="#7fb7c2"/>
+              <rect x="548" y="418" width="180" height="30" rx="8" fill="#5f9fad"/>
+              <rect x="560" y="448" width="12" height="62" rx="4" fill="#3f7f8e"/>
+              <rect x="704" y="448" width="12" height="62" rx="4" fill="#3f7f8e"/>
+              <!-- 진료 가방 -->
+              <rect x="588" y="352" width="76" height="46" rx="10" fill="#1f6475"/>
+              <rect x="612" y="336" width="28" height="22" rx="8" fill="none" stroke="#1f6475" stroke-width="8"/>
+              <path d="M626 362 v26 M613 375 h26" stroke="#e2f1f5" stroke-width="7" stroke-linecap="round"/>
+              <!-- 화분 -->
+              <path d="M742 512 h44 l-8 46 h-28 z" fill="#c98a5f"/>
+              <path d="M764 512 q-30 -34 -10 -68 q24 26 16 68 q28 -24 56 -12 q-24 24 -56 18" fill="#4f917f"/>
+              <!-- 바닥 선 -->
+              <path d="M40 558 h720" stroke="#c3dde4" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <figcaption class="hero-caption"><strong>진료과 선택 → 오늘·내일 빈 시간 확인</strong><span>예약제 · 주차 2대 · 토요일 오전 진료</span></figcaption>
+          </figure>
+          <ul class="chips" aria-label="늘봄의원 안내">
+            <li>내과</li>
+            <li>소아청소년과</li>
+            <li>피부과</li>
+            <li>토요일 오전 진료</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ① 진료과·의료진 -->
+    <section class="section" id="depts" aria-labelledby="depts-title">
+      <div class="section-head">
+        <span class="kicker">DEPARTMENTS</span>
+        <h2 id="depts-title">진료과·의료진</h2>
+        <p>진료과별 전문의와 진료 시간을 안내합니다. 휴진·대체 진료 일정은 전화로 확인해 주세요.</p>
+      </div>
+      <div class="dept-grid">
+        <article class="dept-card">
+          <div class="dept-top">
+            <div class="dept-ico" aria-hidden="true">內</div>
+            <div>
+              <h3 class="dept-name">내과</h3>
+              <p class="dept-doc">김도현 대표원장 · 내과 전문의</p>
+            </div>
+          </div>
+          <p class="dept-focus">진료 분야: 감기·발열, 고혈압·당뇨·이상지질혈증, 소화기 증상, 건강검진 상담</p>
+          <ul class="hours-list">
+            <li><span class="day">월·수·금</span><span class="time">09:00 – 18:00</span></li>
+            <li><span class="day">화·목</span><span class="time">14:00 – 18:00</span></li>
+            <li><span class="day">토요일</span><span class="time">09:00 – 13:00</span></li>
+            <li class="closed"><span class="day">일요일·공휴일</span><span class="time">휴진</span></li>
+          </ul>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-top">
+            <div class="dept-ico" aria-hidden="true">小</div>
+            <div>
+              <h3 class="dept-name">소아청소년과</h3>
+              <p class="dept-doc">이서연 전문의 · 소아청소년과 전문의</p>
+            </div>
+          </div>
+          <p class="dept-focus">진료 분야: 영유아 검진, 예방접종, 발열·기침·성장 상담, 알레르기 상담</p>
+          <ul class="hours-list">
+            <li><span class="day">월 – 금</span><span class="time">09:30 – 17:30</span></li>
+            <li><span class="day">토요일</span><span class="time">09:30 – 13:00</span></li>
+            <li class="closed"><span class="day">일요일·공휴일</span><span class="time">휴진</span></li>
+          </ul>
+        </article>
+
+        <article class="dept-card">
+          <div class="dept-top">
+            <div class="dept-ico" aria-hidden="true">皮</div>
+            <div>
+              <h3 class="dept-name">피부과</h3>
+              <p class="dept-doc">박지우 전문의 · 피부과 전문의</p>
+            </div>
+          </div>
+          <p class="dept-focus">진료 분야: 피부 발진·가려움, 여드름, 습진·건선, 피부 검진 상담</p>
+          <ul class="hours-list">
+            <li><span class="day">화·목</span><span class="time">10:00 – 18:00</span></li>
+            <li><span class="day">토요일</span><span class="time">10:00 – 14:00</span></li>
+            <li class="closed"><span class="day">월·수·금·일</span><span class="time">휴진</span></li>
+          </ul>
+        </article>
+      </div>
+      <ul class="notes">
+        <li>점심시간은 13:00 – 14:00이며, 접수 마감은 오전 12:30 · 오후 17:30(토요일은 진료 종료 30분 전)입니다.</li>
+        <li>위 진료 시간·의료진 정보는 샘플 예시입니다. 실제 의원 정보로 교체해 사용합니다.</li>
+        <li>의료진 소개는 자격·전문 분야 등 확인된 사실만 표기합니다.</li>
+      </ul>
+    </section>
+
+    <!-- ② 진료 안내 -->
+    <section class="section" id="symptom" aria-labelledby="symptom-title">
+      <div class="section-head">
+        <span class="kicker">SYMPTOMS</span>
+        <h2 id="symptom-title">진료 안내 — 증상별 진료과·검사 항목</h2>
+        <p>내 증상이 어느 과에 맞는지 확인해 보세요. 판단이 어려우면 ‘잘 모르겠음’을 선택하시면 접수 시 안내해 드립니다.</p>
+      </div>
+      <ul class="symptom-list">
+        <li><span class="s-main">감기·발열·기침·인후통</span><span class="s-dept">내과 · 소아청소년과</span><span class="s-sub">확인 검사: 혈액검사, 인플루엔자·코로나 신속검사</span></li>
+        <li><span class="s-main">복통·소화불량·속쓰림</span><span class="s-dept">내과</span><span class="s-sub">확인 검사: 혈액·소변검사, 필요 시 복부 초음파</span></li>
+        <li><span class="s-main">고혈압·당뇨·이상지질혈증 관리</span><span class="s-dept">내과</span><span class="s-sub">확인 검사: 혈압·혈액검사, 필요 시 심전도</span></li>
+        <li><span class="s-main">피부 발진·가려움·여드름</span><span class="s-dept">피부과</span><span class="s-sub">확인 검사: 피부 현미경 검사, 필요 시 알레르기 검사</span></li>
+        <li><span class="s-main">영유아 검진·예방접종·성장 상담</span><span class="s-dept">소아청소년과</span><span class="s-sub">확인 항목: 성장 기록, 예방접종력, 문진</span></li>
+        <li><span class="s-main">어느 과인지 잘 모르겠어요</span><span class="s-dept">접수 시 안내</span><span class="s-sub">예약 폼에서 ‘잘 모르겠음’을 선택하거나 전화로 문의해 주세요.</span></li>
+      </ul>
+      <div class="compliance-box">
+        <strong>안내</strong> — 증상에 따라 진료과와 검사 항목이 달라질 수 있으며, 검사는 진료 후 의료진 판단에 따라 진행합니다.
+        갑작스러운 흉통·호흡곤란·의식 저하 등 응급 증상이 있으면 즉시 119에 연락하거나 가까운 응급실을 이용해 주세요.
+      </div>
+    </section>
+
+    <!-- ③ 비급여 진료비 안내 (게시 의무) -->
+    <section class="section" id="noncovered" aria-labelledby="noncovered-title">
+      <div class="section-head">
+        <span class="kicker">NON-COVERED FEES</span>
+        <h2 id="noncovered-title">비급여 진료비 안내</h2>
+        <p>의료법에 따라 비급여 진료 항목과 금액을 안내합니다. 진료 전에 항목·금액을 확인해 주세요.</p>
+      </div>
+      <table class="fee-table">
+        <caption>비급여 진료비 게시 (기준일 2026-12-01 · 샘플)</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">비고</th><th scope="col">금액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>혈액검사 (기본 12종)</td><td class="fee-note-cell">검사 항목에 따라 추가</td><td>35,000원</td></tr>
+          <tr><td>소변검사</td><td class="fee-note-cell">현미경 포함</td><td>8,000원</td></tr>
+          <tr><td>심전도 검사</td><td class="fee-note-cell">1회</td><td>20,000원</td></tr>
+          <tr><td>복부 초음파</td><td class="fee-note-cell">부위·범위에 따라</td><td>80,000원</td></tr>
+          <tr><td>인플루엔자 신속검사</td><td class="fee-note-cell">1종 · 1회</td><td>25,000원</td></tr>
+          <tr><td>피부 현미경 검사</td><td class="fee-note-cell">1회</td><td>15,000원</td></tr>
+          <tr><td>여드름 압출·관리</td><td class="fee-note-cell">1회 · 부위에 따라</td><td>50,000원</td></tr>
+          <tr><td>피부 레이저 시술</td><td class="fee-note-cell">1회 · 부위·범위에 따라, 상담 후 확정</td><td>100,000원~</td></tr>
+          <tr><td>예방접종 (성인 독감 4가)</td><td class="fee-note-cell">1회 · 백신 수급에 따라</td><td>35,000원</td></tr>
+          <tr><td>예방접종 (대상포진)</td><td class="fee-note-cell">1회 · 백신 종류에 따라</td><td>120,000원~</td></tr>
+          <tr><td>비타민 주사</td><td class="fee-note-cell">1회</td><td>20,000원</td></tr>
+          <tr><td>자율 건강검진 (공단 외)</td><td class="fee-note-cell">검진 항목 선택 후 안내</td><td>상담 후 안내</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>위 금액은 예시로 작성한 샘플 비급여 진료비입니다. 실제 의원 게시 기준으로 교체해 사용합니다.</li>
+        <li>비급여 진료비는 진료 내용·범위·재료에 따라 달라질 수 있으므로 진료 전에 접수 창구 또는 전화로 확인해 주세요.</li>
+        <li>급여 항목은 건강보험 적용으로 본인부담금이 달라집니다. 보험·실비 적용 여부는 보험사에 확인해 주세요.</li>
+      </ul>
+      <div class="compliance-box">
+        <strong>의료광고 준수 안내</strong> — 본 페이지는 의료광고 관련 법령을 준수합니다. 비급여 진료비는 게시 기준에 따라 안내하며, 특정 진료의 효과나 결과를 단정하는 표현은 사용하지 않습니다.
+      </div>
+    </section>
+
+    <!-- ④ 예약 폼 -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="section-head">
+        <span class="kicker">BOOKING</span>
+        <h2 id="booking-title">진료 예약</h2>
+        <p>진료과·시간을 남겨 주시면 <strong> 영업시간 기준 30분 내</strong> 전화 또는 문자로 예약을 확정해 드립니다.</p>
+      </div>
+
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-grid">
+          <p class="subhead">진료 정보</p>
+
+          <div class="field" data-field="topic">
+            <label for="f-topic">진료과 <span class="req">*</span></label>
+            <select id="f-topic" name="topic" required>
+              <option value="">진료과를 선택해 주세요</option>
+              <option value="내과">내과</option>
+              <option value="소아청소년과">소아청소년과</option>
+              <option value="피부과">피부과</option>
+              <option value="잘 모르겠음">잘 모르겠음 (접수 시 안내)</option>
+            </select>
+            <p class="field-err" id="err-topic" hidden>진료과를 선택해 주세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-doctor">의사 선택</label>
+            <select id="f-doctor" name="doctor">
+              <option value="지정 안 함 (접수 시 배정)">지정 안 함 (접수 시 배정)</option>
+            </select>
+          </div>
+
+          <div class="field span-2" data-field="visit">
+            <span class="field-label" id="visit-label">초진 / 재진 <span class="req">*</span></span>
+            <div class="radios" role="radiogroup" aria-labelledby="visit-label">
+              <label class="radio-chip"><input type="radio" name="visit" value="초진" checked> 초진</label>
+              <label class="radio-chip"><input type="radio" name="visit" value="재진"> 재진</label>
+            </div>
+          </div>
+
+          <div class="field span-2" data-field="symptom">
+            <span class="field-label" id="symptom-label">증상·검진 항목 <span class="opt">(여러 개 선택 · 선택)</span></span>
+            <div class="checks" role="group" aria-labelledby="symptom-label">
+              <label class="check-chip"><input type="checkbox" name="symptom" value="감기·발열"> 감기·발열</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="기침·가래"> 기침·가래</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="복통·소화불량"> 복통·소화불량</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="어지럼·두통"> 어지럼·두통</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="피부 발진·가려움"> 피부 발진·가려움</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="여드름"> 여드름</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="예방접종"> 예방접종</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="건강검진 상담"> 건강검진 상담</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="혈압·혈당"> 혈압·혈당</label>
+              <label class="check-chip"><input type="checkbox" name="symptom" value="기타"> 기타</label>
+            </div>
+          </div>
+
+          <div class="field" data-field="date">
+            <label for="f-date">희망 날짜 <span class="req">*</span></label>
+            <input id="f-date" name="date" type="date" required>
+            <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="time">
+            <label for="f-time">희망 시간 <span class="req">*</span></label>
+            <select id="f-time" name="time" required>
+              <option value="">시간을 선택해 주세요</option>
+            </select>
+            <p class="field-err" id="err-time" hidden>시간을 선택해 주세요.</p>
+            <p class="field-hint" id="timeHint">위 빠른 확인에서 시간을 누르면 자동으로 채워집니다.</p>
+          </div>
+
+          <p class="subhead">환자 정보</p>
+
+          <div class="field" data-field="name">
+            <label for="f-name">환자 이름(예약자) <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
+            <p class="field-err" id="err-name" hidden>이름을 입력해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="birth">
+            <label for="f-birth">생년월일 <span class="req">*</span></label>
+            <input id="f-birth" name="birth" type="date" max="2026-12-31" required>
+            <p class="field-err" id="err-birth" hidden>생년월일을 정확히 입력해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="phone">
+            <label for="f-phone">연락처 <span class="req">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required>
+            <p class="field-err" id="err-phone" hidden>연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+          </div>
+
+          <div class="field">
+            <label for="f-insurance">보험·실비 여부 <span class="opt">(선택)</span></label>
+            <select id="f-insurance" name="insurance">
+              <option value="모르겠음">모르겠음</option>
+              <option value="건강보험(급여)">건강보험 (급여)</option>
+              <option value="건강보험+실비">건강보험 + 실비보험</option>
+              <option value="비급여(일반)">비급여 (일반)</option>
+            </select>
+          </div>
+
+          <p class="subhead">확인·동의</p>
+
+          <div class="consent span-2" data-field="prepare" id="prepareBox">
+            <label class="check" for="f-prepare">
+              <input id="f-prepare" name="prepare" type="checkbox">
+              <span>[확인] 초진 준비 안내를 확인했습니다 — 신분증, 복용 중인 약 목록을 가지고 방문합니다.</span>
+            </label>
+            <details class="consent-detail">
+              <summary>초진 준비물·예약 규정 보기</summary>
+              <p>· 준비물: 신분증, 건강보험증(또는 신분증), 복용 중인 약 목록·약 봉투, 이전 진료기록·검사결과지, 소아는 예방접종 수첩</p>
+              <p>· 예약 시간 10분 전에 도착해 주세요. 예약 변경·취소는 진료 1시간 전까지 전화로 알려 주세요.</p>
+            </details>
+            <p class="field-err" id="err-prepare" hidden>초진 준비 안내를 확인해 주세요.</p>
+          </div>
+
+          <!-- 민감정보(건강정보) 별도 동의 -->
+          <div class="consent is-sensitive span-2" data-field="sensitive" id="sensitiveBox">
+            <label class="check" for="f-sensitive">
+              <input id="f-sensitive" name="sensitive" type="checkbox" required>
+              <span>[필수] 민감정보(건강정보) 수집·이용에 별도로 동의합니다.</span>
+            </label>
+            <details class="consent-detail">
+              <summary>민감정보 수집 항목·이용 목적·보유 기간 보기</summary>
+              <p>· 수집 항목(건강정보): 증상·검진 항목, 생년월일, 보험·실비 여부, 요청 사항에 포함된 건강 관련 내용</p>
+              <p>· 이용 목적: 진료 예약 확인, 진료 준비 및 접수 안내</p>
+              <p>· 보유 기간: 진료 완료 후 6개월 이내 파기(법령에 별도 규정이 있는 경우 제외)</p>
+              <p>· 건강정보는 일반 개인정보와 별도로 동의를 받아 수집하며, 동의한 목적으로만 이용합니다.</p>
+              <p>· 동의를 거부할 권리가 있으며, 거부 시 진료 예약이 제한됩니다.</p>
+            </details>
+            <p class="field-err" id="err-sensitive" hidden>민감정보(건강정보) 수집·이용에 동의해 주세요.</p>
+          </div>
+
+          <div class="consent span-2" data-field="consent">
+            <label class="check" for="f-consent">
+              <input id="f-consent" name="consent" type="checkbox" required>
+              <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+            </label>
+            <details class="consent-detail">
+              <summary>수집 항목·이용 목적·보유 기간 보기</summary>
+              <p>· 수집 항목: 환자 이름, 생년월일, 연락처, 진료과, 의사, 초진·재진, 증상·검진 항목, 희망 날짜·시간, 보험·실비 여부, 요청 사항</p>
+              <p>· 이용 목적: 진료 예약 확인 및 예약 안내 연락</p>
+              <p>· 보유 기간: 진료 완료 후 6개월 이내 파기(법령에 별도 규정이 있는 경우 제외)</p>
+              <p>· 동의를 거부할 권리가 있으며, 거부 시 진료 예약 접수가 어렵습니다.</p>
+            </details>
+            <p class="field-err" id="err-consent" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+          </div>
+
+          <div class="field span-2">
+            <label for="f-msg">요청 사항 <span class="opt">(선택)</span></label>
+            <textarea id="f-msg" name="message" rows="3" maxlength="1000" placeholder="진료 때 전달할 요청 사항을 적어 주세요. 주민등록번호·상세 병력 등 민감한 정보는 적지 마세요."></textarea>
+            <p class="field-hint">예약 확인 문자를 받을 수 있도록 연락처를 정확히 입력해 주세요. 응급 증상은 119 또는 응급실로 연락해 주세요.</p>
+          </div>
+
+          <div class="hp span-2" aria-hidden="true">
+            <label for="f-website">웹사이트</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">진료 예약하기</button>
+        <p class="form-note">입력하신 건강정보는 진료 예약·준비 목적으로만 사용합니다.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="done" id="formDone" hidden tabindex="-1">
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <h3>진료 예약이 접수되었습니다</h3>
+        <p id="doneText">확인 후 30분 내 연락드리겠습니다.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="againBtn">다른 예약 남기기</button>
+      </div>
+    </section>
+
+    <!-- ⑤ 초진 준비물·주차·위치 / FAQ -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="section-head">
+        <span class="kicker">LOCATION</span>
+        <h2 id="location-title">찾아오시는 길</h2>
+        <p>네이버 지도에서 ‘늘봄의원’으로 검색하셔도 됩니다.</p>
+      </div>
+      <figure class="map-card">
+        <svg viewBox="0 0 1000 520" role="img" aria-label="늘봄의원 약도 — 홍대입구역 3번 출구 도보 6분">
+          <rect width="1000" height="520" fill="#eef5f7"/>
+          <rect y="200" width="1000" height="56" fill="#fff"/>
+          <rect y="200" width="1000" height="56" fill="none" stroke="#d3e1e5" stroke-width="2"/>
+          <rect y="214" width="1000" height="6" fill="#f2c94c" opacity=".55"/>
+          <rect x="470" width="44" height="520" fill="#fff"/>
+          <rect x="470" width="44" height="520" fill="none" stroke="#d3e1e5" stroke-width="2"/>
+          <rect x="60" y="52" width="320" height="112" rx="12" fill="#d9e8ec"/>
+          <rect x="60" y="296" width="320" height="168" rx="12" fill="#d9e8ec"/>
+          <rect x="560" y="52" width="220" height="112" rx="12" fill="#d9e8ec"/>
+          <rect x="560" y="296" width="220" height="168" rx="12" fill="#e1edf0"/>
+          <rect x="830" y="52" width="120" height="412" rx="12" fill="#e6eff2"/>
+          <circle cx="492" cy="230" r="17" fill="#2f6fed"/>
+          <text x="492" y="236" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#fff">3</text>
+          <text x="530" y="237" font-family="sans-serif" font-size="19" font-weight="700" fill="#4b5f66">홍대입구역 3번 출구</text>
+          <g transform="translate(640 268)">
+            <ellipse cx="0" cy="104" rx="34" ry="10" fill="#000" opacity=".12"/>
+            <path d="M0 96 C-12 74 -44 40 -44 2 A44 44 0 1 1 44 2 C44 40 12 74 0 96 Z" fill="#1f6475"/>
+            <circle cx="0" cy="2" r="17" fill="#fff"/>
+            <circle cx="0" cy="2" r="8" fill="#2f8f86"/>
+          </g>
+          <rect x="550" y="380" width="320" height="46" rx="12" fill="#fff" opacity=".95"/>
+          <text x="710" y="409" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#154a57">늘봄의원 · 3층</text>
+        </svg>
+      </figure>
+      <div class="loc-info">
+        <p class="addr">서울 마포구 동진길 00, 3층 (연남동)</p>
+        <p class="landmark">홍대입구역 3번 출구 도보 6분 · 건물 뒤 주차 2대 · 만차 시 인근 공영주차장</p>
+      </div>
+      <div class="loc-actions">
+        <a class="btn btn-primary" data-nav="place" href="#location" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+        <a class="btn btn-ghost" data-nav="route" href="#location" target="_blank" rel="noopener noreferrer">길찾기</a>
+        <a class="btn btn-ghost" data-nav="call" href="#location">전화하기</a>
+      </div>
+
+      <div class="cards cols-2" style="margin-top:18px">
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">持</div>
+          <div><h3>초진 준비물</h3><p>신분증, 건강보험증(또는 신분증), 복용 중인 약 목록·약 봉투, 이전 진료기록·검사결과지. 소아는 예방접종 수첩을 챙겨 주세요.</p><span class="card-meta">예약 시간 10분 전 도착</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">P</div>
+          <div><h3>주차·대중교통</h3><p>건물 뒤 주차 2대(접수 시 차량 번호 등록). 만차 시 인근 공영주차장을 이용해 주세요. 홍대입구역 3번 출구 도보 6분.</p><span class="card-meta">주차 2대</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">取</div>
+          <div><h3>예약 변경·취소</h3><p>진료 1시간 전까지 전화로 알려 주세요. 예약 시간 10분 이상 늦으면 대기가 길어질 수 있고, 반복적인 노쇼는 다음 예약이 제한될 수 있습니다.</p><span class="card-meta">1시간 전까지</span></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">費</div>
+          <div><h3>비급여 진료비 확인</h3><p>비급여 항목·금액은 위 ‘비급여 진료비 안내’ 표와 접수 창구에서 확인할 수 있습니다. 진료 전에 꼭 확인해 주세요.</p><span class="card-meta">게시 기준일 2026-12-01</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hours" aria-labelledby="hours-title">
+      <div class="section-head">
+        <span class="kicker">HOURS</span>
+        <h2 id="hours-title">진료 시간</h2>
+      </div>
+      <ul class="hours-list">
+        <li><span class="day">내과</span><span class="time">월·수·금 09:00–18:00 · 화·목 14:00–18:00 · 토 09:00–13:00</span></li>
+        <li><span class="day">소아청소년과</span><span class="time">월–금 09:30–17:30 · 토 09:30–13:00</span></li>
+        <li><span class="day">피부과</span><span class="time">화·목 10:00–18:00 · 토 10:00–14:00</span></li>
+        <li><span class="day">점심시간</span><span class="time">13:00 – 14:00</span></li>
+        <li class="closed"><span class="day">일요일 · 공휴일</span><span class="time">휴진</span></li>
+      </ul>
+      <ul class="notes">
+        <li>접수 마감: 오전 12:30 · 오후 17:30 (토요일은 진료 종료 30분 전)</li>
+        <li>예약 확인 연락은 영업시간 기준 30분 내 드립니다.</li>
+        <li>응급 증상이 있으면 예약을 기다리지 말고 119 또는 가까운 응급실을 이용해 주세요.</li>
+      </ul>
+
+      <div class="faq">
+        <details class="faq-item">
+          <summary>예약 없이 방문해도 되나요?</summary>
+          <p>진료는 가능하지만 대기가 길어질 수 있습니다. 예약을 남겨 주시면 대기 시간을 줄일 수 있습니다. 예약 시간에 맞춰 10분 전에 도착해 주세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>초진인데 무엇을 준비하나요?</summary>
+          <p>신분증과 복용 중인 약 목록(약 봉투)을 가지고 오세요. 이전 병원의 검사결과지가 있으면 함께 가져오시면 도움이 됩니다. 소아는 예방접종 수첩을 챙겨 주세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>비급여 진료비는 어디서 확인하나요?</summary>
+          <p>이 페이지의 ‘비급여 진료비 안내’ 표와 의원 접수 창구에서 확인할 수 있습니다. 진료 내용에 따라 금액이 달라질 수 있으므로 진료 전에 확인해 주세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>입력한 건강정보는 어떻게 보관하나요?</summary>
+          <p>예약·진료 준비 목적으로만 이용하고, 진료 완료 후 6개월 이내 파기합니다. 일반 개인정보 동의와 별도로 민감정보(건강정보) 동의를 받습니다.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="biz">
+      <strong>늘봄의원</strong>
+      <span>대표 김도현 · 사업자등록번호 000-00-00000 · 의료기관 개설번호 00000000</span>
+      <span>서울 마포구 동진길 00, 3층 · 02-000-0000</span>
+    </div>
+    <p class="copy">© 2026 늘봄의원</p>
+    <p class="sample-note">예약폼 데모용 샘플 페이지입니다. 상호·주소·전화·진료시간·진료비는 모두 예시이며, 첫 화면 그림은 일러스트입니다. 실제 의원 정보로 교체해 사용합니다.</p>
+  </footer>
+
+</div>
+
+<nav class="cta-bar" id="ctaBar" aria-label="바로 연락하기">
+  <a class="btn btn-ghost" data-nav="call" href="#location">전화 예약</a>
+  <a class="btn btn-primary" href="#booking">진료 예약</a>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
+  var FORM_ENDPOINT = '';
+  var DEMO_LATENCY_MS = 450;
+  var STORAGE_KEY = 'smb-booking-demo-submissions';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* =====================================================================
+     [교체] 진료과별 진료 시간표(요일: 0=일 … 6=토) · 의사 목록
+     ===================================================================== */
+  var DEPTS = {
+    '내과': {
+      doctors: ['지정 안 함 (해당 과 의료진)', '김도현 대표원장 (내과 전문의)'],
+      days: {
+        0: [],
+        1: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        2: ['14:30', '15:30', '16:30'],
+        3: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        4: ['14:30', '15:30', '16:30'],
+        5: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        6: ['09:30', '10:30', '11:30']
+      }
+    },
+    '소아청소년과': {
+      doctors: ['지정 안 함 (해당 과 의료진)', '이서연 전문의 (소아청소년과 전문의)'],
+      days: {
+        0: [],
+        1: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        2: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        3: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        4: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        5: ['09:30', '10:30', '11:30', '14:30', '15:30', '16:30'],
+        6: ['09:30', '10:30', '11:30']
+      }
+    },
+    '피부과': {
+      doctors: ['지정 안 함 (해당 과 의료진)', '박지우 전문의 (피부과 전문의)'],
+      days: {
+        0: [],
+        1: [],
+        2: ['10:30', '11:30', '14:30', '15:30', '16:30'],
+        3: [],
+        4: ['10:30', '11:30', '14:30', '15:30', '16:30'],
+        5: [],
+        6: ['10:30', '11:30']
+      }
+    }
+  };
+  var TIME_SLOTS = [];
+  (function () { for (var h = 9; h <= 17; h++) { TIME_SLOTS.push(pad(h) + ':00'); TIME_SLOTS.push(pad(h) + ':30'); } TIME_SLOTS.push('18:00'); })();
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+    var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (d.getFullYear() !== +p[0] || d.getMonth() !== +p[1] - 1 || d.getDate() !== +p[2]) return null;
+    return d;
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function fmtDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function koDateShort(dateStr) {
+    var d = parseDate(dateStr); if (!d) return '';
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + wd + ')';
+  }
+  function dayLabel(dateStr) {
+    var t = todayStr();
+    var tom = fmtDate(addDays(new Date(), 1));
+    if (dateStr === t) return '오늘';
+    if (dateStr === tom) return '내일';
+    var d = parseDate(dateStr);
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return (d.getMonth() + 1) + '/' + d.getDate() + '(' + wd + ')';
+  }
+
+  var body = document.body;
+  var placeQuery = (body.getAttribute('data-place-query') || '').trim();
+  var placeUrlOverride = (body.getAttribute('data-place-url') || '').trim();
+  var tel = (body.getAttribute('data-tel') || '').replace(/[^\d+]/g, '');
+  var placeUrl = placeUrlOverride || (placeQuery ? 'https://map.naver.com/p/search/' + encodeURIComponent(placeQuery) : '');
+  $$('[data-nav="place"]').forEach(function (a) { if (placeUrl) { a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+  $$('[data-nav="route"]').forEach(function (a) { if (placeUrl) { a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+  $$('[data-nav="call"]').forEach(function (a) { if (tel) a.href = 'tel:' + tel; });
+
+  var isDemo = !FORM_ENDPOINT;
+  var demoNotice = $('#demoNotice');
+  if (isDemo && demoNotice) demoNotice.hidden = false;
+
+  /* ---------- 시간 select 채우기 ---------- */
+  var fTime = $('#f-time');
+  if (fTime) {
+    TIME_SLOTS.forEach(function (t) {
+      var o = document.createElement('option'); o.value = t; o.textContent = t; fTime.appendChild(o);
+    });
+    var oLast = document.createElement('option'); oLast.value = '시간 협의'; oLast.textContent = '시간 협의'; fTime.appendChild(oLast);
+  }
+
+  /* ---------- 첫 화면: 빈 시간 칩 ---------- */
+  var qDept = $('#q-dept'), qVisit = $('#q-visit');
+  var slotChips = $('#slotChips'), quickResult = $('#quickResult');
+  var pickedSlot = null;
+
+  function buildSlots(dept) {
+    var cfg = DEPTS[dept];
+    if (!cfg) return [];
+    var out = [];
+    var now = new Date();
+    var nowMinutes = now.getHours() * 60 + now.getMinutes();
+    for (var i = 0; i < 7 && out.length < 8; i++) {
+      var d = addDays(now, i);
+      var ds = fmtDate(d);
+      var times = cfg.days[d.getDay()] || [];
+      for (var j = 0; j < times.length && out.length < 8; j++) {
+        var t = times[j];
+        if (i === 0) {
+          var p = t.split(':');
+          if ((parseInt(p[0], 10) * 60 + parseInt(p[1], 10)) < nowMinutes + 60) continue;
+        }
+        out.push({ date: ds, time: t });
+      }
+    }
+    return out;
+  }
+
+  function renderSlots() {
+    if (!slotChips) return;
+    var dept = qDept ? qDept.value : '내과';
+    var visit = qVisit ? qVisit.value : '초진';
+    var slots = buildSlots(dept);
+    slotChips.innerHTML = '';
+    pickedSlot = null;
+    if (!slots.length) {
+      quickResult.textContent = '가까운 빈 시간이 없습니다. 전화로 문의해 주세요.';
+      return;
+    }
+    slots.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot-chip';
+      b.setAttribute('data-date', s.date);
+      b.setAttribute('data-time', s.time);
+      b.setAttribute('data-dept', dept);
+      b.setAttribute('data-visit', visit);
+      b.innerHTML = dayLabel(s.date) + ' ' + s.time + '<small>' + dept + '</small>';
+      b.setAttribute('aria-label', koDateShort(s.date) + ' ' + s.time + ' ' + dept + ' ' + visit + ' 예약 선택');
+      slotChips.appendChild(b);
+    });
+    quickResult.textContent = dept + ' · ' + visit + ' — 가까운 빈 시간 ' + slots.length + '개. 시간을 누르면 예약 폼에 채워집니다.';
+  }
+
+  if (qDept) qDept.addEventListener('change', renderSlots);
+  if (qVisit) qVisit.addEventListener('change', renderSlots);
+
+  var fTopic = $('#f-topic'), fDoctor = $('#f-doctor'), fDate = $('#f-date'), fBirth = $('#f-birth');
+  var timeHint = $('#timeHint');
+
+  function updateDoctors(dept) {
+    if (!fDoctor) return;
+    var cur = fDoctor.value;
+    fDoctor.innerHTML = '';
+    var list = (DEPTS[dept] && DEPTS[dept].doctors) || ['지정 안 함 (접수 시 배정)'];
+    list.forEach(function (name) {
+      var o = document.createElement('option'); o.value = name; o.textContent = name; fDoctor.appendChild(o);
+    });
+    if (list.indexOf(cur) >= 0) fDoctor.value = cur;
+  }
+
+  if (fTopic) fTopic.addEventListener('change', function () {
+    updateDoctors(fTopic.value);
+    setError('topic', false);
+  });
+
+  if (slotChips) {
+    slotChips.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.slot-chip') : null;
+      if (!chip) return;
+      $$('.slot-chip', slotChips).forEach(function (c) { c.classList.toggle('is-picked', c === chip); });
+      pickedSlot = {
+        date: chip.getAttribute('data-date'),
+        time: chip.getAttribute('data-time'),
+        dept: chip.getAttribute('data-dept'),
+        visit: chip.getAttribute('data-visit')
+      };
+      applyPickedSlot();
+      var booking = $('#booking');
+      if (booking) booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var nameInput = $('#f-name');
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    });
+  }
+
+  function applyPickedSlot() {
+    if (!pickedSlot) return;
+    if (fTopic) { fTopic.value = pickedSlot.dept; updateDoctors(pickedSlot.dept); setError('topic', false); }
+    $$('input[name="visit"]').forEach(function (r) { r.checked = (r.value === pickedSlot.visit); });
+    if (fDate) { fDate.value = pickedSlot.date; fDate.min = todayStr(); setError('date', false); }
+    if (fTime) { fTime.value = pickedSlot.time; setError('time', false); }
+    if (timeHint) timeHint.textContent = koDateShort(pickedSlot.date) + ' ' + pickedSlot.time + ' · ' + pickedSlot.dept + ' · ' + pickedSlot.visit + ' 으로 선택되었습니다.';
+    quickResult.textContent = koDateShort(pickedSlot.date) + ' ' + pickedSlot.time + ' — 예약 폼에 채웠습니다.';
+    togglePrepare();
+  }
+
+  /* ---------- 초진 준비 확인 토글 ---------- */
+  var prepareBox = $('#prepareBox');
+  var fPrepare = $('#f-prepare');
+  function currentVisit() {
+    var el = $('input[name="visit"]:checked');
+    return el ? el.value : '초진';
+  }
+  function togglePrepare() {
+    var isFirst = currentVisit() === '초진';
+    if (prepareBox) prepareBox.hidden = !isFirst;
+    if (!isFirst) setError('prepare', false);
+  }
+  $$('input[name="visit"]').forEach(function (r) { r.addEventListener('change', function () { togglePrepare(); }); });
+
+  /* ---------- 제출 ---------- */
+  var form = $('#bookingForm');
+  var doneBox = $('#formDone');
+  var doneText = $('#doneText');
+  var doneIco = doneBox ? doneBox.querySelector('.done-ico') : null;
+  var doneTitle = doneBox ? doneBox.querySelector('h3') : null;
+  var doneIcoDefault = doneIco ? doneIco.textContent : '';
+  var doneTitleDefault = doneTitle ? doneTitle.textContent : '';
+  var againBtn = $('#againBtn');
+  var submitBtn = $('#submitBtn');
+  var formStatus = $('#formStatus');
+  var loadedAt = Date.now();
+  var submitting = false;
+
+  function digits(v) { return String(v || '').replace(/\D/g, ''); }
+  function validPhone(v) { var d = digits(v); return d.length >= 9 && d.length <= 11 && /^0\d+$/.test(d); }
+  function makeId() { return 'sub-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+  function checkedSymptoms() { return $$('input[name="symptom"]:checked').map(function (el) { return el.value; }); }
+
+  function collect() {
+    var visit = currentVisit();
+    return {
+      submissionId: makeId(),
+      name: ($('#f-name').value || '').trim(),
+      phone: ($('#f-phone').value || '').trim(),
+      topic: fTopic ? fTopic.value || '' : '',
+      date: ($('#f-date').value || '').trim(),
+      time: $('#f-time').value || '',
+      people: '',
+      /* 업종별 추가 항목 — Apps Script 가 시트 13열 '추가 정보' 에 키=값 으로 보존 */
+      doctor: fDoctor ? fDoctor.value || '' : '',
+      visit: visit,
+      symptom: checkedSymptoms().join(', '),
+      birth: ($('#f-birth').value || '').trim(),
+      insurance: $('#f-insurance').value || '',
+      prepare: (visit === '초진' && fPrepare && fPrepare.checked) ? '확인' : '',
+      sensitiveConsent: $('#f-sensitive').checked === true ? '동의' : '',
+      message: ($('#f-msg').value || '').trim(),
+      consent: $('#f-consent').checked === true,
+      website: ($('#f-website').value || '').trim(),
+      elapsedMs: Date.now() - loadedAt,
+      page: window.location.href.slice(0, 200),
+      referrer: document.referrer ? document.referrer.slice(0, 200) : ''
+    };
+  }
+
+  function setError(field, show) {
+    var wrap = $('[data-field="' + field + '"]');
+    var err = $('#err-' + field);
+    if (wrap) wrap.classList.toggle('has-error', !!show);
+    if (err) err.hidden = !show;
+    if (!wrap) return;
+    var input = wrap.querySelector('input:not([type=hidden]), select, textarea');
+    if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
+  }
+
+  function validate(data) {
+    var ok = true, first = null;
+    function check(field, valid) {
+      setError(field, !valid);
+      if (!valid) { ok = false; if (!first) first = field; }
+    }
+    var d = parseDate(data.date);
+    var b = parseDate(data.birth);
+    var isFirst = data.visit === '초진';
+    check('name', data.name.length >= 1);
+    check('phone', validPhone(data.phone));
+    check('topic', data.topic !== '');
+    check('date', !!d && data.date >= todayStr());
+    check('time', data.time !== '');
+    check('birth', !!b && data.birth <= todayStr() && data.birth >= '1900-01-01');
+    check('prepare', !isFirst || (fPrepare && fPrepare.checked === true));
+    check('sensitive', data.sensitiveConsent === '동의');
+    check('consent', data.consent === true);
+    if (first) {
+      var target = $('[data-field="' + first + '"] input:not([type=hidden]), [data-field="' + first + '"] select, [data-field="' + first + '"] textarea');
+      if (target) target.focus();
+    }
+    return ok;
+  }
+
+  function saveDemo(data) {
+    try {
+      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date, time: data.time });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
+    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
+  }
+
+  function errorText(code) {
+    switch (code) {
+      case 'daily_limit': return '오늘 예약 접수가 마감되었습니다. 의원으로 전화 문의해 주세요.';
+      case 'too_fast': return '잠시 후 다시 눌러 주세요.';
+      case 'busy': return '지금 접수가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.';
+      case 'missing_name': return '이름을 입력해 주세요.';
+      case 'invalid_phone': return '연락처를 다시 확인해 주세요.';
+      case 'consent_required': return '개인정보 수집·이용에 동의해 주세요.';
+      case 'invalid_date': return '날짜를 다시 확인해 주세요.';
+      case 'bad_request': return '입력 내용을 확인한 뒤 다시 시도해 주세요.';
+      default: return '접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.';
+    }
+  }
+
+  function send(endpoint, payload) {
+    var text = JSON.stringify(payload);
+    var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text };
+    return fetch(endpoint, Object.assign({}, opts, { redirect: 'follow' })).then(function (res) {
+      if (res.type === 'opaque') return { ok: true, pending: true };
+      return res.text().then(function (t) {
+        var json = null;
+        try { json = JSON.parse(t); } catch (e) { /* JSON 응답이 아닐 수 있음 */ }
+        if (json && json.ok === false) throw new Error(json.error || 'rejected');
+        if (!res.ok) throw new Error('http_' + res.status);
+        return json || { ok: true };
+      });
+    }, function () {
+      return fetch(endpoint, Object.assign({}, opts, { mode: 'no-cors' })).then(function () { return { ok: true, pending: true }; });
+    });
+  }
+
+  function showDone(data, pending) {
+    form.hidden = true;
+    doneBox.hidden = false;
+    doneBox.classList.toggle('is-pending', !!pending);
+    if (doneIco) doneIco.textContent = pending ? '…' : doneIcoDefault;
+    if (doneTitle) doneTitle.textContent = pending ? '접수 확인 중' : doneTitleDefault;
+    var summary = data.topic + ' · ' + data.visit + (data.date ? ' · ' + koDateShort(data.date) + ' ' + data.time : '');
+    doneText.textContent = pending
+      ? data.name + '님, 접수 확인 중입니다 — 의원 확정 연락을 받아야 예약이 완료됩니다.'
+      : (isDemo
+        ? data.name + '님, [' + summary + '] 진료 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 전화 또는 문자로 연락드리겠습니다. (미리보기 시안이라 실제 접수·연락은 연결 후 시작됩니다.)'
+        : data.name + '님, [' + summary + '] 진료 예약이 접수되었습니다. 확인 후 영업시간 기준 30분 내 전화 또는 문자로 연락드리겠습니다.');
+    doneBox.focus();
+    doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var data = collect();
+      formStatus.textContent = '';
+      formStatus.classList.remove('is-error');
+      ['name', 'phone', 'topic', 'date', 'time', 'birth', 'prepare', 'sensitive', 'consent'].forEach(function (f) { setError(f, false); });
+
+      if (!validate(data)) return;
+      if (data.website) { showDone(data); return; }
+
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '접수 중…';
+
+      var job = isDemo
+        ? new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); })
+        : send(FORM_ENDPOINT, data);
+
+      job.then(function (result) {
+        if (isDemo) saveDemo(data);
+        showDone(data, !!(result && result.pending));
+      }).catch(function (err) {
+        formStatus.textContent = errorText(err && err.message);
+        formStatus.classList.add('is-error');
+      }).then(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '진료 예약하기';
+      });
+    });
+
+    form.addEventListener('input', function (e) {
+      var wrap = e.target.closest ? e.target.closest('[data-field]') : null;
+      if (wrap) setError(wrap.getAttribute('data-field'), false);
+    });
+  }
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      form.reset();
+      form.hidden = false;
+      doneBox.hidden = true;
+      formStatus.textContent = '';
+      pickedSlot = null;
+      $$('.slot-chip', slotChips).forEach(function (c) { c.classList.remove('is-picked'); });
+      if (timeHint) timeHint.textContent = '위 빠른 확인에서 시간을 누르면 자동으로 채워집니다.';
+      if (fDate) fDate.min = todayStr();
+      if (fTopic) fTopic.value = '';
+      updateDoctors('');
+      togglePrepare();
+      renderSlots();
+      loadedAt = Date.now();
+      var first = $('#f-name');
+      if (first) first.focus();
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* ---------- 초기화 ---------- */
+  if (fDate) fDate.min = todayStr();
+  if (fBirth) { var t = new Date(); fBirth.max = todayStr(); }
+  togglePrepare();
+  renderSlots();
+
+  var ctaBar = $('#ctaBar');
+  var booking = $('#booking');
+  if (ctaBar && booking && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { ctaBar.classList.toggle('is-hidden', en.isIntersecting); });
+    }, { threshold: 0.28 });
+    io.observe(booking);
+  }
+})();
+</script>
+</body>
+</html>
