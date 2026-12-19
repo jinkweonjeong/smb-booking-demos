@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>바른시공 | 도배·욕실·누수·전기·설비 — 고장 사진 한 장으로 30초 상담</title>
+<meta name="description" content="서울·수도권 시공·수리·인테리어. 도배·장판·욕실·누수·전기·보일러·에어컨·문·가구. 부위와 증상을 고르고 현장 사진을 남기면 예상 기간·가격대를 바로 안내합니다. 방문 실측·상담 무료, 하자보증 최대 2년, 배상책임보험 가입.">
+<link rel="canonical" href="https://jinkweonjeong.github.io/smb-booking-demos/demos/renovation-repair.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바른시공">
+<meta property="og:title" content="바른시공 | 도배·욕실·누수·전기·설비 사진 상담">
+<meta property="og:description" content="고장 사진 한 장으로 30초 상담. 부위·증상을 고르면 예상 기간·가격대를 바로 보여 드립니다.">
+<meta property="og:url" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/renovation-repair.html">
+<meta property="og:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/cleaning-hero.jpg">
+<meta property="og:image:width" content="1152">
+<meta property="og:image:height" content="864">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="바른시공 | 도배·욕실·누수·전기·설비 사진 상담">
+<meta name="twitter:description" content="고장 사진 한 장으로 30초 상담. 부위·증상을 고르면 예상 기간·가격대를 바로 보여 드립니다.">
+<meta name="twitter:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/cleaning-hero.jpg">
+<meta name="theme-color" content="#27435c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2327435c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%EB%B0%94%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"바른시공","description":"서울·수도권 도배·욕실·누수·전기·설비 시공·수리 — 부위·증상·현장 사진 기반 상담","telephone":"02-000-0000","address":{"@type":"PostalAddress","streetAddress":"서울 영등포구 선유로 00, 2층","addressLocality":"서울","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"09:00","closes":"15:00"}],"url":"https://jinkweonjeong.github.io/smb-booking-demos/demos/renovation-repair.html"}
+</script>
+<!-- =====================================================================
+  데모 7 · G7 시공·수리·인테리어 현장견적형 — v2 1차 리뉴얼 신규 분리
+  작성: 인아2 피클 · [담당: 인아2 피클] · 샘플 업체 정보(상호·주소·전화·가격대)는 모두 예시입니다.
+  차별화: "부위·증상·현장 사진 기반 상담형" — 시공/수리 유형별 증상 칩 전환, 예상 기간·가격대 즉시 안내,
+          비포/애프터 시공 사례(예시 일러스트), 공정·기간 타임라인, 자재·시공 범위 비교표,
+          하자보증(A/S)·사업자/보험 정보, 현장 사진 미리보기(파일 이름·장수만 기록), 희망 실측 일시·예산 범위.
+  폼 연결: 아래 스크립트의 FORM_ENDPOINT 에 Apps Script 웹앱 주소를 넣으면 실제 접수로 바뀝니다.
+  페이로드: buildPayload() → { name, phone, date, time, topic, …, extra } (Apps Script 13열 호환).
+  히어로 이미지: 새 사진 대신 과장 없는 SVG 일러스트(실제 현장 아님).
+===================================================================== -->
+<style>
+@font-face{font-family:"Pretendard";src:url("assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+:root{
+  --brand:#27435c; --brand-dark:#1a2f42; --brand-soft:#e4ecf3; --accent:#d0792a;
+  --accent-soft:#fdf0e2;
+  --bg:#f7f9fb; --surface:#fff; --ink:#18222c; --muted:#5d6b78; --line:#dce4ec;
+  --ok:#1c7a4f; --ok-soft:#e7f4ec; --err:#b3261e;
+  --radius:18px; --shadow:0 10px 30px rgba(20,40,60,.1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#e4e9ef;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:99;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+.skip-link:focus{left:12px}
+section[id],.section{scroll-margin-top:64px}
+:focus-visible{outline:3px solid rgba(39,67,92,.55);outline-offset:2px}
+.page{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 50px rgba(0,0,0,.08)}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(247,249,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(220,228,236,.9)}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:800}
+.top-call{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+
+.hero{padding:22px 20px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
+.hero h1{margin:14px 0 10px;font-size:30px;line-height:1.27;font-weight:800;letter-spacing:-.03em}
+.hero h1 .hl{color:var(--accent)}
+.lead{margin:0 0 14px;color:var(--muted);font-size:15.5px}
+
+/* 첫 질문: 어디가 불편하세요? */
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:0}
+.quick-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;min-height:60px;padding:9px 11px;border:1.5px solid var(--line);border-radius:13px;background:var(--surface);text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.quick-item:hover,.quick-item:focus-visible{border-color:var(--brand);background:#f4f8fb}
+.quick-item b{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.quick-item span{color:var(--muted);font-size:11.5px;font-weight:700}
+.quick-item span em{font-style:normal;color:var(--accent)}
+
+.hero-cta{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:16px}
+.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.hero-media svg,.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 16px 12px;background:var(--surface);font-size:13px;line-height:1.45;color:var(--muted)}
+.hero-caption strong{font-size:14.5px;font-weight:800;color:var(--brand-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{padding:7px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:13px;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:1px solid transparent;border-radius:14px;font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(39,67,92,.26)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.btn-sm{min-height:44px;padding:8px 12px;border-radius:12px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+.section{padding:34px 20px;border-top:1px solid var(--line)}
+.section-head{margin-bottom:18px}
+.kicker{display:block;margin-bottom:2px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em}
+.section h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--muted);font-size:15px}
+h3.sub{margin:20px 0 10px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+h3.sub:first-of-type{margin-top:0}
+
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;margin-top:12px}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;background:var(--surface)}
+table.tbl caption{padding:12px 14px 8px;text-align:left;color:var(--brand-dark);font-size:13.5px;font-weight:800}
+table.tbl th{padding:10px 6px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800;text-align:left;border-bottom:1px solid var(--line)}
+table.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px;line-height:1.45}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:first-child,table.tbl td:first-child{padding-left:12px}
+table.tbl th:last-child,table.tbl td:last-child{padding-right:12px}
+table.tbl .t-price{font-weight:800;color:var(--brand-dark);white-space:nowrap}
+table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.menu-note{margin:10px 2px 0;color:var(--muted);font-size:12.5px;line-height:1.55}
+.promise{margin:12px 0 0;padding:12px 14px;border:1px solid #ecd2b3;border-radius:12px;background:#fff8f0;color:#7a4a1c;font-size:13px;font-weight:700;line-height:1.55}
+
+/* 비포·애프터 사례 */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.filter-btn{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer}
+.filter-btn[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.case-list{display:grid;gap:14px}
+.case-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;min-width:0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.ba figure{position:relative;margin:0;min-width:0;background:#eef2f6}
+.ba svg{display:block;width:100%;height:auto}
+.ba figcaption{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;background:rgba(24,34,44,.78);color:#fff;font-size:11px;font-weight:800}
+.ba figure.after figcaption{background:var(--accent)}
+.case-body{padding:13px 15px 15px}
+.case-body h3{margin:0 0 3px;font-size:16px;font-weight:800}
+.case-body p{margin:0 0 8px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.case-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.case-tags li{padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+
+/* 타임라인 */
+.timeline{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.timeline li{position:relative;padding:0 0 18px 42px;border-left:2px solid var(--line);margin-left:14px}
+.timeline li:last-child{padding-bottom:0;border-left-color:transparent}
+.timeline li::before{content:"";position:absolute;left:-9px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--brand);border:3px solid var(--bg)}
+.timeline strong{display:block;font-size:14.5px;font-weight:800}
+.timeline .tl-when{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:11.5px;font-weight:800;vertical-align:1px}
+.timeline span.tl-desc{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+
+/* 보증·사업자 정보 */
+.policy-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.policy-list li{padding:12px 15px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.policy-list li:last-child{border-bottom:0}
+.policy-list strong{display:block;font-size:14px;margin-bottom:1px}
+.policy-list span{color:var(--muted)}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.badge-row li{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--brand-dark);font-size:12.5px;font-weight:800}
+.biz-box{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:13.5px;line-height:1.65}
+.biz-box strong{display:block;margin-bottom:3px;font-size:15px}
+.biz-box span{display:block;color:var(--muted)}
+
+/* 예약 폼 */
+.booking{background:linear-gradient(180deg,var(--bg) 0%,#edf2f7 100%)}
+.free-note{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border:1px solid #ecd2b3;border-radius:12px;background:#fff8f0;color:#7a4a1c;font-size:13px;font-weight:700;line-height:1.5}
+.free-note b{color:var(--accent)}
+.demo-note{display:block;margin:0 0 16px;padding:10px 12px;border:1px solid #f0dca8;border-radius:12px;background:#fff8e6;color:#6b5210;font-size:13px;line-height:1.55;font-weight:600}
+#bookingForm{display:grid;gap:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:14px;font-weight:800}
+.field legend{padding:0;font-size:14px;font-weight:800}
+.req{color:var(--accent)}
+.opt{color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease}
+.field textarea{min-height:96px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#94a2af}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(39,67,92,.15);outline:none}
+.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--err);background:#fffafa}
+.field-err{margin:0;color:var(--err);font-size:13px;font-weight:600}
+.field-hint{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden;opacity:0;pointer-events:none}
+
+/* 시공 유형 안내 박스 */
+.type-box{display:grid;gap:4px;padding:14px 16px;border:1.5px solid #c9d9e7;border-radius:14px;background:#f2f7fb}
+.type-box .tb-label{color:var(--brand-dark);font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.type-box .tb-value{color:var(--brand-dark);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.type-box .tb-note{color:var(--muted);font-size:12px;line-height:1.5}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:0;height:0;min-height:0;margin:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer}
+.chip input:checked + span{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);box-shadow:inset 0 0 0 1px var(--brand)}
+.chip input:focus-visible + span{outline:3px solid rgba(39,67,92,.55);outline-offset:2px}
+
+/* 현장 사진 */
+.file-wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.field .file-native{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-height:0!important;padding:0;opacity:0;overflow:hidden;border:0}
+.file-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border:1.5px dashed #a9bfd3;border-radius:12px;background:#fff;color:var(--brand-dark);font-size:14px;font-weight:800;cursor:pointer}
+.file-btn:hover{background:#f2f7fb}
+.file-native:focus-visible + .file-btn{outline:3px solid rgba(39,67,92,.55);outline-offset:2px}
+.file-count{color:var(--muted);font-size:13px;font-weight:600}
+.photo-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.photo-preview li{position:relative;min-width:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f2f6fa}
+.photo-preview img{width:100%;height:76px;object-fit:cover}
+.photo-preview .file-name{display:block;padding:4px 6px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shoot-tips{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.shoot-tips li{padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12px;font-weight:700;color:var(--brand-dark)}
+
+.consent{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.consent.has-error{border-color:var(--err)}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:700;line-height:1.45}
+.check input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--brand)}
+.consent-detail{margin:8px 0 0 32px;color:var(--muted);font-size:13px}
+.consent-detail summary{padding:4px 0;color:var(--brand-dark);font-weight:700;cursor:pointer}
+.consent-detail p{margin:4px 0}
+.form-note{margin:0;color:var(--muted);font-size:12.5px;text-align:center}
+.form-status{margin:0;font-size:14px;font-weight:700;text-align:center}
+.form-status.is-error{color:var(--err)}
+.done{padding:26px 18px;border:1px solid #bfe3cf;border-radius:var(--radius);background:var(--ok-soft);text-align:center}
+.done-ico{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;font-size:26px;font-weight:800}
+.done h3{margin:0 0 6px;font-size:20px}
+.done p{margin:0 0 16px;color:#2c5a41;font-size:14px}
+.done.is-pending{border-color:#e7d9a8;background:#fdf7e3}
+.done.is-pending .done-ico{background:#a47a12}
+.done.is-pending p{color:#6b5410}
+
+.map-card{margin:0 0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.map-card svg{display:block;width:100%;height:auto}
+.loc-info{padding:0 2px 14px}
+.addr{margin:0 0 4px;font-size:16px;font-weight:800}
+.landmark{margin:0;color:var(--muted);font-size:14px}
+.loc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc-actions .btn:first-child{grid-column:1/-1}
+
+.hours-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.hours-list li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.hours-list li:last-child{border-bottom:0}
+.hours-list .day{font-weight:800}
+.hours-list .time{color:var(--muted);font-weight:600}
+.hours-list .closed .time{color:var(--brand)}
+.notes{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.notes li{margin:4px 0}
+.faq{margin:12px 0 0;padding:0;display:grid;gap:8px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px}
+.faq summary{padding:12px 0;font-size:14px;font-weight:800;cursor:pointer}
+.faq p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55}
+
+.footer{padding:26px 20px 118px;border-top:1px solid var(--line);background:#edf1f5;color:var(--muted);font-size:12.5px;line-height:1.7}
+.footer .biz{display:grid;gap:2px;margin:0 0 10px}
+.footer strong{color:var(--ink);font-size:14px}
+.footer .copy{margin:0 0 6px}
+.sample-note{margin:0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;font-size:12px}
+
+.cta-bar{position:fixed;left:50%;bottom:0;z-index:40;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1.35fr;gap:8px;width:100%;max-width:480px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,249,251,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s ease,opacity .25s ease}
+.cta-bar.is-hidden{transform:translate(-50%,110%);opacity:0;pointer-events:none}
+.cta-bar .btn{min-height:50px;padding:10px 12px}
+@media (min-width:600px){.cta-bar{display:none}.footer{padding-bottom:26px}}
+@media (max-width:359px){.hero h1{font-size:25px}.hero-cta,.loc-actions,.field-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+
+<body data-place-query="바른시공 영등포 당산" data-place-url="" data-tel="02-000-0000">
+
+<a class="skip-link" href="#booking">사진 상담 바로가기</a>
+
+<div class="page" id="top">
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">바</span>바른시공</a>
+    <a class="top-call" data-nav="call" href="#location">☎ 전화 문의</a>
+  </header>
+
+  <main>
+
+    <!-- 히어로: 첫 질문은 "어디가·어떻게 고장 났나" -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">서울·수도권 · 도배·욕실·누수·전기·설비</p>
+      <h1 id="hero-title">고장 사진 한 장으로<br><span class="hl">30초 상담</span></h1>
+      <p class="lead">어디가 어떻게 고장 났는지 고르고 사진을 올려 주세요. 예상 기간과 가격대를 바로 보여 드리고, <strong>방문 실측·상담은 무료</strong>입니다.</p>
+
+      <div class="quick-grid" id="quickGrid" role="group" aria-label="어디가 불편하세요?">
+        <button type="button" class="quick-item" data-type="도배·장판"><b>도배·장판</b><span><em>1~2일</em> · 30만원~</span></button>
+        <button type="button" class="quick-item" data-type="욕실 리모델링"><b>욕실 리모델링</b><span><em>3~5일</em> · 250만원~</span></button>
+        <button type="button" class="quick-item" data-type="누수·방수"><b>누수·방수</b><span><em>1~2일</em> · 30만원~</span></button>
+        <button type="button" class="quick-item" data-type="조명·전기"><b>전기·조명</b><span><em>당일</em> · 6만원~</span></button>
+        <button type="button" class="quick-item" data-type="수도·보일러"><b>수도·보일러</b><span><em>당일~1일</em> · 10만원~</span></button>
+        <button type="button" class="quick-item" data-type="에어컨 설치·수리"><b>에어컨 설치·수리</b><span><em>당일</em> · 15만원~</span></button>
+        <button type="button" class="quick-item" data-type="문·창호·도어락"><b>문·창호·도어락</b><span><em>당일</em> · 15만원~</span></button>
+        <button type="button" class="quick-item" data-type="가구 조립·수리"><b>가구 조립·수리</b><span><em>당일</em> · 5만원~</span></button>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#booking">사진으로 상담 신청</a>
+        <a class="btn btn-ghost" href="#price">항목·가격대</a>
+      </div>
+      <div class="hero-media">
+        <svg viewBox="0 0 800 600" role="img" aria-labelledby="heroSvgTitle heroSvgDesc">
+          <title id="heroSvgTitle">바른시공 시공·수리 예시 일러스트</title>
+          <desc id="heroSvgDesc">낡은 벽지와 보수한 벽면, 페인트 롤러와 공구함을 그린 예시 일러스트</desc>
+          <rect width="800" height="600" fill="#e9eef4"/>
+          <!-- wall -->
+          <rect x="70" y="60" width="660" height="410" rx="16" fill="#ffffff"/>
+          <rect x="70" y="60" width="230" height="410" rx="16" fill="#cfc7ba"/>
+          <g stroke="#bab1a2" stroke-width="2" opacity=".8">
+            <line x1="100" y1="60" x2="100" y2="470"/><line x1="140" y1="60" x2="140" y2="470"/>
+            <line x1="180" y1="60" x2="180" y2="470"/><line x1="220" y1="60" x2="220" y2="470"/>
+            <line x1="260" y1="60" x2="260" y2="470"/>
+          </g>
+          <path d="M300 60 L340 60 L330 170 L350 260 L322 350 L338 470 L300 470 Z" fill="#cfc7ba"/>
+          <ellipse cx="176" cy="250" rx="44" ry="30" fill="#b48b66" opacity=".55"/>
+          <rect x="380" y="60" width="350" height="410" rx="16" fill="#dbe7f2"/>
+          <rect x="380" y="60" width="350" height="410" rx="16" fill="none" stroke="#c4d6e7" stroke-width="2"/>
+          <!-- painter's tape -->
+          <rect x="388" y="122" width="334" height="14" fill="#f2c94c" opacity=".65"/>
+          <!-- roller -->
+          <g transform="rotate(-24 560 250)">
+            <rect x="470" y="196" width="190" height="46" rx="23" fill="#d0792a"/>
+            <rect x="470" y="196" width="190" height="18" rx="9" fill="#e79a50"/>
+            <rect x="548" y="240" width="16" height="120" rx="8" fill="#8b99a8"/>
+            <rect x="530" y="350" width="52" height="26" rx="10" fill="#27435c"/>
+          </g>
+          <!-- paint tray -->
+          <path d="M430 420 L610 420 L590 470 L450 470 Z" fill="#b9c7d6"/>
+          <rect x="446" y="430" width="148" height="14" rx="7" fill="#d0792a" opacity=".85"/>
+          <!-- toolbox -->
+          <g transform="translate(120 392)">
+            <rect x="0" y="20" width="150" height="72" rx="10" fill="#27435c"/>
+            <rect x="0" y="20" width="150" height="16" rx="8" fill="#3a5a77"/>
+            <rect x="52" y="0" width="46" height="16" rx="8" fill="none" stroke="#27435c" stroke-width="8"/>
+            <rect x="18" y="46" width="50" height="26" rx="5" fill="#eef2f6"/>
+            <circle cx="112" cy="58" r="12" fill="#d0792a"/>
+          </g>
+          <!-- sparkle marks -->
+          <g fill="#d0792a">
+            <path d="M676 132 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z"/>
+            <path d="M716 230 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".7"/>
+          </g>
+          <!-- floor -->
+          <rect x="0" y="500" width="800" height="100" fill="#dfe6ee"/>
+          <rect x="70" y="488" width="660" height="12" rx="6" fill="#c9d4e0"/>
+          <rect x="70" y="56" width="660" height="10" rx="5" fill="#c9d4e0"/>
+        </svg>
+        <div class="hero-caption"><strong>방문 실측·상담 무료</strong><span>견적서에 없는 추가비 없음</span></div>
+      </div>
+      <ul class="chips">
+        <li>방문 상담 무료</li>
+        <li>하자보증 최대 2년</li>
+        <li>배상책임보험 가입</li>
+      </ul>
+    </section>
+
+    <!-- 시공·수리 항목과 가격대 -->
+    <section class="section" id="price" aria-labelledby="price-title">
+      <div class="section-head">
+        <span class="kicker">SCOPE &amp; PRICE</span>
+        <h2 id="price-title">시공·수리 항목과 가격대</h2>
+        <p>부위별 최소~최대 가격대와 예상 기간을 먼저 적었습니다. 확정 견적은 무료 실측 후 안내합니다.</p>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0">
+        <table class="tbl">
+          <caption>부위별 예상 가격대·기간 (샘플)</caption>
+          <thead><tr><th style="width:30%">항목</th><th style="width:27%">가격대</th><th style="width:18%">기간</th><th style="width:25%">자주 하는 작업</th></tr></thead>
+          <tbody>
+            <tr><td>도배·장판</td><td class="t-price">30만원~</td><td>1~2일</td><td>벽지·장판 교체, 곰팡이 벽면 보수</td></tr>
+            <tr><td>욕실 리모델링</td><td class="t-price">250만원~</td><td>3~5일</td><td>타일·변기·세면대 교체, 방수</td></tr>
+            <tr><td>주방·싱크대 교체</td><td class="t-price">150만원~</td><td>2~4일</td><td>싱크대·상판 교체, 수전</td></tr>
+            <tr><td>타일·줄눈·코킹</td><td class="t-price">15만원~</td><td>당일</td><td>줄눈 보수, 타일 1~2장 교체</td></tr>
+            <tr><td>도색·페인트</td><td class="t-price">40만원~</td><td>1~2일</td><td>벽면 도색, 몰딩</td></tr>
+            <tr><td>목공·붙박이장</td><td class="t-price">80만원~</td><td>2~3일</td><td>붙박이장, 선반, 문짝</td></tr>
+            <tr><td>조명·전기 배선</td><td class="t-price">6만원~</td><td>당일</td><td>전등 교체, 콘센트·스위치, 차단기 점검</td></tr>
+            <tr><td>수도·보일러</td><td class="t-price">10만원~</td><td>당일~1일</td><td>수전·배관 수리, 보일러 점검</td></tr>
+            <tr><td>누수 탐지·방수</td><td class="t-price">30만원~</td><td>1~2일</td><td>누수 탐지, 벽면·천장 보수, 옥상 방수</td></tr>
+            <tr><td>에어컨 설치·수리</td><td class="t-price">15만원~</td><td>당일</td><td>이전 설치, 가스 충전, 수리</td></tr>
+            <tr><td>문·창호·방충망·도어락</td><td class="t-price">15만원~</td><td>당일</td><td>문·창 수리, 방충망, 도어락</td></tr>
+            <tr><td>가구 조립·수리·리폼</td><td class="t-price">5만원~</td><td>당일</td><td>조립, 경첩·서랍 수리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="menu-note">* 샘플 가격대입니다. 실제 견적은 부위·면적·자재에 따라 무료 실측 후 확정합니다.</p>
+    </section>
+
+    <!-- 비포·애프터 시공 사례 -->
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <div class="section-head">
+        <span class="kicker">BEFORE &amp; AFTER</span>
+        <h2 id="cases-title">비포·애프터 시공 사례</h2>
+        <p>비슷한 현장을 어떤 자재로, 며칠 걸려, 얼마에 했는지 정리했습니다.</p>
+      </div>
+      <ul class="filter-row" id="caseFilter" role="group" aria-label="시공 사례 필터">
+        <li><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체</button></li>
+        <li><button type="button" class="filter-btn" data-filter="paper" aria-pressed="false">도배</button></li>
+        <li><button type="button" class="filter-btn" data-filter="bath" aria-pressed="false">욕실</button></li>
+        <li><button type="button" class="filter-btn" data-filter="leak" aria-pressed="false">누수</button></li>
+        <li><button type="button" class="filter-btn" data-filter="elec" aria-pressed="false">전기</button></li>
+      </ul>
+      <div class="case-list" id="caseList">
+        <article class="case-card" data-tags="leak">
+          <div class="ba">
+            <figure><svg viewBox="0 0 200 140" role="img" aria-label="천장 누수 보수 전 예시 일러스트"><rect width="200" height="140" fill="#e9e6de"/><rect x="0" y="0" width="200" height="46" fill="#d8d2c5"/><ellipse cx="100" cy="46" rx="52" ry="22" fill="#a8855c" opacity=".75"/><path d="M84 62 q4 14 0 26 M100 64 q4 18 0 34 M118 62 q4 12 0 22" stroke="#8a6a45" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="0" y="120" width="200" height="20" fill="#cfc8ba"/></svg><figcaption>BEFORE</figcaption></figure>
+            <figure class="after"><svg viewBox="0 0 200 140" role="img" aria-label="천장 누수 보수 후 예시 일러스트"><rect width="200" height="140" fill="#f4f6f8"/><rect x="0" y="0" width="200" height="46" fill="#e1e8ef"/><rect x="46" y="30" width="108" height="24" rx="12" fill="#ffffff" stroke="#c0d0de" stroke-width="2"/><circle cx="100" cy="42" r="7" fill="#f2c94c"/><rect x="24" y="74" width="152" height="42" rx="8" fill="#eef2f6"/><rect x="40" y="86" width="120" height="8" rx="4" fill="#c9d4e0"/><rect x="0" y="120" width="200" height="20" fill="#dde4ea"/></svg><figcaption>AFTER</figcaption></figure>
+          </div>
+          <div class="case-body">
+            <h3>천장 누수 보수 — 북카페 8평</h3>
+            <p>누수 탐지 → 젖은 천장 철거 → 방수·퍼티 → 친환경 도료 도색. 영업 끝난 뒤 야간 2일 작업.</p>
+            <ul class="case-tags"><li>자재: 친환경 도료</li><li>기간: 2일</li><li>가격대: 150만원대</li></ul>
+          </div>
+        </article>
+        <article class="case-card" data-tags="bath">
+          <div class="ba">
+            <figure><svg viewBox="0 0 200 140" role="img" aria-label="욕실 리모델링 전 예시 일러스트"><rect width="200" height="140" fill="#cfd3d1"/><g stroke="#b3b9b6" stroke-width="2"><line x1="0" y1="40" x2="200" y2="40"/><line x1="0" y1="80" x2="200" y2="80"/><line x1="60" y1="0" x2="60" y2="140"/><line x1="130" y1="0" x2="130" y2="140"/></g><rect x="120" y="46" width="44" height="60" rx="8" fill="#e6e9e7"/><ellipse cx="142" cy="52" rx="14" ry="7" fill="#c2c8c5"/><path d="M30 100 l34 -34 M64 100 l-34 -34" stroke="#8d9591" stroke-width="3"/></svg><figcaption>BEFORE</figcaption></figure>
+            <figure class="after"><svg viewBox="0 0 200 140" role="img" aria-label="욕실 리모델링 후 예시 일러스트"><rect width="200" height="140" fill="#e8f1f6"/><g stroke="#c9dcea" stroke-width="2"><line x1="0" y1="40" x2="200" y2="40"/><line x1="0" y1="80" x2="200" y2="80"/><line x1="60" y1="0" x2="60" y2="140"/><line x1="130" y1="0" x2="130" y2="140"/></g><rect x="116" y="44" width="48" height="62" rx="12" fill="#ffffff" stroke="#b9d0e0" stroke-width="2"/><circle cx="140" cy="66" r="11" fill="#e4f1f8" stroke="#9dbdce" stroke-width="2"/><path d="M34 36 q10 -14 20 0" stroke="#9dbdce" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="24" y="92" width="62" height="12" rx="6" fill="#d0792a" opacity=".8"/></svg><figcaption>AFTER</figcaption></figure>
+          </div>
+          <div class="case-body">
+            <h3>욕실 타일·변기 교체 — 아파트 20평</h3>
+            <p>철거 → 방수 → 타일 시공 → 변기·세면대 교체. 거주 중 작업으로 보양 후 4일 만에 마무리.</p>
+            <ul class="case-tags"><li>자재: 300각 타일</li><li>기간: 4일</li><li>가격대: 320만원대</li></ul>
+          </div>
+        </article>
+        <article class="case-card" data-tags="paper">
+          <div class="ba">
+            <figure><svg viewBox="0 0 200 140" role="img" aria-label="도배·장판 시공 전 예시 일러스트"><rect width="200" height="140" fill="#d8d1c4"/><path d="M0 0 h60 v140 h-60 z" fill="#b9ad99"/><path d="M60 0 q24 20 0 40 q24 20 0 40 q24 20 0 40 q24 20 0 20 z" fill="#cfc5b2"/><rect x="0" y="108" width="200" height="32" fill="#a89577"/><rect x="130" y="40" width="44" height="52" rx="4" fill="#ddd6c9" stroke="#b9ad99" stroke-width="2"/></svg><figcaption>BEFORE</figcaption></figure>
+            <figure class="after"><svg viewBox="0 0 200 140" role="img" aria-label="도배·장판 시공 후 예시 일러스트"><rect width="200" height="140" fill="#f1f4f7"/><rect x="0" y="0" width="200" height="108" fill="#f5f7fa"/><rect x="0" y="8" width="200" height="8" fill="#e3e9f0"/><rect x="0" y="108" width="200" height="32" fill="#d9b98f"/><g stroke="#c9a477" stroke-width="1.5" opacity=".7"><line x1="0" y1="120" x2="200" y2="120"/><line x1="0" y1="132" x2="200" y2="132"/></g><rect x="128" y="38" width="46" height="54" rx="4" fill="#dbe7f2" stroke="#b9cfe0" stroke-width="2"/></svg><figcaption>AFTER</figcaption></figure>
+          </div>
+          <div class="case-body">
+            <h3>거실 도배·장판 — 빌라 18평</h3>
+            <p>곰팡이 벽면 보수 후 실크 벽지와 강마루 장판 시공. 가구 이동·보양 포함.</p>
+            <ul class="case-tags"><li>자재: 실크 벽지</li><li>기간: 1.5일</li><li>가격대: 210만원대</li></ul>
+          </div>
+        </article>
+        <article class="case-card" data-tags="elec">
+          <div class="ba">
+            <figure><svg viewBox="0 0 200 140" role="img" aria-label="분전함 전기 수리 전 예시 일러스트"><rect width="200" height="140" fill="#e3e6ea"/><rect x="58" y="26" width="84" height="88" rx="8" fill="#7d8791"/><rect x="70" y="38" width="60" height="26" rx="4" fill="#59626b"/><path d="M96 70 l-10 18 h12 l-6 18 22 -26 h-12 l8 -10 z" fill="#f2c94c"/></svg><figcaption>BEFORE</figcaption></figure>
+            <figure class="after"><svg viewBox="0 0 200 140" role="img" aria-label="분전함 전기 수리 후 예시 일러스트"><rect width="200" height="140" fill="#eef3f7"/><rect x="58" y="26" width="84" height="88" rx="8" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/><g fill="#27435c"><rect x="70" y="38" width="14" height="26" rx="3"/><rect x="88" y="38" width="14" height="26" rx="3"/><rect x="106" y="38" width="14" height="26" rx="3"/></g><g fill="#d0792a"><rect x="70" y="70" width="14" height="26" rx="3"/><rect x="88" y="70" width="14" height="26" rx="3"/><rect x="106" y="70" width="14" height="26" rx="3"/></g><circle cx="126" cy="108" r="6" fill="#2e9e67"/></svg><figcaption>AFTER</figcaption></figure>
+          </div>
+          <div class="case-body">
+            <h3>분전함·차단기 교체 — 상가 12평</h3>
+            <p>노후 차단기 교체와 누전 점검, 조명 회로 분리. 당일 오전 작업 후 영업 재개.</p>
+            <ul class="case-tags"><li>자재: 국산 차단기</li><li>기간: 당일</li><li>가격대: 45만원대</li></ul>
+          </div>
+        </article>
+      </div>
+      <p class="menu-note">* 시공 전후 모습을 그림으로 표현한 예시 일러스트입니다. 실제 시공 사진으로 교체해 사용합니다.</p>
+    </section>
+
+    <!-- 공정·예상 기간 타임라인 -->
+    <section class="section" aria-labelledby="flow-title">
+      <div class="section-head">
+        <span class="kicker">PROCESS</span>
+        <h2 id="flow-title">진행 순서 · 예상 기간</h2>
+        <p>사진 상담부터 A/S까지, 무엇이 언제 진행되는지 적었습니다.</p>
+      </div>
+      <ol class="timeline">
+        <li><strong>사진 상담<span class="tl-when">30초</span></strong><span class="tl-desc">부위·증상과 현장 사진을 남겨주세요. 예상 기간·가격대를 바로 안내합니다.</span></li>
+        <li><strong>무료 실측<span class="tl-when">방문 30분</span></strong><span class="tl-desc">현장 상태와 자재를 함께 정합니다. 출장비는 없습니다.</span></li>
+        <li><strong>확정 견적<span class="tl-when">24시간 내</span></strong><span class="tl-desc">포함 범위·자재·기간·A/S 기간을 견적서에 명시합니다.</span></li>
+        <li><strong>계약<span class="tl-when">계약금 20%</span></strong><span class="tl-desc">일정을 확정하고, 남은 금액은 검수 후 결제합니다.</span></li>
+        <li><strong>시공<span class="tl-when">기간별 1~5일</span></strong><span class="tl-desc">철거 → 목공 → 도장 → 마감 순으로 진행하고 일별 진행 사진을 보내드립니다.</span></li>
+        <li><strong>검수 · A/S<span class="tl-when">최대 2년</span></strong><span class="tl-desc">보증 기간 내 하자는 24시간 내 방문 접수로 무상 보수합니다.</span></li>
+      </ol>
+    </section>
+
+    <!-- 투명한 자재·시공 범위 비교표 -->
+    <section class="section" id="material" aria-labelledby="material-title">
+      <div class="section-head">
+        <span class="kicker">MATERIAL</span>
+        <h2 id="material-title">자재·시공 범위 비교표</h2>
+        <p>같은 평수라도 자재 등급과 포함 범위를 먼저 맞춰야 견적을 비교할 수 있습니다.</p>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0">
+        <table class="tbl">
+          <caption>도배·장판 자재 등급 비교 (샘플)</caption>
+          <thead><tr><th style="width:22%">구분</th><th style="width:26%">합지</th><th style="width:26%">실크</th><th style="width:26%">기능성</th></tr></thead>
+          <tbody>
+            <tr><td class="t-price">가격대(평당)</td><td>15,000원~</td><td>28,000원~</td><td>38,000원~</td></tr>
+            <tr><td class="t-price">특징</td><td>기본 무늬, 빠른 시공</td><td>무늬·질감 다양, 도배기 시공</td><td>방수·항균 기능</td></tr>
+            <tr><td class="t-price">기간</td><td>1~2일</td><td>1~2일</td><td>2~3일</td></tr>
+            <tr><td class="t-price">추천</td><td>원룸·임대</td><td>거실·주방</td><td>욕실·베란다·반려동물</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>견적 포함 / 별도 항목</caption>
+          <thead><tr><th style="width:50%">모든 견적에 포함</th><th style="width:50%">별도 견적</th></tr></thead>
+          <tbody>
+            <tr><td>철거·운반 (1층 기준)</td><td>사다리차·계단 운반 (3층 이상, 엘리베이터 없음)</td></tr>
+            <tr><td>바닥·가구 보양</td><td>야간·긴급 작업</td></tr>
+            <tr><td>마감재 (실리콘·몰딩)</td><td>지정 브랜드 자재</td></tr>
+            <tr><td>부가세</td><td>추가 전기 증설</td></tr>
+            <tr><td>작업 사진·내역서</td><td>대량 폐기물 처리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="promise">견적서에 적힌 범위 밖의 추가비는 청구하지 않습니다. 시공 중 추가 작업이 필요하면 먼저 금액을 말씀드리고 동의를 받습니다.</p>
+    </section>
+
+    <!-- 하자보증·사업자/보험 정보 -->
+    <section class="section" id="guarantee" aria-labelledby="guarantee-title">
+      <div class="section-head">
+        <span class="kicker">WARRANTY</span>
+        <h2 id="guarantee-title">하자보증(A/S) · 사업자 정보</h2>
+        <p>공사 뒤에 누가, 언제까지 책임지는지 먼저 밝힙니다.</p>
+      </div>
+      <ul class="badge-row" aria-label="보증·자격 요약">
+        <li>하자보증 최대 2년</li>
+        <li>직영팀 시공(하청 없음)</li>
+        <li>배상책임보험 가입</li>
+        <li>기능사 자격 보유</li>
+      </ul>
+      <ul class="policy-list">
+        <li><strong>도배·장판 — 1년</strong><span>들뜸·이음새 벌어짐 등 시공 하자 무상 보수</span></li>
+        <li><strong>타일·욕실·누수·방수 — 2년</strong><span>방수층 하자·타일 들뜸·누수 재발 무상 보수</span></li>
+        <li><strong>전기·조명·설비 — 1년</strong><span>배선·차단기·수전·보일러 시공 하자 무상 보수</span></li>
+        <li><strong>가구 조립·수리 — 6개월</strong><span>조립 풀림·경첩·서랍 이상 무상 재조정</span></li>
+        <li><strong>하자 접수</strong><span>보증 기간 내 하자는 24시간 내 방문 접수. 사용 부주의·임의 개조·천재지변은 제외합니다.</span></li>
+      </ul>
+      <div class="biz-box">
+        <strong>바른시공</strong>
+        <span>사업자등록번호 000-00-00000 · 대표 ○○○</span>
+        <span>서울 영등포구 선유로 00, 2층 (당산동)</span>
+        <span>자격: 전기기능사 · 배관기능사 · 실내건축기능사</span>
+        <span>배상책임보험 가입 (1사고당 1억 원 한도) · 모든 시공 직영팀 진행</span>
+      </div>
+    </section>
+
+    <!-- 상담·견적 폼 -->
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="section-head">
+        <span class="kicker">PHOTO CONSULT</span>
+        <h2 id="booking-title">사진으로 상담 신청</h2>
+        <p>유형을 고르면 <strong>예상 기간·가격대</strong>와 증상 항목이 바뀝니다. 사진이 없어도 상담됩니다.</p>
+      </div>
+
+      <p class="free-note"><span aria-hidden="true">✓</span><span><b>방문 상담·실측 무료</b> (서울·수도권) · 출장비 없음 · 사진만으로도 1차 견적 가능</span></p>
+      <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
+
+      <form id="bookingForm" novalidate>
+        <div class="field" data-field="name">
+          <label for="f-name">이름 <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="홍길동" required>
+          <p class="field-err" id="err-name" hidden>이름을 입력해 주세요.</p>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="f-phone">연락처 <span class="req">*</span></label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required>
+          <p class="field-err" id="err-phone" hidden>연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
+        </div>
+
+        <div class="field" data-field="topic">
+          <label for="f-topic">시공·수리 유형 <span class="req">*</span></label>
+          <select id="f-topic" name="topic" required>
+            <option value="">선택해 주세요</option>
+            <option value="도배·장판">도배·장판</option>
+            <option value="욕실 리모델링">욕실 리모델링</option>
+            <option value="주방·싱크대 교체">주방·싱크대 교체</option>
+            <option value="타일·줄눈">타일·줄눈</option>
+            <option value="도색·페인트">도색·페인트</option>
+            <option value="목공·붙박이장">목공·붙박이장</option>
+            <option value="조명·전기">조명·전기</option>
+            <option value="수도·보일러">수도·보일러</option>
+            <option value="누수·방수">누수·방수</option>
+            <option value="에어컨 설치·수리">에어컨 설치·수리</option>
+            <option value="문·창호·도어락">문·창호·도어락</option>
+            <option value="가구 조립·수리">가구 조립·수리</option>
+            <option value="기타">기타</option>
+          </select>
+          <p class="field-err" id="err-topic" hidden>시공·수리 유형을 선택해 주세요.</p>
+        </div>
+
+        <div class="type-box" aria-live="polite">
+          <span class="tb-label">예상 기간 · 가격대</span>
+          <strong class="tb-value" id="typeHint">유형을 고르면 예상 기간과 가격대가 표시됩니다</strong>
+          <span class="tb-note" id="typeNote">가격대는 부위·면적·자재에 따라 달라집니다. 확정 견적은 무료 실측 후 안내합니다.</span>
+        </div>
+
+        <div class="field" data-field="symptom">
+          <fieldset style="border:0;margin:0;padding:0;min-width:0">
+            <legend>부위·증상 체크 <span class="opt">(복수 선택)</span></legend>
+            <div class="chip-group" id="symptomChips">
+              <span class="field-hint">시공·수리 유형을 먼저 고르면 증상 항목이 표시됩니다.</span>
+            </div>
+            <p class="field-hint">고른 증상은 상담 접수에 함께 전달됩니다. 해당 항목이 없으면 메모에 적어 주세요.</p>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label for="f-part">정확한 부위·위치 <span class="opt">(선택)</span></label>
+          <input id="f-part" name="part" type="text" maxlength="60" placeholder="예: 안방 천장, 욕실 왼쪽 벽, 보일러실">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-area">면적·개수 (대략)</label>
+            <select id="f-area" name="area">
+              <option value="잘 모름">잘 모름</option>
+              <option value="1~2평·1개">1~2평 · 1개</option>
+              <option value="3~5평·2개">3~5평 · 2개</option>
+              <option value="6~10평·3~4개">6~10평 · 3~4개</option>
+              <option value="11평 이상·5개 이상">11평 이상 · 5개 이상</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-living">거주 여부</label>
+            <select id="f-living" name="living">
+              <option value="입주 전(공사만)">입주 전 (공사만)</option>
+              <option value="거주 중">거주 중</option>
+              <option value="상가·사무실">상가·사무실</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" data-field="photo">
+          <label for="f-photo">현장 사진 <span class="opt">(선택 · 최대 5장)</span></label>
+          <div class="file-wrap">
+            <input id="f-photo" class="file-native" name="photo" type="file" accept="image/*" multiple>
+            <label class="file-btn" for="f-photo" id="photoBtn">＋ 사진 선택</label>
+            <span class="file-count" id="photoCount">선택한 사진 없음</span>
+          </div>
+          <ul class="shoot-tips" aria-label="촬영 팁">
+            <li>부위 전체가 보이게</li>
+            <li>가까이에서 증상 확대</li>
+            <li>주변 배관·콘센트 포함</li>
+            <li>밝은 곳에서 촬영</li>
+          </ul>
+          <p class="field-hint">사진이 있으면 견적 정확도가 올라갑니다. 원본은 전송되지 않고 <strong>파일 이름·장수만</strong> 접수되며, 담당자가 확인 후 문자로 다시 요청드립니다.</p>
+          <ul class="photo-preview" id="photoPreview" aria-live="polite"></ul>
+        </div>
+
+        <div class="field-row">
+          <div class="field" data-field="date">
+            <label for="f-date">희망 방문 실측일</label>
+            <input id="f-date" name="date" type="date">
+            <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="f-time">희망 시간대</label>
+            <select id="f-time" name="time">
+              <option value="">상담 후 조율</option>
+              <option value="오전 10:00~12:00">오전 10~12시</option>
+              <option value="낮 12:00~14:00">낮 12~2시</option>
+              <option value="오후 14:00~16:00">오후 2~4시</option>
+              <option value="오후 16:00~18:00">오후 4~6시</option>
+              <option value="저녁 18:00 이후">저녁 6시 이후</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-visit-type">상담 방식</label>
+          <select id="f-visit-type" name="visitType">
+            <option value="방문 실측 원함(무료)">방문 실측 원함 (무료)</option>
+            <option value="사진으로만 1차 상담">사진으로만 1차 상담</option>
+            <option value="둘 다 가능">둘 다 가능</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="f-budget">예산 범위 <span class="opt">(선택)</span></label>
+            <select id="f-budget" name="budget">
+              <option value="상담 후 결정">상담 후 결정</option>
+              <option value="100만원 이하">100만원 이하</option>
+              <option value="100~300만원">100~300만원</option>
+              <option value="300~500만원">300~500만원</option>
+              <option value="500~1000만원">500~1000만원</option>
+              <option value="1000만원 이상">1000만원 이상</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-material">자재·브랜드 선호 <span class="opt">(선택)</span></label>
+            <input id="f-material" name="material" type="text" maxlength="40" placeholder="예: 실크 벽지, 국산 차단기">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">요청 내용</label>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1000" placeholder="언제부터 문제가 있었는지, 원인으로 짐작되는 것, 원하는 자재·일정 등을 적어 주세요."></textarea>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">웹사이트</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent" data-field="policy">
+          <label class="check" for="f-policy">
+            <input id="f-policy" name="policy" type="checkbox" required>
+            <span>[필수] 방문 상담·실측이 무료이며, 견적서에 적힌 범위 밖의 추가비는 청구하지 않음을 확인했습니다.</span>
+          </label>
+          <details class="consent-detail">
+            <summary>확인한 내용 보기</summary>
+            <p>· 방문 상담·실측은 무료이며 출장비를 따로 받지 않습니다.</p>
+            <p>· 정확한 견적은 현장 실측 후 확정되고, 견적서에 자재·포함 범위·기간·A/S 기간을 적습니다.</p>
+            <p>· 견적서에 적힌 범위 밖의 추가비는 청구하지 않습니다.</p>
+          </details>
+          <p class="field-err" id="err-policy" hidden>무료 실측·추가비 안내 확인에 체크해 주세요.</p>
+        </div>
+
+        <div class="consent" data-field="consent">
+          <label class="check" for="f-consent">
+            <input id="f-consent" name="consent" type="checkbox" required>
+            <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <details class="consent-detail">
+            <summary>수집 항목·이용 목적·보유 기간 보기</summary>
+            <p>· 수집 항목: 이름, 연락처, 시공·수리 유형, 부위·증상, 부위·위치, 면적·개수, 거주 여부, 현장 사진 파일 이름, 희망 방문 실측일·시간대, 상담 방식, 예산 범위, 자재·브랜드 선호, 요청 내용</p>
+            <p>· 이용 목적: 상담·견적 안내 및 방문 실측 일정 확인</p>
+            <p>· 보유 기간: 상담·시공 완료 후 6개월 이내 파기(법령에 별도 규정이 있는 경우 제외)</p>
+            <p>· 동의를 거부할 권리가 있으며, 거부 시 상담·견적 접수가 어렵습니다.</p>
+          </details>
+          <p class="field-err" id="err-consent" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">사진 상담 신청하기</button>
+        <p class="form-note">접수된 내용은 상담·견적 안내 목적으로만 사용합니다.</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="done" id="formDone" hidden tabindex="-1">
+        <div class="done-ico" aria-hidden="true">✓</div>
+        <h3>접수되었습니다</h3>
+        <p id="doneText">확인 후 30분 내 연락드리겠습니다.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="againBtn">다른 상담 남기기</button>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="section" id="location" aria-labelledby="location-title">
+      <div class="section-head">
+        <span class="kicker">LOCATION</span>
+        <h2 id="location-title">찾아오시는 길 · 서비스 지역</h2>
+        <p>네이버 지도에서 ‘바른시공’으로 검색하셔도 됩니다.</p>
+      </div>
+      <figure class="map-card">
+        <svg viewBox="0 0 1000 520" role="img" aria-label="바른시공 약도 — 당산역 12번 출구 도보 4분">
+          <rect width="1000" height="520" fill="#f0f4f8"/>
+          <rect y="222" width="1000" height="54" fill="#fff"/>
+          <rect y="222" width="1000" height="54" fill="none" stroke="#d3dee8" stroke-width="2"/>
+          <rect y="234" width="1000" height="6" fill="#f2c94c" opacity=".55"/>
+          <rect x="420" width="48" height="520" fill="#fff"/>
+          <rect x="420" width="48" height="520" fill="none" stroke="#d3dee8" stroke-width="2"/>
+          <rect x="62" y="54" width="300" height="122" rx="12" fill="#dde6ef"/>
+          <rect x="62" y="310" width="300" height="156" rx="12" fill="#dde6ef"/>
+          <rect x="532" y="54" width="250" height="122" rx="12" fill="#dde6ef"/>
+          <rect x="532" y="310" width="250" height="156" rx="12" fill="#dde6ef"/>
+          <rect x="822" y="54" width="128" height="412" rx="12" fill="#e4ecf3"/>
+          <circle cx="444" cy="249" r="18" fill="#2f6fed"/>
+          <text x="444" y="253" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#fff">12</text>
+          <text x="480" y="255" font-family="sans-serif" font-size="19" font-weight="700" fill="#4c5b68">당산역 12번 출구</text>
+          <g transform="translate(646 282)">
+            <ellipse cx="0" cy="104" rx="34" ry="10" fill="#000" opacity=".12"/>
+            <path d="M0 96 C-12 74 -44 40 -44 2 A44 44 0 1 1 44 2 C44 40 12 74 0 96 Z" fill="#27435c"/>
+            <circle cx="0" cy="2" r="17" fill="#fff"/>
+            <circle cx="0" cy="2" r="8" fill="#d0792a"/>
+          </g>
+          <rect x="512" y="388" width="320" height="46" rx="12" fill="#fff" opacity=".95"/>
+          <text x="672" y="417" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="800" fill="#1a2f42">바른시공 · 2층</text>
+        </svg>
+      </figure>
+      <div class="loc-info">
+        <p class="addr">서울 영등포구 선유로 00, 2층 (당산동)</p>
+        <p class="landmark">당산역 12번 출구 도보 4분 · 서비스 지역: 서울·수도권</p>
+      </div>
+      <div class="loc-actions">
+        <a class="btn btn-primary" data-nav="place" href="#location" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+        <a class="btn btn-ghost" data-nav="route" href="#location" target="_blank" rel="noopener noreferrer">길찾기</a>
+        <a class="btn btn-ghost" data-nav="call" href="#location">전화하기</a>
+      </div>
+    </section>
+
+    <!-- 영업시간 + FAQ -->
+    <section class="section" id="hours" aria-labelledby="hours-title">
+      <div class="section-head">
+        <span class="kicker">HOURS</span>
+        <h2 id="hours-title">상담·실측 시간</h2>
+      </div>
+      <ul class="hours-list">
+        <li><span class="day">평일</span><span class="time">08:30 – 19:00</span></li>
+        <li><span class="day">토요일</span><span class="time">09:00 – 15:00</span></li>
+        <li class="closed"><span class="day">일요일 · 공휴일</span><span class="time">휴무 (긴급 누수·전기만 응대)</span></li>
+      </ul>
+      <ul class="notes">
+        <li>서울·수도권 방문 상담·실측은 무료입니다. 그 외 지역은 출장비를 먼저 안내드립니다.</li>
+        <li>누수·전기 차단기처럼 급한 문제는 전화 주시면 당일 방문을 우선합니다.</li>
+        <li>시공 중에는 일별 진행 사진을 문자로 보내드립니다.</li>
+      </ul>
+      <div class="faq">
+        <details>
+          <summary>사진만으로도 견적이 나오나요?</summary>
+          <p>네. 부위·증상과 사진을 보면 예상 기간과 가격대를 먼저 안내드립니다. 정확한 견적은 무료 실측 후 확정되며, 사진 상담만으로도 1차 견적을 받아 보실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>방문 상담·실측에 출장비가 있나요?</summary>
+          <p>서울·수도권은 무료입니다. 그 외 지역은 출장비를 먼저 말씀드리고 동의를 받은 경우에만 방문합니다.</p>
+        </details>
+        <details>
+          <summary>견적서에 없는 추가비가 생길 수 있나요?</summary>
+          <p>아니요. 견적서에 자재·포함 범위·기간·A/S 기간을 적어 드리고, 범위 밖 추가 작업이 필요하면 먼저 금액을 말씀드리고 동의를 받은 뒤 진행합니다.</p>
+        </details>
+        <details>
+          <summary>하자보증은 얼마나 되나요?</summary>
+          <p>도배·장판 1년, 타일·욕실·누수·방수 2년, 전기·조명·설비 1년, 가구 조립·수리 6개월입니다. 보증 기간 내 하자는 24시간 내 방문 접수로 무상 보수합니다.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="biz">
+      <strong>바른시공</strong>
+      <span>대표 ○○○ · 사업자등록번호 000-00-00000</span>
+      <span>서울 영등포구 선유로 00, 2층 · 02-000-0000</span>
+    </div>
+    <p class="copy">© 2026 바른시공</p>
+    <p class="sample-note">예약폼 데모용 샘플 페이지입니다. 상호·주소·전화·가격대는 모두 예시이며, 사례 그림은 예시 일러스트입니다. 업체 정보·사진으로 교체해 사용합니다.</p>
+  </footer>
+
+</div>
+
+<nav class="cta-bar" id="ctaBar" aria-label="바로 연락하기">
+  <a class="btn btn-ghost" data-nav="call" href="#location">전화 상담</a>
+  <a class="btn btn-primary" href="#booking">사진 상담</a>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  /* [교체] Apps Script 웹앱 주소(…/exec). 비우면 데모 모드. */
+  var FORM_ENDPOINT = '';
+  var DEMO_LATENCY_MS = 450;
+  var STORAGE_KEY = 'smb-booking-demo-submissions';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* =====================================================================
+     [교체] G7 시공·수리 유형별 예상 기간·가격대·증상 항목 — 실제 업체 기준으로 바꾸세요.
+     ===================================================================== */
+  var TYPES = {
+    '도배·장판':        { dur: '1~2일', price: '30만원~', items: ['벽지 들뜸·찢어짐', '곰팡이·물자국', '변색·오염', '장판 들뜸·찢김'] },
+    '욕실 리모델링':    { dur: '3~5일', price: '250만원~', items: ['타일 들뜸·깨짐', '변기·세면대 교체', '방수·누수', '오래된 욕실 전체'] },
+    '주방·싱크대 교체': { dur: '2~4일', price: '150만원~', items: ['싱크대 교체', '상판 교체', '수전 교체', '수납장 정리'] },
+    '타일·줄눈':        { dur: '당일', price: '15만원~', items: ['줄눈 오염·검게 변함', '줄눈 빠짐', '타일 깨짐·들뜸', '베란다 타일'] },
+    '도색·페인트':      { dur: '1~2일', price: '40만원~', items: ['벽면 오염', '페인트 벗겨짐', '몰딩 도색', '천장 얼룩'] },
+    '목공·붙박이장':    { dur: '2~3일', price: '80만원~', items: ['붙박이장 제작', '선반·수납장', '문짝 수리', '문 손잡이'] },
+    '조명·전기':        { dur: '당일', price: '6만원~', items: ['전등 교체·설치', '조명 깜빡임', '콘센트·스위치 불량', '차단기 내려감'] },
+    '수도·보일러':      { dur: '당일~1일', price: '10만원~', items: ['수전·배관 수리', '물이 약할 때', '보일러 점검·수리', '온수 안 나옴'] },
+    '누수·방수':        { dur: '1~2일', price: '30만원~', items: ['천장 누수', '벽면 젖음', '바닥 누수', '옥상·베란다 방수'] },
+    '에어컨 설치·수리': { dur: '당일', price: '15만원~', items: ['이전 설치', '냉방 안 됨', '가스 충전', '소음·물 떨어짐'] },
+    '문·창호·도어락':   { dur: '당일', price: '15만원~', items: ['문 안 닫힘·삐걱', '방충망 교체', '도어락 교체', '중문·샷시'] },
+    '가구 조립·수리':   { dur: '당일', price: '5만원~', items: ['가구 조립', '경첩·서랍 수리', '의자·책상 수리', '리폼 상담'] },
+    '기타':             { dur: '상담 후', price: '상담 후', items: ['직접 설명 (메모에 기재)'] }
+  };
+
+  /* 1. 지도·전화 링크 */
+  var body = document.body;
+  var placeQuery = (body.getAttribute('data-place-query') || '').trim();
+  var placeUrlOverride = (body.getAttribute('data-place-url') || '').trim();
+  var tel = (body.getAttribute('data-tel') || '').replace(/[^\d+]/g, '');
+  var placeUrl = placeUrlOverride || (placeQuery ? 'https://map.naver.com/p/search/' + encodeURIComponent(placeQuery) : '');
+
+  $$('[data-nav="place"]').forEach(function (a) {
+    if (!placeUrl) return;
+    a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+  $$('[data-nav="route"]').forEach(function (a) {
+    if (!placeUrl) return;
+    a.href = placeUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  });
+  $$('[data-nav="call"]').forEach(function (a) {
+    if (tel) a.href = 'tel:' + tel;
+  });
+
+  /* 2. 데모 안내 */
+  var isDemo = !FORM_ENDPOINT;
+  var demoNotice = $('#demoNotice');
+  if (isDemo && demoNotice) demoNotice.hidden = false;
+
+  /* 3. 날짜 최소값 */
+  var dateInput = $('#f-date');
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  if (dateInput) dateInput.min = todayStr();
+
+  /* 4. 시공 유형 → 예상 기간·가격대 + 증상 칩 */
+  var topicSelect = $('#f-topic');
+  var typeHint = $('#typeHint');
+  var typeNote = $('#typeNote');
+  var symptomChips = $('#symptomChips');
+
+  function typeInfo(topic) { return TYPES[topic] || null; }
+
+  function renderSymptoms() {
+    if (!symptomChips) return;
+    var topic = topicSelect ? topicSelect.value : '';
+    var info = typeInfo(topic);
+    symptomChips.innerHTML = '';
+    if (!info) {
+      var span = document.createElement('span');
+      span.className = 'field-hint';
+      span.textContent = '시공·수리 유형을 먼저 고르면 증상 항목이 표시됩니다.';
+      symptomChips.appendChild(span);
+      if (typeHint) typeHint.textContent = '유형을 고르면 예상 기간과 가격대가 표시됩니다';
+      if (typeNote) typeNote.textContent = '가격대는 부위·면적·자재에 따라 달라집니다. 확정 견적은 무료 실측 후 안내합니다.';
+      return;
+    }
+    if (typeHint) typeHint.textContent = topic + ' · 예상 ' + info.dur + ' · ' + info.price;
+    if (typeNote) typeNote.textContent = '가격대는 부위·면적·자재에 따라 달라집니다. 확정 견적은 무료 실측 후 안내합니다.';
+    info.items.forEach(function (item) {
+      var label = document.createElement('label');
+      label.className = 'chip';
+      var input = document.createElement('input');
+      input.type = 'checkbox'; input.name = 'symptom'; input.value = item;
+      var s = document.createElement('span'); s.textContent = item;
+      label.appendChild(input); label.appendChild(s);
+      symptomChips.appendChild(label);
+    });
+  }
+
+  function updateType() {
+    renderSymptoms();
+  }
+  if (topicSelect) topicSelect.addEventListener('change', updateType);
+
+  /* 5. 히어로 빠른 선택 버튼 → 유형 선택 + 폼으로 이동 */
+  $$('#quickGrid .quick-item').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var type = btn.getAttribute('data-type');
+      if (topicSelect) {
+        topicSelect.value = type;
+        updateType();
+        $('#booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        topicSelect.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  /* 6. 시공 사례 필터 */
+  var filterButtons = $$('#caseFilter .filter-btn');
+  var caseCards = $$('#caseList .case-card');
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      caseCards.forEach(function (card) {
+        var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        card.hidden = !(f === 'all' || tags.indexOf(f) >= 0);
+      });
+    });
+  });
+
+  /* 7. 현장 사진 미리보기 (원본 전송 없이 파일 이름·장수만 기록) */
+  var photoInput = $('#f-photo');
+  var photoPreview = $('#photoPreview');
+  var photoBtn = $('#photoBtn');
+  var photoCount = $('#photoCount');
+  var PHOTO_MAX = 5;
+
+  function clearPreview() {
+    if (!photoPreview) return;
+    $$('img', photoPreview).forEach(function (img) {
+      if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
+    });
+    photoPreview.textContent = '';
+  }
+  function photoSummary() {
+    if (!photoInput || !photoInput.files || !photoInput.files.length) return '';
+    var names = Array.prototype.slice.call(photoInput.files, 0, PHOTO_MAX).map(function (f) { return f.name; });
+    return photoInput.files.length + '장' + (names.length ? ' (' + names.join(', ') + (photoInput.files.length > PHOTO_MAX ? ' 외' : '') + ')' : '');
+  }
+  if (photoInput && photoPreview) {
+    photoInput.addEventListener('change', function () {
+      clearPreview();
+      var files = Array.prototype.slice.call(photoInput.files || []).slice(0, PHOTO_MAX);
+      files.forEach(function (file) {
+        if (!/^image\//.test(file.type)) return;
+        var li = document.createElement('li');
+        var img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name + ' 미리보기';
+        var name = document.createElement('span');
+        name.className = 'file-name';
+        name.textContent = file.name;
+        li.appendChild(img); li.appendChild(name);
+        photoPreview.appendChild(li);
+      });
+      var total = (photoInput.files || []).length;
+      if (photoCount) photoCount.textContent = total ? total + '장 선택됨' : '선택한 사진 없음';
+      if (photoBtn) photoBtn.textContent = total ? '＋ 다시 선택' : '＋ 사진 선택';
+    });
+  }
+
+  /* 8. 페이로드 생성(buildPayload) — Apps Script 13열 호환 */
+  var form = $('#bookingForm');
+  var doneBox = $('#formDone');
+  var doneText = $('#doneText');
+  var doneIco = doneBox ? doneBox.querySelector('.done-ico') : null;
+  var doneTitle = doneBox ? doneBox.querySelector('h3') : null;
+  var doneIcoDefault = doneIco ? doneIco.textContent : '';
+  var doneTitleDefault = doneTitle ? doneTitle.textContent : '';
+  var againBtn = $('#againBtn');
+  var submitBtn = $('#submitBtn');
+  var formStatus = $('#formStatus');
+  var loadedAt = Date.now();
+  var submitting = false;
+
+  function digits(v) { return String(v || '').replace(/\D/g, ''); }
+  function validPhone(v) {
+    var d = digits(v);
+    return d.length >= 9 && d.length <= 11 && /^0\d+$/.test(d);
+  }
+  function makeId() {
+    return 'sub-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+  function symptomList() {
+    return $$('#symptomChips input[type=checkbox]:checked').map(function (el) { return el.value; });
+  }
+
+  function buildPayload() {
+    var topic = topicSelect ? topicSelect.value : '';
+    var info = typeInfo(topic);
+    var symptoms = symptomList();
+    var photo = photoSummary();
+    var date = ($('#f-date').value || '').trim();
+    var time = $('#f-time').value || '';
+    var part = ($('#f-part').value || '').trim();
+    var budget = $('#f-budget').value || '';
+    var material = ($('#f-material').value || '').trim();
+    var area = $('#f-area').value || '';
+    var living = $('#f-living').value || '';
+    var visitType = $('#f-visit-type').value || '';
+    var message = ($('#f-msg').value || '').trim();
+    var parts = [];
+    if (topic) parts.push('유형=' + topic + (info ? ' (' + info.dur + '·' + info.price + ')' : ''));
+    if (symptoms.length) parts.push('증상=' + symptoms.join(', '));
+    if (part) parts.push('부위=' + part);
+    if (area && area !== '잘 모름') parts.push('면적=' + area);
+    parts.push('거주=' + living);
+    if (budget !== '상담 후 결정') parts.push('예산=' + budget);
+    if (material) parts.push('자재=' + material);
+    if (photo) parts.push('사진 ' + photo.replace(/\s*\(.*\)$/, ''));
+    if (visitType) parts.push('상담=' + visitType.replace(/\s*\(.*\)/, ''));
+    return {
+      submissionId: makeId(),
+      name: ($('#f-name').value || '').trim(),
+      phone: ($('#f-phone').value || '').trim(),
+      topic: topic,
+      symptom: symptoms.join(', '),
+      part: part,
+      area: area,
+      living: living,
+      photo: photo,
+      visitType: visitType,
+      budget: budget,
+      material: material,
+      duration: info ? info.dur : '',
+      estimate: info ? info.price : '',
+      date: date,
+      time: time,
+      message: message,
+      consent: $('#f-consent').checked === true,
+      policy: $('#f-policy').checked === true,
+      website: ($('#f-website').value || '').trim(),
+      extra: parts.join(' / '),
+      elapsedMs: Date.now() - loadedAt,
+      page: window.location.href.slice(0, 200),
+      referrer: document.referrer ? document.referrer.slice(0, 200) : ''
+    };
+  }
+
+  function setError(field, show) {
+    var wrap = $('[data-field="' + field + '"]');
+    var err = $('#err-' + field);
+    if (!wrap || !err) return;
+    wrap.classList.toggle('has-error', !!show);
+    err.hidden = !show;
+    var input = wrap.querySelector('input:not([type=hidden]), select, textarea');
+    if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
+  }
+
+  function validate(data) {
+    var ok = true;
+    var first = null;
+    function check(field, valid) {
+      setError(field, !valid);
+      if (!valid) { ok = false; if (!first) first = field; }
+    }
+    check('name', data.name.length >= 1);
+    check('phone', validPhone(data.phone));
+    check('topic', data.topic !== '');
+    check('date', !data.date || data.date >= todayStr());
+    check('policy', data.policy);
+    check('consent', data.consent);
+    if (first) {
+      var el = $('[data-field="' + first + '"] input, [data-field="' + first + '"] select');
+      if (el) el.focus();
+    }
+    return ok;
+  }
+
+  function saveDemo(data) {
+    try {
+      var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
+      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
+    } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
+  }
+
+  function errorText(code) {
+    switch (code) {
+      case 'daily_limit': return '오늘 예약 접수가 마감되었습니다. 매장으로 전화 문의해 주세요.';
+      case 'too_fast': return '잠시 후 다시 눌러 주세요.';
+      case 'busy': return '지금 접수가 몰리고 있습니다. 잠시 후 다시 시도해 주세요.';
+      case 'missing_name': return '이름을 입력해 주세요.';
+      case 'invalid_phone': return '연락처를 다시 확인해 주세요.';
+      case 'consent_required': return '개인정보 수집·이용에 동의해 주세요.';
+      case 'invalid_date': return '날짜를 다시 확인해 주세요.';
+      case 'bad_request': return '입력 내용을 확인한 뒤 다시 시도해 주세요.';
+      default: return '접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.';
+    }
+  }
+
+  function send(endpoint, payload) {
+    var text = JSON.stringify(payload);
+    var opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text };
+    return fetch(endpoint, Object.assign({}, opts, { redirect: 'follow' })).then(function (res) {
+      if (res.type === 'opaque') return { ok: true, pending: true };
+      return res.text().then(function (t) {
+        var json = null;
+        try { json = JSON.parse(t); } catch (e) { /* JSON 응답이 아닐 수 있음 */ }
+        if (json && json.ok === false) throw new Error(json.error || 'rejected');
+        if (!res.ok) throw new Error('http_' + res.status);
+        return json || { ok: true };
+      });
+    }, function () {
+      /* CORS·네트워크로 응답을 못 읽을 때: 같은 submissionId 로 한 번 더 보냄(서버가 중복 무시).
+         응답을 읽을 수 없으므로 완료로 단정하지 않고 '접수 확인 중'(pending)으로 표시한다. */
+      return fetch(endpoint, Object.assign({}, opts, { mode: 'no-cors' })).then(function () { return { ok: true, pending: true }; });
+    });
+  }
+
+  /* submitBooking — 데모 모드면 지연 후 완료, 실제 모드면 Apps Script로 전송 */
+  function submitBooking(payload) {
+    if (isDemo) {
+      return new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); });
+    }
+    return send(FORM_ENDPOINT, payload);
+  }
+
+  function showDone(data, pending) {
+    form.hidden = true;
+    doneBox.hidden = false;
+    doneBox.classList.toggle('is-pending', !!pending);
+    if (doneIco) doneIco.textContent = pending ? '…' : doneIcoDefault;
+    if (doneTitle) doneTitle.textContent = pending ? '접수 확인 중' : doneTitleDefault;
+    doneText.textContent = pending
+      ? data.name + '님, 접수 확인 중입니다 — 매장 확정 연락을 받아야 최종 완료됩니다.'
+      : (isDemo
+        ? data.name + '님, 상담 신청이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다. (미리보기 시안이라 실제 접수·연락은 연결 후 시작됩니다.)'
+        : data.name + '님, 상담 신청이 접수되었습니다. 확인 후 영업시간 기준 30분 내 연락드리겠습니다.');
+    doneBox.focus();
+    doneBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var data = buildPayload();
+      window.__lastBookingPayload = data;
+      formStatus.textContent = '';
+      formStatus.classList.remove('is-error');
+      ['name', 'phone', 'topic', 'date', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
+
+      if (!validate(data)) return;
+      if (data.website) { showDone(data); return; }
+
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '접수 중…';
+
+      submitBooking(data).then(function (result) {
+        if (isDemo) saveDemo(data);
+        showDone(data, !!(result && result.pending));
+      }).catch(function (err) {
+        formStatus.textContent = errorText(err && err.message);
+        formStatus.classList.add('is-error');
+      }).then(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = '사진 상담 신청하기';
+      });
+    });
+
+    form.addEventListener('input', function (e) {
+      var wrap = e.target.closest ? e.target.closest('[data-field]') : null;
+      if (wrap) setError(wrap.getAttribute('data-field'), false);
+    });
+  }
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      form.reset();
+      form.hidden = false;
+      doneBox.hidden = true;
+      formStatus.textContent = '';
+      clearPreview();
+      if (photoCount) photoCount.textContent = '선택한 사진 없음';
+      if (photoBtn) photoBtn.textContent = '＋ 사진 선택';
+      updateType();
+      if (dateInput) dateInput.min = todayStr();
+      loadedAt = Date.now();
+      var first = $('#f-name');
+      if (first) first.focus();
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* 9. 예약 폼이 보이면 하단 고정 버튼 숨김 */
+  var ctaBar = $('#ctaBar');
+  var booking = $('#booking');
+  if (ctaBar && booking && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { ctaBar.classList.toggle('is-hidden', en.isIntersecting); });
+    }, { threshold: 0.28 });
+    io.observe(booking);
+  }
+
+  /* 초기화 */
+  updateType();
+})();
+</script>
+</body>
+</html>

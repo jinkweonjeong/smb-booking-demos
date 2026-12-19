@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>무드 헤어 | 연남동 디자이너 지정 커트·펌·염색 예약</title>
-<meta name="description" content="연남동 무드 헤어. 커트·펌·염색·클리닉을 디자이너 지정 예약제로 진행합니다. 희망 날짜와 시간을 남겨주시면 확인 후 연락드립니다. 영업시간·오시는 길·네이버 지도 안내.">
+<title>무드 헤어 | 연남동 디자이너 지정 커트·펌·염색 · 예상 시간·금액 합산 예약</title>
+<meta name="description" content="연남동 무드 헤어. 커트 30,000원·50분, 펌 120,000원~·2시간 30분. 시술·기장·옵션을 고르면 예상 소요시간과 금액이 자동 합산됩니다. 담당 디자이너·스타일 갤러리·취소 규정·첫 방문 주의사항 안내.">
 <link rel="canonical" href="https://jinkweonjeong.github.io/smb-booking-demos/demos/hair-salon.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="무드 헤어">
 <meta property="og:title" content="무드 헤어 | 연남동 디자이너 지정 커트·펌·염색 예약">
-<meta property="og:description" content="연남동 무드 헤어. 커트·펌·염색을 디자이너 지정 예약제로. 예약·문의를 남겨주시면 확인 후 연락드립니다.">
+<meta property="og:description" content="시술·기장·옵션을 고르면 예상 소요시간·금액이 바로 합산됩니다. 담당 디자이너 지정 예약제.">
 <meta property="og:url" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/hair-salon.html">
 <meta property="og:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/hair-hero.jpg">
 <meta property="og:image:width" content="1152">
@@ -18,20 +18,22 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="무드 헤어 | 연남동 디자이너 지정 커트·펌·염색 예약">
-<meta name="twitter:description" content="연남동 무드 헤어. 커트·펌·염색을 디자이너 지정 예약제로. 예약·문의를 남겨주시면 확인 후 연락드립니다.">
+<meta name="twitter:description" content="시술·기장·옵션을 고르면 예상 소요시간·금액이 바로 합산됩니다.">
 <meta name="twitter:image" content="https://jinkweonjeong.github.io/smb-booking-demos/demos/assets/hair-hero.jpg">
 <meta name="theme-color" content="#4a3f38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234a3f38'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%EB%AC%B4%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HairSalon","name":"무드 헤어","description":"연남동 디자이너 지정 헤어살롱","telephone":"02-000-0000","address":{"@type":"PostalAddress","streetAddress":"서울 마포구 동교로 00, 2층","addressLocality":"서울","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"10:00","closes":"18:00"}],"url":"https://jinkweonjeong.github.io/smb-booking-demos/demos/hair-salon.html"}
+{"@context":"https://schema.org","@type":"HairSalon","name":"무드 헤어","description":"연남동 디자이너 지정 헤어살롱 — 시술별 소요시간·가격표, 담당 디자이너 지정 예약제","telephone":"02-000-0000","address":{"@type":"PostalAddress","streetAddress":"서울 마포구 동교로 00, 2층","addressLocality":"서울","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"10:00","closes":"18:00"}],"url":"https://jinkweonjeong.github.io/smb-booking-demos/demos/hair-salon.html"}
 </script>
 <!-- =====================================================================
-  데모 4 · 미용실·헤어숍 (예약폼 데모 6종)
+  데모 4 · G1 뷰티 시술 예약형(미용실·헤어숍) — v2 1차 리뉴얼
   작성: 인아2 피클 · [담당: 인아2 피클] · 샘플 매장 정보(상호·주소·전화·가격)는 모두 예시입니다.
+  차별화: 시술 카테고리+세부 선택 시 예상 소요시간·금액 자동 합산(기장·옵션 추가금 포함),
+          담당 디자이너 선택, 모발 현재 상태 칩, 스타일 갤러리 필터, 자격·위생·취소 규정, 첫 방문 주의사항.
   폼 연결: 아래 스크립트의 FORM_ENDPOINT 에 Apps Script 웹앱 주소를 넣으면
            실제 접수(구글시트·알림)로 바뀝니다. 비우면 데모 모드.
-  히어로 사진: AI로 만든 예시 사진(assets/hair-hero.jpg, 실제 매장 아님). 실제 매장 사진이 오면
-           같은 자리 <img>의 src·alt·width·height만 바꿔 넣습니다.
+  페이로드: buildPayload() → { name, phone, date, time, topic, …, extra } (Apps Script 13열 호환).
+  히어로 사진: AI로 만든 예시 사진(assets/hair-hero.jpg, 실제 매장 아님).
 ===================================================================== -->
 <style>
 @font-face{font-family:"Pretendard";src:url("assets/fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
@@ -61,10 +63,18 @@ section[id],.section{scroll-margin-top:64px}
 
 .hero{padding:22px 20px 26px;background:radial-gradient(120% 80% at 100% 0%,var(--brand-soft) 0%,transparent 60%),var(--bg)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand-dark);font-size:13px;font-weight:700}
-.hero h1{margin:14px 0 10px;font-size:31px;line-height:1.27;font-weight:800;letter-spacing:-.03em}
+.hero h1{margin:14px 0 10px;font-size:30px;line-height:1.27;font-weight:800;letter-spacing:-.03em}
 .hero h1 .hl{color:var(--accent)}
 .lead{margin:0 0 16px;color:var(--muted);font-size:15.5px}
 .hero-cta{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:16px}
+
+/* 첫 화면 시술 가격·시간 카드 */
+.quick-price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.quick-price li{min-width:0;padding:10px 10px 11px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.quick-price .qp-name{display:block;color:var(--muted);font-size:11.5px;font-weight:700}
+.quick-price .qp-val{display:block;margin-top:2px;color:var(--brand-dark);font-size:15px;font-weight:800;letter-spacing:-.02em}
+.quick-price .qp-time{display:block;margin-top:1px;color:var(--muted);font-size:11.5px;font-weight:600}
+
 .hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
 .hero-media svg,.hero-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .hero-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:11px 16px 12px;background:var(--surface);font-size:13px;line-height:1.45;color:var(--muted)}
@@ -78,6 +88,7 @@ section[id],.section{scroll-margin-top:64px}
 .btn-primary:hover{background:var(--brand-dark)}
 .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn-block{width:100%}
+.btn-sm{min-height:44px;padding:8px 12px;border-radius:12px;font-size:14px}
 .btn[disabled]{opacity:.6;cursor:progress}
 
 .section{padding:34px 20px;border-top:1px solid var(--line)}
@@ -92,20 +103,64 @@ section[id],.section{scroll-margin-top:64px}
 .card h3{margin:0 0 4px;font-size:16px;font-weight:800}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .card .card-meta{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800}
+.card .pick-designer{margin-top:10px}
 
-.price-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
-.price-list li:last-child{border-bottom:0}
-.price-name{font-weight:800}
-.price-meta{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:500}
-.price-val{flex:0 0 auto;color:var(--brand-dark);font-weight:800;white-space:nowrap}
-.menu-note{margin:10px 2px 0;color:var(--muted);font-size:13px}
+/* 가격·소요시간 표 */
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+table.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+table.tbl caption{padding:12px 14px 0;text-align:left;color:var(--brand-dark);font-size:13.5px;font-weight:800}
+table.tbl th{padding:10px 6px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800;text-align:left;border-bottom:1px solid var(--line)}
+table.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px;line-height:1.45}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:first-child,table.tbl td:first-child{padding-left:12px}
+table.tbl th:last-child,table.tbl td:last-child{padding-right:12px}
+table.tbl .t-price{font-weight:800;color:var(--brand-dark);white-space:nowrap}
+table.tbl .t-sub{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.menu-note{margin:10px 2px 0;color:var(--muted);font-size:12.5px;line-height:1.55}
+.extra-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.extra-list li{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:13.5px}
+.extra-list .x-name{font-weight:700}
+.extra-list .x-val{flex:0 0 auto;color:var(--brand-dark);font-weight:800;white-space:nowrap}
+.promise{margin:12px 0 0;padding:12px 14px;border:1px solid #d9c7a8;border-radius:12px;background:#fff9ee;color:#6b5210;font-size:13px;font-weight:700;line-height:1.55}
 
+/* 스타일 갤러리 */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.filter-btn{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer}
+.filter-btn[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;min-width:0}
+.style-art{height:118px;display:block;width:100%}
+.style-art svg{display:block;width:100%;height:100%}
+.gallery-body{padding:11px 13px 13px}
+.gallery-body h3{margin:0 0 2px;font-size:14.5px;font-weight:800}
+.gallery-body p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45}
+.gallery-tag{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark);font-size:11px;font-weight:800}
+
+/* 절차·규정 */
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:step}
+.steps li{position:relative;padding:14px 16px 14px 50px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font-size:14px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:14px;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800}
+.steps strong{display:block;font-size:14.5px;margin-bottom:2px}
+.steps span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+
+.policy-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.policy-list li{padding:12px 15px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.policy-list li:last-child{border-bottom:0}
+.policy-list strong{display:block;font-size:14px;margin-bottom:1px}
+.policy-list span{color:var(--muted)}
+.check-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.check-list li{position:relative;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:13.5px;line-height:1.5}
+.check-list li::before{content:"✓";position:absolute;left:13px;top:11px;color:var(--accent);font-weight:800}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.badge-row li{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--brand-dark);font-size:12.5px;font-weight:800}
+
+/* 예약 폼 */
 .booking{background:linear-gradient(180deg,var(--bg) 0%,#f4ede6 100%)}
 .demo-note{display:block;margin:0 0 16px;padding:10px 12px;border:1px solid #f0dca8;border-radius:12px;background:#fff8e6;color:#6b5210;font-size:13px;line-height:1.55;font-weight:600}
 #bookingForm{display:grid;gap:14px}
 .field{display:grid;gap:6px;min-width:0}
 .field label{font-size:14px;font-weight:800}
+.field legend{padding:0;font-size:14px;font-weight:800}
 .req{color:var(--accent)}
 .opt{color:var(--muted);font-weight:600}
 .field input,.field select,.field textarea{width:100%;max-width:100%;min-width:0;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease}
@@ -117,6 +172,44 @@ section[id],.section{scroll-margin-top:64px}
 .field-hint{margin:0;color:var(--muted);font-size:12.5px;line-height:1.5}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden;opacity:0;pointer-events:none}
+
+/* 선택 칩 (모발 상태) */
+.chip-group{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:0;height:0;min-height:0;margin:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer}
+.chip input:checked + span{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);box-shadow:inset 0 0 0 1px var(--brand)}
+.chip input:focus-visible + span{outline:3px solid rgba(74,63,56,.55);outline-offset:2px}
+
+/* 옵션 추가 */
+.addon-list{display:grid;gap:8px}
+.addon{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;font-weight:700;cursor:pointer}
+.addon input{flex:0 0 auto;width:22px;height:22px;min-height:0;margin:0;accent-color:var(--brand)}
+.addon .addon-text{flex:1;min-width:0}
+.addon .addon-val{flex:0 0 auto;color:var(--brand-dark);font-size:12.5px;font-weight:800;white-space:nowrap}
+.addon:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+
+/* 예상 시간·금액 */
+.estimate{display:grid;gap:6px;padding:14px 16px;border:1.5px solid #dcc9af;border-radius:14px;background:#fffaf2}
+.estimate-label{color:var(--brand-dark);font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.estimate-value{color:var(--brand-dark);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.estimate-break{margin:0;padding:8px 0 0;list-style:none;border-top:1px dashed #e2d2bb;display:grid;gap:3px}
+.estimate-break li{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.estimate-break li b{color:var(--brand-dark);font-weight:800;white-space:nowrap}
+.estimate-note{color:var(--muted);font-size:12px;line-height:1.5}
+
+/* 참고 사진 */
+.file-wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.field .file-native{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-height:0!important;padding:0;opacity:0;overflow:hidden;border:0}
+.file-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 18px;border:1.5px dashed #c9b79f;border-radius:12px;background:#fff;color:var(--brand-dark);font-size:14px;font-weight:800;cursor:pointer}
+.file-btn:hover{background:#fff8ef}
+.file-native:focus-visible + .file-btn{outline:3px solid rgba(74,63,56,.55);outline-offset:2px}
+.file-count{color:var(--muted);font-size:13px;font-weight:600}
+.photo-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.photo-preview li{position:relative;min-width:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f6f1ec}
+.photo-preview img{width:100%;height:76px;object-fit:cover}
+.photo-preview .file-name{display:block;padding:4px 6px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .consent{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
 .consent.has-error{border-color:var(--err)}
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:700;line-height:1.45}
@@ -162,7 +255,7 @@ section[id],.section{scroll-margin-top:64px}
 .cta-bar.is-hidden{transform:translate(-50%,110%);opacity:0;pointer-events:none}
 .cta-bar .btn{min-height:50px;padding:10px 12px}
 @media (min-width:600px){.cta-bar{display:none}.footer{padding-bottom:26px}}
-@media (max-width:359px){.hero h1{font-size:26px}.hero-cta,.loc-actions{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}}
+@media (max-width:359px){.hero h1{font-size:25px}.hero-cta,.loc-actions,.field-row{grid-template-columns:1fr}.quick-price{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -180,66 +273,168 @@ section[id],.section{scroll-margin-top:64px}
 
   <main>
 
-    <!-- 히어로 -->
+    <!-- 히어로: 가격·시간·빈자리부터 -->
     <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow">연남동 · 디자이너 지정 예약제</p>
-      <h1 id="hero-title">오늘의 머리보다<br><span class="hl">3주 뒤의 모양</span></h1>
-      <p class="lead">커트부터 펌·염색까지, 모발 상태를 먼저 보고 시술을 정합니다. 앉은 자리에서 상담하는 시간이 넉넉합니다.</p>
+      <h1 id="hero-title">가격과 시간 먼저 보고,<br><span class="hl">오늘 빈자리</span>까지</h1>
+      <p class="lead">시술·기장·옵션을 고르면 <strong>예상 소요시간과 금액이 바로 합산</strong>됩니다. 미용사 면허 보유 3인, 상담 20분을 더 넣은 예약제입니다.</p>
+      <ul class="quick-price" aria-label="대표 시술 가격·소요시간">
+        <li><span class="qp-name">여성 커트</span><span class="qp-val">30,000원</span><span class="qp-time">약 50분</span></li>
+        <li><span class="qp-name">펌 (기본)</span><span class="qp-val">120,000원~</span><span class="qp-time">약 2시간 30분</span></li>
+        <li><span class="qp-name">염색 (전체)</span><span class="qp-val">110,000원~</span><span class="qp-time">약 2시간</span></li>
+      </ul>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#booking">예약하기</a>
-        <a class="btn btn-ghost" href="#menu">시술·가격</a>
+        <a class="btn btn-primary" href="#booking">오늘 빈자리 보기</a>
+        <a class="btn btn-ghost" href="#menu">시술·가격표</a>
       </div>
       <div class="hero-media">
         <img src="assets/hair-hero.jpg" alt="무드 헤어 매장 내부 — 원형 간접조명 거울과 스타일링 체어, 큰 창가" width="1152" height="864" fetchpriority="high">
-        <div class="hero-caption"><strong>펌·염색 상담 포함</strong><span>첫 방문은 20분 더 넉넉하게</span></div>
+        <div class="hero-caption"><strong>미용사 면허 · 경력 12년</strong><span>첫 방문은 상담 20분 더 넉넉하게</span></div>
       </div>
       <ul class="chips">
-        <li>디자이너 지정</li>
-        <li>펌·염색 전문</li>
+        <li>담당 디자이너 지정</li>
+        <li>기장·옵션 추가금 공개</li>
         <li>건물 뒤 주차 3대</li>
       </ul>
     </section>
 
-    <!-- 디자이너 -->
-    <section class="section" aria-labelledby="designer-title">
+    <!-- 시술·가격표 (투명한 기장/옵션 추가금) -->
+    <section class="section" id="menu" aria-labelledby="menu-title">
+      <div class="section-head">
+        <span class="kicker">PRICE &amp; TIME</span>
+        <h2 id="menu-title">시술·가격표</h2>
+        <p>가격·소요시간·유지기간을 한 줄로 적었습니다. 아래 표에 없는 추가금은 청구하지 않습니다.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>시술별 가격·소요시간·유지기간 (샘플)</caption>
+          <thead>
+            <tr><th style="width:38%">시술</th><th style="width:24%">가격</th><th style="width:20%">소요시간</th><th style="width:18%">유지기간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>여성 커트<span class="t-sub">샴푸·드라이 포함</span></td><td class="t-price">30,000원</td><td>약 50분</td><td>4~6주</td></tr>
+            <tr><td>남성 커트<span class="t-sub">샴푸 포함</span></td><td class="t-price">22,000원</td><td>약 35분</td><td>3~5주</td></tr>
+            <tr><td>펌 (기본)</td><td class="t-price">120,000원~</td><td>약 2시간 30분</td><td>2~4개월</td></tr>
+            <tr><td>염색 (전체)</td><td class="t-price">110,000원~</td><td>약 2시간</td><td>1.5~2개월</td></tr>
+            <tr><td>매직·스트레이트</td><td class="t-price">150,000원~</td><td>약 3시간</td><td>6~12개월</td></tr>
+            <tr><td>클리닉</td><td class="t-price">60,000원~</td><td>약 50분</td><td>3~4주</td></tr>
+            <tr><td>앞머리 정리</td><td class="t-price">8,000원</td><td>약 15분</td><td>2~3주</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <table class="tbl" style="margin-top:12px" aria-label="기장 추가금과 옵션 추가금">
+        <caption style="padding:0 2px 8px;color:var(--brand-dark);font-size:13.5px;font-weight:800;text-align:left">기장·옵션 추가금 (펌·염색·매직·탈색 기준)</caption>
+        <thead>
+          <tr><th style="width:44%">구분</th><th style="width:30%">추가금</th><th style="width:26%">추가 시간</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>숏 (어깨 위)</td><td class="t-price">기본</td><td>—</td></tr>
+          <tr><td>미디엄 (어깨~가슴)</td><td class="t-price">+20,000원</td><td>+20분</td></tr>
+          <tr><td>롱 (가슴 아래)</td><td class="t-price">+40,000원</td><td>+40분</td></tr>
+          <tr><td>새치(뿌리) 커버</td><td class="t-price">+15,000원</td><td>+20분</td></tr>
+          <tr><td>클리닉 추가</td><td class="t-price">+60,000원</td><td>+40분</td></tr>
+          <tr><td>탈색 추가</td><td class="t-price">+50,000원</td><td>+60분</td></tr>
+          <tr><td>커트 추가(길이 정리)</td><td class="t-price">+15,000원</td><td>+15분</td></tr>
+        </tbody>
+      </table>
+      <p class="promise">표에 없는 추가금은 현장에서 요구하지 않습니다. 예약할 때 합산된 예상 금액과 다른 경우에는 시술 전에 먼저 설명드리고 동의를 받습니다.</p>
+      <p class="menu-note">* 샘플 가격입니다. 매장의 실제 메뉴·가격으로 바꿔 사용합니다.</p>
+    </section>
+
+    <!-- 담당 디자이너 -->
+    <section class="section" id="designers" aria-labelledby="designer-title">
       <div class="section-head">
         <span class="kicker">DESIGNER</span>
-        <h2 id="designer-title">디자이너</h2>
-        <p>하고 싶은 머리와 손이 편한 스타일을 함께 정리합니다. 지정하지 않으셔도 됩니다.</p>
+        <h2 id="designer-title">담당 디자이너</h2>
+        <p>세 명 모두 미용사 면허를 보유하고 있습니다. 지정하지 않으셔도 예약 가능한 디자이너가 배정됩니다.</p>
       </div>
       <div class="cards">
         <article class="card">
           <div class="card-ico" aria-hidden="true">서</div>
-          <div><h3>서윤 원장</h3><p>짧은 머리·남성 커트와 펌을 주로 합니다. 손질이 쉬운 선을 잡아 드립니다.</p><span class="card-meta">커트 12년</span></div>
+          <div><h3>서윤 원장</h3><p>짧은 머리·남성 커트와 펌을 주로 합니다. 손질이 쉬운 선을 잡아 드립니다.</p><span class="card-meta">미용사 면허 · 커트 12년 · 재방문 74%</span><br><button type="button" class="btn btn-ghost btn-sm pick-designer" data-designer="서윤 원장">서윤 원장으로 예약</button></div>
         </article>
         <article class="card">
           <div class="card-ico" aria-hidden="true">하</div>
-          <div><h3>하람 디자이너</h3><p>염색·탈색 담당입니다. 모발이 상하지 않는 범위에서 톤을 정합니다.</p><span class="card-meta">염색·탈색</span></div>
+          <div><h3>하람 디자이너</h3><p>염색·탈색 담당입니다. 모발이 상하지 않는 범위에서 톤을 정합니다.</p><span class="card-meta">미용사 면허 · 염색 8년</span><br><button type="button" class="btn btn-ghost btn-sm pick-designer" data-designer="하람 디자이너">하람 디자이너로 예약</button></div>
         </article>
         <article class="card">
           <div class="card-ico" aria-hidden="true">유</div>
-          <div><h3>유진 디자이너</h3><p>클리닉과 손상모 상담을 맡습니다. 펌 전 모발 상태를 먼저 확인합니다.</p><span class="card-meta">클리닉·손상모</span></div>
+          <div><h3>유진 디자이너</h3><p>클리닉과 손상모 상담을 맡습니다. 펌 전 모발 상태를 먼저 확인합니다.</p><span class="card-meta">미용사 면허 · 클리닉 6년</span><br><button type="button" class="btn btn-ghost btn-sm pick-designer" data-designer="유진 디자이너">유진 디자이너로 예약</button></div>
         </article>
       </div>
     </section>
 
-    <!-- 시술·가격 -->
-    <section class="section" id="menu" aria-labelledby="menu-title">
+    <!-- 스타일 갤러리 (비포·애프터 예시) -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="section-head">
-        <span class="kicker">MENU</span>
-        <h2 id="menu-title">시술·가격</h2>
-        <p>모발 길이와 상태에 따라 시간과 금액이 달라질 수 있습니다. 상담 후 정합니다.</p>
+        <span class="kicker">STYLE</span>
+        <h2 id="gallery-title">스타일 갤러리</h2>
+        <p>시술별로 모아 봤습니다. 원하는 스타일을 찾아 예약 메모에 남겨 주세요.</p>
       </div>
-      <ul class="price-list">
-        <li><div><span class="price-name">여성 커트</span><span class="price-meta">약 40분 · 샴푸·드라이 포함</span></div><span class="price-val">30,000원</span></li>
-        <li><div><span class="price-name">남성 커트</span><span class="price-meta">약 30분 · 샴푸 포함</span></div><span class="price-val">22,000원</span></li>
-        <li><div><span class="price-name">펌 (기본)</span><span class="price-meta">약 2시간 30분 · 길이에 따라 추가</span></div><span class="price-val">120,000원~</span></li>
-        <li><div><span class="price-name">염색 (전체)</span><span class="price-meta">약 2시간 · 새치·톤 상담 포함</span></div><span class="price-val">110,000원~</span></li>
-        <li><div><span class="price-name">매직·스트레이트</span><span class="price-meta">약 3시간 · 길이에 따라 추가</span></div><span class="price-val">150,000원~</span></li>
-        <li><div><span class="price-name">클리닉</span><span class="price-meta">약 50분 · 손상도에 따라 선택</span></div><span class="price-val">60,000원~</span></li>
-        <li><div><span class="price-name">앞머리 정리</span><span class="price-meta">약 15분 · 예약 없이 가능</span></div><span class="price-val">8,000원</span></li>
+      <ul class="filter-row" id="galleryFilter" role="group" aria-label="스타일 필터">
+        <li><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체</button></li>
+        <li><button type="button" class="filter-btn" data-filter="cut" aria-pressed="false">커트</button></li>
+        <li><button type="button" class="filter-btn" data-filter="perm" aria-pressed="false">펌</button></li>
+        <li><button type="button" class="filter-btn" data-filter="color" aria-pressed="false">염색</button></li>
+        <li><button type="button" class="filter-btn" data-filter="bleach" aria-pressed="false">탈색</button></li>
+        <li><button type="button" class="filter-btn" data-filter="clinic" aria-pressed="false">클리닉</button></li>
       </ul>
-      <p class="menu-note">* 샘플 가격입니다. 매장의 실제 메뉴·가격으로 바꿔 사용합니다.</p>
+      <div class="gallery" id="galleryGrid">
+        <article class="gallery-card" data-tags="cut">
+          <div class="style-art"><svg viewBox="0 0 200 140" role="img" aria-label="레이어드 미디엄 컷 예시 일러스트 — 긴 머리에서 어깨 길이로 정리한 모습"><rect width="200" height="140" fill="#f2e7dc"/><circle cx="100" cy="66" r="26" fill="#f4cfae"/><path d="M74 60 C70 30 130 30 126 60 L122 74 L78 74 Z" fill="#d9b38c"/><path d="M62 132 C58 88 76 68 100 68 C124 68 142 88 138 132 Z" fill="#b98f67"/><rect x="88" y="72" width="24" height="14" rx="7" fill="#f4cfae"/><circle cx="90" cy="64" r="2.4" fill="#4a3f38"/><circle cx="110" cy="64" r="2.4" fill="#4a3f38"/></svg></div>
+          <div class="gallery-body"><span class="gallery-tag">커트</span><h3>레이어드 미디엄 컷</h3><p>어깨~가슴 길이 · 약 50분 · 유지 5주</p></div>
+        </article>
+        <article class="gallery-card" data-tags="cut">
+          <div class="style-art"><svg viewBox="0 0 200 140" role="img" aria-label="허쉬 컷 예시 일러스트 — 남성 짧은 머리"><rect width="200" height="140" fill="#ece3d9"/><circle cx="100" cy="68" r="26" fill="#f1c8a4"/><path d="M72 66 C74 34 126 34 128 66 C122 50 78 50 72 66 Z" fill="#5b4738"/><rect x="88" y="74" width="24" height="14" rx="7" fill="#f1c8a4"/><circle cx="90" cy="66" r="2.4" fill="#4a3f38"/><circle cx="110" cy="66" r="2.4" fill="#4a3f38"/></svg></div>
+          <div class="gallery-body"><span class="gallery-tag">커트</span><h3>허쉬 컷</h3><p>옆·뒤 짧게, 위 볼륨 · 약 35분 · 유지 4주</p></div>
+        </article>
+        <article class="gallery-card" data-tags="perm">
+          <div class="style-art"><svg viewBox="0 0 200 140" role="img" aria-label="빌드 펌 예시 일러스트 — 웨이브 들어간 중간 길이 머리"><rect width="200" height="140" fill="#f4e6d6"/><circle cx="100" cy="64" r="25" fill="#f4cfae"/><path d="M66 132 C52 96 60 66 82 64 C88 76 92 76 100 66 C108 76 112 76 118 64 C140 66 148 96 134 132 Z" fill="#c59a6d"/><path d="M70 96 q10 -12 20 0 q10 12 20 0 q10 -12 20 0" fill="none" stroke="#8d6a46" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="62" r="2.4" fill="#4a3f38"/><circle cx="109" cy="62" r="2.4" fill="#4a3f38"/></svg></div>
+          <div class="gallery-body"><span class="gallery-tag">펌</span><h3>빌드 펌</h3><p>미디엄 기준 · 약 2시간 50분 · 유지 3개월</p></div>
+        </article>
+        <article class="gallery-card" data-tags="color">
+          <div class="style-art"><svg viewBox="0 0 200 140" role="img" aria-label="애쉬 브라운 전체 염색 예시 일러스트"><rect width="200" height="140" fill="#efe4d8"/><circle cx="100" cy="64" r="25" fill="#f4cfae"/><path d="M64 132 C58 92 74 66 100 66 C126 66 142 92 136 132 Z" fill="#7a6455"/><rect x="88" y="72" width="24" height="14" rx="7" fill="#f4cfae"/><circle cx="91" cy="62" r="2.4" fill="#4a3f38"/><circle cx="109" cy="62" r="2.4" fill="#4a3f38"/></svg></div>
+          <div class="gallery-body"><span class="gallery-tag">염색</span><h3>애쉬 브라운</h3><p>블랙빈 → 애쉬 브라운 · 약 2시간 20분 · 유지 6주</p></div>
+        </article>
+        <article class="gallery-card" data-tags="bleach">
+          <div class="style-art"><svg viewBox="0 0 200 140" role="img" aria-label="탈색 후 애쉬 그레이 예시 일러스트"><rect width="200" height="140" fill="#efe9e2"/><circle cx="100" cy="64" r="25" fill="#f4cfae"/><path d="M60 132 C54 90 72 64 100 64 C128 64 146 90 140 132 Z" fill="#b9b2a8"/><rect x="88" y="72" width="24" height="14" rx="7" fill="#f4cfae"/><circle cx="91" cy="62" r="2.4" fill="#4a3f38"/><circle cx="109" cy="62" r="2.4" fill="#4a3f38"/></svg></div>
+          <div class="gallery-body"><span class="gallery-tag">탈색</span><h3>탈색 2회 + 애쉬 그레이</h3><p>롱 기준 · 약 4시간 · 유지 4주</p></div>
+        </article>
+        <article class="gallery-card" data-tags="clinic">
+          <div class="style-art"><svg viewBox="0 0 200 140" role="img" aria-label="손상모 클리닉 예시 일러스트 — 윤기 있는 머리결"><rect width="200" height="140" fill="#f6efe6"/><circle cx="100" cy="64" r="25" fill="#f4cfae"/><path d="M66 132 C60 92 76 66 100 66 C124 66 140 92 134 132 Z" fill="#9c7a5c"/><path d="M78 90 q6 8 0 16 M122 90 q-6 8 0 16" stroke="#e8cfae" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="91" cy="62" r="2.4" fill="#4a3f38"/><circle cx="109" cy="62" r="2.4" fill="#4a3f38"/></svg></div>
+          <div class="gallery-body"><span class="gallery-tag">클리닉</span><h3>손상모 클리닉</h3><p>앰플 + 열기기 · 약 50분 · 유지 3주</p></div>
+        </article>
+      </div>
+      <p class="menu-note">* 시술 예시를 그림으로 표현했습니다(예시 일러스트). 실제 모델샷 사진으로 바꿔 사용합니다.</p>
+    </section>
+
+    <!-- 자격·경력·위생 안내 -->
+    <section class="section" id="trust" aria-labelledby="trust-title">
+      <div class="section-head">
+        <span class="kicker">LICENSE &amp; HYGIENE</span>
+        <h2 id="trust-title">자격·경력·위생 안내</h2>
+        <p>머리를 만지는 일이니, 자격과 위생은 먼저 밝힙니다.</p>
+      </div>
+      <ul class="badge-row" aria-label="자격·경력 요약">
+        <li>미용사 면허 3인</li>
+        <li>경력 12년 · 8년 · 6년</li>
+        <li>도구 손님마다 소독</li>
+        <li>타월·가운 매 손님 교체</li>
+      </ul>
+      <div class="cards">
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">✎</div>
+          <div><h3>미용사 면허 보유</h3><p>원장·디자이너 3명 모두 보건복지부 미용사 면허를 가지고 있습니다.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">✦</div>
+          <div><h3>도구는 손님마다 소독</h3><p>가위·빗·클리퍼는 손님마다 세척 후 자외선 소독기에 보관합니다. 타월·가운은 매 손님 교체합니다.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-ico" aria-hidden="true">✓</div>
+          <div><h3>시술 전 상담·가격 확인</h3><p>모발 상태를 보고 예상 시간·금액을 먼저 말씀드립니다. 추가금이 생기는 경우 시술 전에 동의를 받습니다.</p></div>
+        </article>
+      </div>
     </section>
 
     <!-- 예약 폼 -->
@@ -247,7 +442,7 @@ section[id],.section{scroll-margin-top:64px}
       <div class="section-head">
         <span class="kicker">BOOKING</span>
         <h2 id="booking-title">예약·문의</h2>
-        <p>남겨주시면 확인 후 <strong>영업시간 기준 30분 내</strong> 연락드립니다.</p>
+        <p>시술을 고르면 <strong>예상 시간·금액이 자동 합산</strong>됩니다. 남겨주시면 영업시간 기준 30분 내 연락드립니다.</p>
       </div>
 
       <p class="demo-note" id="demoNotice" hidden>지금은 <strong>미리보기 시안</strong>입니다. 실제 접수(구글시트 저장·실시간 알림)는 연결 후 작동하며, 연결되면 이 안내는 사라집니다.</p>
@@ -265,27 +460,34 @@ section[id],.section{scroll-margin-top:64px}
           <p class="field-err" id="err-phone" hidden>연락처를 정확히 입력해 주세요. (예: 010-0000-0000)</p>
         </div>
 
-        <div class="field" data-field="topic">
-          <label for="f-topic">시술 메뉴 <span class="req">*</span></label>
-          <select id="f-topic" name="topic" required>
-            <option value="">선택해 주세요</option>
-            <option value="여성 커트">여성 커트</option>
-            <option value="남성 커트">남성 커트</option>
-            <option value="펌">펌</option>
-            <option value="염색">염색</option>
-            <option value="매직·스트레이트">매직·스트레이트</option>
-            <option value="클리닉">클리닉</option>
-            <option value="상담 후 결정">상담 후 결정</option>
-          </select>
-          <p class="field-err" id="err-topic" hidden>시술 메뉴를 선택해 주세요.</p>
-          <p class="field-hint" id="topicHint">메뉴를 고르면 예상 소요 시간과 시작 금액이 표시됩니다.</p>
+        <div class="field-row">
+          <div class="field" data-field="topic">
+            <label for="f-topic">시술 카테고리 <span class="req">*</span></label>
+            <select id="f-topic" name="topic" required>
+              <option value="">선택해 주세요</option>
+              <option value="커트">커트</option>
+              <option value="펌">펌</option>
+              <option value="염색·탈색">염색·탈색</option>
+              <option value="매직·스트레이트">매직·스트레이트</option>
+              <option value="클리닉">클리닉</option>
+              <option value="상담 후 결정">상담 후 결정</option>
+            </select>
+            <p class="field-err" id="err-topic" hidden>시술 카테고리를 선택해 주세요.</p>
+          </div>
+          <div class="field" data-field="detail">
+            <label for="f-detail">세부 시술 <span class="req">*</span></label>
+            <select id="f-detail" name="detail" required>
+              <option value="">카테고리 먼저 선택</option>
+            </select>
+            <p class="field-err" id="err-detail" hidden>세부 시술을 선택해 주세요.</p>
+          </div>
         </div>
 
         <div class="field-row">
           <div class="field">
             <label for="f-designer">담당 디자이너</label>
             <select id="f-designer" name="designer">
-              <option value="무관">무관</option>
+              <option value="무관">무관 (가능한 디자이너)</option>
               <option value="서윤 원장">서윤 원장</option>
               <option value="하람 디자이너">하람 디자이너</option>
               <option value="유진 디자이너">유진 디자이너</option>
@@ -295,35 +497,45 @@ section[id],.section{scroll-margin-top:64px}
             <label for="f-hair">모발 길이</label>
             <select id="f-hair" name="hair">
               <option value="숏 (어깨 위)">숏 (어깨 위)</option>
-              <option value="미디엄 (어깨~가슴)">미디엄 (어깨~가슴)</option>
-              <option value="롱 (가슴 아래)">롱 (가슴 아래)</option>
-              <option value="모르겠음">모르겠음</option>
+              <option value="미디엄 (어깨~가슴)">미디엄 (어깨~가슴) +20,000원</option>
+              <option value="롱 (가슴 아래)">롱 (가슴 아래) +40,000원</option>
+              <option value="모르겠음">모르겠음 (상담 후 확정)</option>
             </select>
+            <p class="field-hint">기장 추가금은 펌·염색·매직·탈색에 적용됩니다.</p>
           </div>
         </div>
 
-        <div class="field-row">
-          <div class="field" data-field="date">
-            <label for="f-date">희망 날짜</label>
-            <input id="f-date" name="date" type="date">
-            <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
+        <div class="field" data-field="state">
+          <fieldset style="border:0;margin:0;padding:0;min-width:0">
+            <legend>모발·두피 현재 상태 <span class="opt">(복수 선택)</span></legend>
+            <div class="chip-group" id="stateChips">
+              <label class="chip"><input type="checkbox" name="hairState" value="해당 없음" data-exclusive="1"><span>해당 없음</span></label>
+              <label class="chip"><input type="checkbox" name="hairState" value="셀프 염색 이력"><span>셀프 염색 이력</span></label>
+              <label class="chip"><input type="checkbox" name="hairState" value="블랙빈(검은 염색) 이력"><span>블랙빈 이력</span></label>
+              <label class="chip"><input type="checkbox" name="hairState" value="탈색 이력"><span>탈색 이력</span></label>
+              <label class="chip"><input type="checkbox" name="hairState" value="타사 펌·매직 이력"><span>타사 펌·매직 이력</span></label>
+              <label class="chip"><input type="checkbox" name="hairState" value="손상모"><span>손상모</span></label>
+              <label class="chip"><input type="checkbox" name="hairState" value="두피 민감·알레르기"><span>두피 민감·알레르기</span></label>
+            </div>
+            <p class="field-hint">펌·염색 결과에 영향을 주는 이력입니다. 모르면 비워 두셔도 상담 때 함께 확인합니다.</p>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label>옵션 추가 <span class="opt">(해당 시 선택)</span></label>
+          <div class="addon-list" id="addonList">
+            <label class="addon"><input type="checkbox" name="addon" value="클리닉 추가" data-min="40" data-price="60000"><span class="addon-text">클리닉 추가</span><span class="addon-val">+60,000원 · +40분</span></label>
+            <label class="addon"><input type="checkbox" name="addon" value="새치 커버" data-min="20" data-price="15000"><span class="addon-text">새치(뿌리) 커버</span><span class="addon-val">+15,000원 · +20분</span></label>
+            <label class="addon"><input type="checkbox" name="addon" value="탈색 추가" data-min="60" data-price="50000"><span class="addon-text">탈색 추가</span><span class="addon-val">+50,000원 · +60분</span></label>
+            <label class="addon"><input type="checkbox" name="addon" value="커트 추가" data-min="15" data-price="15000"><span class="addon-text">커트 추가(길이 정리)</span><span class="addon-val">+15,000원 · +15분</span></label>
           </div>
-          <div class="field">
-            <label for="f-time">희망 시간</label>
-            <select id="f-time" name="time">
-              <option value="">선택 안 함</option>
-              <option value="10:00">오전 10:00</option>
-              <option value="11:00">오전 11:00</option>
-              <option value="12:00">낮 12:00</option>
-              <option value="13:00">오후 1:00</option>
-              <option value="14:00">오후 2:00</option>
-              <option value="15:00">오후 3:00</option>
-              <option value="16:00">오후 4:00</option>
-              <option value="17:00">오후 5:00</option>
-              <option value="18:00">오후 6:00</option>
-              <option value="19:00">오후 7:00</option>
-            </select>
-          </div>
+        </div>
+
+        <div class="estimate" id="estimateBox" aria-live="polite">
+          <span class="estimate-label">예상 소요시간 · 예상 금액 (자동 합산)</span>
+          <strong class="estimate-value" id="estimateValue">시술 카테고리와 세부 시술을 고르면 표시됩니다</strong>
+          <ul class="estimate-break" id="estimateBreak" hidden></ul>
+          <span class="estimate-note" id="estimateNote">기장 추가금과 옵션을 반영해 계산합니다. 최종 금액은 상담·모발 상태 확인 후 확정합니다.</span>
         </div>
 
         <div class="field-row">
@@ -344,14 +556,66 @@ section[id],.section{scroll-margin-top:64px}
           </div>
         </div>
 
+        <div class="field-row">
+          <div class="field" data-field="date">
+            <label for="f-date">희망 날짜</label>
+            <input id="f-date" name="date" type="date">
+            <p class="field-err" id="err-date" hidden>오늘 이후 날짜를 선택해 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="f-time">희망 시작 시간</label>
+            <select id="f-time" name="time">
+              <option value="">선택 안 함</option>
+              <option value="10:00" data-start="600">오전 10:00</option>
+              <option value="11:00" data-start="660">오전 11:00</option>
+              <option value="12:00" data-start="720">낮 12:00</option>
+              <option value="13:00" data-start="780">오후 1:00</option>
+              <option value="14:00" data-start="840">오후 2:00</option>
+              <option value="15:00" data-start="900">오후 3:00</option>
+              <option value="16:00" data-start="960">오후 4:00</option>
+              <option value="17:00" data-start="1020">오후 5:00</option>
+              <option value="18:00" data-start="1080">오후 6:00</option>
+              <option value="19:00" data-start="1140">오후 7:00</option>
+            </select>
+          </div>
+        </div>
+        <p class="field-hint" id="timeHint">예상 소요시간을 반영해 영업 마감(20:00) 전에 끝나는 시작 시간만 고를 수 있습니다. 토요일은 18:00 마감이라 늦은 시간은 상담 후 확정합니다.</p>
+
+        <div class="field" data-field="photo">
+          <label for="f-photo">요청 스타일 참고 사진 <span class="opt">(선택 · 최대 3장)</span></label>
+          <div class="file-wrap">
+            <input id="f-photo" class="file-native" name="photo" type="file" accept="image/*" multiple>
+            <label class="file-btn" for="f-photo" id="photoBtn">＋ 사진 선택</label>
+            <span class="file-count" id="photoCount">선택한 사진 없음</span>
+          </div>
+          <p class="field-hint">사진 원본은 전송되지 않고 <strong>파일 이름·장수만</strong> 접수됩니다. 담당자가 확인 후 문자로 사진을 다시 요청드립니다.</p>
+          <ul class="photo-preview" id="photoPreview" aria-live="polite"></ul>
+        </div>
+
         <div class="field">
-          <label for="f-msg">요청 내용</label>
-          <textarea id="f-msg" name="message" rows="3" maxlength="1000" placeholder="원하는 스타일(사진 링크도 좋아요), 최근 시술 이력, 두피 상태 등을 적어 주세요."></textarea>
+          <label for="f-msg">요청 스타일 참고 메모</label>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1000" placeholder="원하는 스타일(사진 링크도 좋아요), 앞머리 길이, 평소 손질 방식, 두피 상태 등을 적어 주세요."></textarea>
         </div>
 
         <div class="hp" aria-hidden="true">
           <label for="f-website">웹사이트</label>
           <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent" data-field="policy">
+          <label class="check" for="f-policy">
+            <input id="f-policy" name="policy" type="checkbox" required>
+            <span>[필수] 취소·노쇼 규정과 예약금 안내를 확인했습니다.</span>
+          </label>
+          <details class="consent-detail">
+            <summary>취소·노쇼 규정 보기</summary>
+            <p>· 변경·취소: 시술 전날 18:00까지 무료(전화·문자)</p>
+            <p>· 당일 취소: 다음 예약 시 예약금 10,000원 적용(펌·염색·매직·탈색)</p>
+            <p>· 노쇼(연락 없는 미방문): 다음 예약이 제한될 수 있습니다.</p>
+            <p>· 10분 이상 지각: 시술 시간이 줄거나 다음 순서로 변경될 수 있습니다.</p>
+            <p>· 예약금: 펌·염색·매직·탈색은 10,000원(시술비에서 차감, 당일 취소 시 미환불)</p>
+          </details>
+          <p class="field-err" id="err-policy" hidden>취소·노쇼 규정 확인에 체크해 주세요.</p>
         </div>
 
         <div class="consent" data-field="consent">
@@ -361,7 +625,7 @@ section[id],.section{scroll-margin-top:64px}
           </label>
           <details class="consent-detail">
             <summary>수집 항목·이용 목적·보유 기간 보기</summary>
-            <p>· 수집 항목: 이름, 연락처, 시술 메뉴, 담당 디자이너, 모발 길이, 방문 구분, 희망 날짜·시간, 예약 인원, 요청 내용</p>
+            <p>· 수집 항목: 이름, 연락처, 시술 카테고리·세부 시술, 담당 디자이너, 모발 길이, 모발·두피 현재 상태, 옵션 추가, 방문 구분, 희망 날짜·시간, 예약 인원, 참고 사진 파일 이름, 요청 내용</p>
             <p>· 이용 목적: 예약 확인 및 상담 연락</p>
             <p>· 보유 기간: 예약·상담 완료 후 6개월 이내 파기(법령에 별도 규정이 있는 경우 제외)</p>
             <p>· 동의를 거부할 권리가 있으며, 거부 시 예약·상담 접수가 어렵습니다.</p>
@@ -380,6 +644,39 @@ section[id],.section{scroll-margin-top:64px}
         <p id="doneText">확인 후 30분 내 연락드리겠습니다.</p>
         <button type="button" class="btn btn-ghost btn-block" id="againBtn">다른 예약 남기기</button>
       </div>
+    </section>
+
+    <!-- 취소·노쇼 규정 -->
+    <section class="section" id="policy" aria-labelledby="policy-title">
+      <div class="section-head">
+        <span class="kicker">POLICY</span>
+        <h2 id="policy-title">취소·노쇼 규정</h2>
+        <p>긴 시술은 한 자리를 비워 두는 예약이라, 아래 기준으로 운영합니다.</p>
+      </div>
+      <ul class="policy-list">
+        <li><strong>변경·취소 (무료)</strong><span>시술 전날 18:00까지 전화·문자로 알려주시면 무료입니다.</span></li>
+        <li><strong>당일 취소</strong><span>펌·염색·매직·탈색은 다음 예약 시 예약금 10,000원이 적용됩니다. 커트·클리닉은 다음 예약이 제한될 수 있습니다.</span></li>
+        <li><strong>노쇼 (연락 없는 미방문)</strong><span>다음 예약이 제한될 수 있으며, 예약금은 환불되지 않습니다.</span></li>
+        <li><strong>지각 (10분 이상)</strong><span>시술 시간이 줄어들거나 다음 순서로 변경될 수 있습니다. 2시간 이상 시술은 지각 시 다음 날짜로 미뤄질 수 있습니다.</span></li>
+        <li><strong>예약금</strong><span>펌·염색·매직·탈색은 예약금 10,000원(당일 시술비에서 차감). 시술 전날 18:00 전 취소 시 전액 환불, 당일 취소·노쇼 시 미환불.</span></li>
+      </ul>
+    </section>
+
+    <!-- 첫 방문 주의사항 -->
+    <section class="section" id="first-visit" aria-labelledby="first-title">
+      <div class="section-head">
+        <span class="kicker">FIRST VISIT</span>
+        <h2 id="first-title">첫 방문 전 체크리스트</h2>
+        <p>처음 오시는 분이면 아래만 챙겨 주세요. 상담에 20분을 더 넉넉하게 잡습니다.</p>
+      </div>
+      <ul class="check-list">
+        <li>원하는 스타일 사진을 1~2장 준비해 주세요(예약 메모에 링크를 적어도 됩니다).</li>
+        <li>최근 6개월 안의 셀프 염색·블랙빈·타사 펌 이력을 미리 알려 주세요. 결과와 시간이 달라집니다.</li>
+        <li>펌·염색 전날은 미온수로 가볍게 씻고, 컨디셔너·헤어오일은 생략해 주세요.</li>
+        <li>두피가 민감하거나 임신 중이거나 알레르기가 있으면 예약 메모에 적어 주세요.</li>
+        <li>2시간 이상 시술 전에는 식사하고 오시는 것을 권합니다. 간단한 음료를 드립니다.</li>
+        <li>예약 시간보다 5~10분 일찍 오시면 상담을 더 여유 있게 받을 수 있습니다.</li>
+      </ul>
     </section>
 
     <!-- 오시는 길 -->
@@ -451,7 +748,7 @@ section[id],.section{scroll-margin-top:64px}
   <footer class="footer">
     <div class="biz">
       <strong>무드 헤어</strong>
-      <span>대표 ○○○ · 사업자등록번호 000-00-00000</span>
+      <span>대표 ○○○ · 사업자등록번호 000-00-00000 · 미용사 면허 보유</span>
       <span>서울 마포구 동교로 00, 2층 · 02-000-0000</span>
     </div>
     <p class="copy">© 2026 무드 헤어</p>
@@ -473,21 +770,52 @@ section[id],.section{scroll-margin-top:64px}
   var FORM_ENDPOINT = '';
   var DEMO_LATENCY_MS = 450;
   var STORAGE_KEY = 'smb-booking-demo-submissions';
+  var CLOSE_MIN = 20 * 60; /* 평일 마감 20:00 */
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   /* =====================================================================
-     [교체] 메뉴별 예상 소요 시간·시작 금액 — 실제 메뉴판에 맞게 바꾸세요.
+     [교체] 시술 카테고리 → 세부 시술(소요 분·가격·유지기간·기장 추가금 적용 여부)
+     price 는 '부터' 금액입니다. quoteOnly: true 면 상담 후 결정.
      ===================================================================== */
-  var MENU_HINT = {
-    '여성 커트': '예상 40분 · 30,000원 (샴푸·드라이 포함)',
-    '남성 커트': '예상 30분 · 22,000원 (샴푸 포함)',
-    '펌': '예상 2시간 30분 · 120,000원부터 (모발 길이에 따라 추가)',
-    '염색': '예상 2시간 · 110,000원부터 (길이·새치 정도에 따라 추가)',
-    '매직·스트레이트': '예상 3시간 · 150,000원부터 (모발 길이에 따라 추가)',
-    '클리닉': '예상 50분 · 60,000원부터 (손상도에 따라 선택)',
-    '상담 후 결정': '상담 후 메뉴와 시간을 정합니다. 20분 정도 여유를 두고 방문해 주세요.'
+  var MENU = {
+    '커트': [
+      { label: '여성 커트', min: 50, price: 30000, keep: '4~6주', from: false },
+      { label: '남성 커트', min: 35, price: 22000, keep: '3~5주', from: false },
+      { label: '앞머리 정리', min: 15, price: 8000, keep: '2~3주', from: false }
+    ],
+    '펌': [
+      { label: '펌 (기본)', min: 150, price: 120000, keep: '2~4개월', length: true },
+      { label: '디지털 펌', min: 180, price: 160000, keep: '3~5개월', length: true },
+      { label: '셋팅 펌', min: 130, price: 110000, keep: '2~3개월', length: true },
+      { label: '남성 펌', min: 60, price: 60000, keep: '1~2개월' }
+    ],
+    '염색·탈색': [
+      { label: '염색 (전체)', min: 120, price: 110000, keep: '1.5~2개월', length: true },
+      { label: '뿌리 염색', min: 60, price: 60000, keep: '4~6주', from: false },
+      { label: '탈색 1회', min: 120, price: 120000, keep: '4~6주', length: true },
+      { label: '탈색 2회', min: 180, price: 200000, keep: '4~6주', length: true }
+    ],
+    '매직·스트레이트': [
+      { label: '매직·스트레이트', min: 180, price: 150000, keep: '6~12개월', length: true },
+      { label: '볼륨 매직', min: 210, price: 180000, keep: '6~12개월', length: true }
+    ],
+    '클리닉': [
+      { label: '클리닉', min: 50, price: 60000, keep: '3~4주' },
+      { label: '두피 클리닉', min: 40, price: 50000, keep: '2~3주', from: false }
+    ],
+    '상담 후 결정': [
+      { label: '상담 후 결정', min: 20, price: 0, keep: '—', quoteOnly: true }
+    ]
+  };
+
+  /* 기장 추가금 — 펌·염색·매직·탈색에만 적용 */
+  var LENGTH_EXTRA = {
+    '숏 (어깨 위)': { min: 0, price: 0, label: '숏' },
+    '미디엄 (어깨~가슴)': { min: 20, price: 20000, label: '미디엄' },
+    '롱 (가슴 아래)': { min: 40, price: 40000, label: '롱' },
+    '모르겠음': { min: 0, price: 0, label: '기장 미정', unknown: true }
   };
 
   /* 1. 지도·전화 링크 */
@@ -514,18 +842,7 @@ section[id],.section{scroll-margin-top:64px}
   var demoNotice = $('#demoNotice');
   if (isDemo && demoNotice) demoNotice.hidden = false;
 
-  /* 3. 메뉴 안내 문구 */
-  var topicSelect = $('#f-topic');
-  var topicHint = $('#topicHint');
-  var DEFAULT_HINT = topicHint ? topicHint.textContent : '';
-  if (topicSelect && topicHint) {
-    topicSelect.addEventListener('change', function () {
-      var text = MENU_HINT[topicSelect.value];
-      topicHint.textContent = text || DEFAULT_HINT;
-    });
-  }
-
-  /* 4. 희망 날짜 최소값 */
+  /* 3. 날짜 최소값 */
   var dateInput = $('#f-date');
   function todayStr() {
     var d = new Date();
@@ -533,7 +850,241 @@ section[id],.section{scroll-margin-top:64px}
   }
   if (dateInput) dateInput.min = todayStr();
 
-  /* 5. 제출 */
+  /* 4. 시술 카테고리 → 세부 시술 / 합산 계산 */
+  var topicSelect = $('#f-topic');
+  var detailSelect = $('#f-detail');
+  var hairSelect = $('#f-hair');
+  var estimateValue = $('#estimateValue');
+  var estimateBreak = $('#estimateBreak');
+  var timeSelect = $('#f-time');
+  var timeHint = $('#timeHint');
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function durText(mins) {
+    if (!mins) return '0분';
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (h && m) return h + '시간 ' + m + '분';
+    if (h) return h + '시간';
+    return m + '분';
+  }
+  function hm(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+
+  function fillDetail() {
+    if (!detailSelect) return;
+    var list = MENU[topicSelect.value] || [];
+    detailSelect.innerHTML = '';
+    if (!list.length) {
+      var ph = document.createElement('option');
+      ph.value = ''; ph.textContent = '카테고리 먼저 선택';
+      detailSelect.appendChild(ph);
+      return;
+    }
+    list.forEach(function (item, i) {
+      var o = document.createElement('option');
+      o.value = item.label;
+      o.textContent = item.label + ' · 약 ' + durText(item.min) + (item.quoteOnly ? '' : ' · ' + won(item.price) + (item.from === false ? '' : '~'));
+      o.setAttribute('data-index', String(i));
+      detailSelect.appendChild(o);
+    });
+  }
+
+  function selectedDetail() {
+    var list = MENU[topicSelect.value] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].label === detailSelect.value) return list[i];
+    return null;
+  }
+
+  function selectedAddons() {
+    return $$('#addonList input[type=checkbox]:checked').map(function (el) {
+      return { label: el.value, min: Number(el.getAttribute('data-min') || 0), price: Number(el.getAttribute('data-price') || 0) };
+    });
+  }
+
+  function stateList() {
+    return $$('#stateChips input:checked').map(function (el) { return el.value; });
+  }
+
+  function computeEstimate() {
+    var detail = selectedDetail();
+    var len = LENGTH_EXTRA[hairSelect ? hairSelect.value : ''] || LENGTH_EXTRA['숏 (어깨 위)'];
+    var addons = selectedAddons();
+    var addonMin = addons.reduce(function (s, a) { return s + a.min; }, 0);
+    var addonPrice = addons.reduce(function (s, a) { return s + a.price; }, 0);
+
+    if (!topicSelect.value || !detail) {
+      return { ready: false, minutes: 0, price: 0, lines: [], text: '시술 카테고리와 세부 시술을 고르면 표시됩니다', dur: '' };
+    }
+    if (detail.quoteOnly) {
+      var m0 = detail.min + addonMin;
+      return {
+        ready: true, quoteOnly: true, minutes: m0, price: null,
+        lines: [{ k: '상담 후 결정', v: '약 ' + durText(m0) + ' 기준' }].concat(addons.map(function (a) { return { k: a.label, v: '+' + durText(a.min) + ' · +' + won(a.price) }; })),
+        text: '상담 후 메뉴·시간 결정 (기본 상담 약 ' + durText(m0) + ')'
+      };
+    }
+    var minutes = detail.min + addonMin;
+    var price = detail.price + addonPrice;
+    var openEnded = detail.from !== false; /* 메뉴 가격이 '부터' 금액인지 */
+    var lines = [{ k: detail.label, v: won(detail.price) + (openEnded ? '~' : '') }];
+    if (detail.length) {
+      minutes += len.min;
+      price += len.price;
+      if (len.price > 0) lines.push({ k: '기장 ' + len.label, v: '+' + won(len.price) + ' · +' + durText(len.min) });
+      if (len.unknown) openEnded = true;
+    }
+    addons.forEach(function (a) {
+      lines.push({ k: a.label, v: '+' + won(a.price) + ' · +' + durText(a.min) });
+    });
+    return {
+      ready: true, minutes: minutes, price: price, from: openEnded, lines: lines,
+      text: '예상 ' + durText(minutes) + ' · ' + won(price) + (openEnded ? '~' : ''),
+      dur: durText(minutes)
+    };
+  }
+
+  function updateSlots(est) {
+    if (!timeSelect) return;
+    var chosen = timeSelect.value;
+    var chosenDisabled = false;
+    $$('option', timeSelect).forEach(function (o, i) {
+      if (i === 0) return;
+      var start = Number(o.getAttribute('data-start') || 0);
+      if (!o.getAttribute('data-label')) o.setAttribute('data-label', o.textContent);
+      var label = o.getAttribute('data-label');
+      var end = start + (est.minutes || 0);
+      var over = est.ready && est.minutes > 0 && end > CLOSE_MIN;
+      o.disabled = over;
+      o.textContent = over ? label + ' (마감 전 종료 불가)' : label;
+      if (over && chosen === o.value) chosenDisabled = true;
+    });
+    if (chosenDisabled) { timeSelect.value = ''; chosen = ''; }
+    if (timeHint) {
+      if (!est.ready) {
+        timeHint.textContent = '예상 소요시간을 반영해 영업 마감(20:00) 전에 끝나는 시작 시간만 고를 수 있습니다. 토요일은 18:00 마감이라 늦은 시간은 상담 후 확정합니다.';
+      } else if (chosen) {
+        var opt = timeSelect.options[timeSelect.selectedIndex];
+        var start = Number(opt.getAttribute('data-start') || 0);
+        timeHint.textContent = chosen + ' 시작 → 예상 ' + hm(start + est.minutes) + ' 종료 (' + est.dur + ' 소요, 영업 마감 20:00 기준).';
+      } else {
+        timeHint.textContent = '예상 ' + est.dur + ' 시술입니다. 마감(20:00) 전에 끝나지 않는 시작 시간은 아래에서 고를 수 없습니다.';
+      }
+    }
+  }
+
+  function updateEstimate() {
+    if (!estimateValue) return;
+    var est = computeEstimate();
+    estimateValue.textContent = est.text;
+    if (estimateBreak) {
+      estimateBreak.innerHTML = '';
+      if (est.ready && est.lines && est.lines.length) {
+        est.lines.forEach(function (l) {
+          var li = document.createElement('li');
+          var s = document.createElement('span'); s.textContent = l.k;
+          var b = document.createElement('b'); b.textContent = l.v;
+          li.appendChild(s); li.appendChild(b);
+          estimateBreak.appendChild(li);
+        });
+        estimateBreak.hidden = false;
+      } else {
+        estimateBreak.hidden = true;
+      }
+    }
+    updateSlots(est);
+  }
+
+  if (topicSelect && detailSelect) {
+    topicSelect.addEventListener('change', function () { fillDetail(); updateEstimate(); });
+    detailSelect.addEventListener('change', updateEstimate);
+  }
+  if (hairSelect) hairSelect.addEventListener('change', updateEstimate);
+  $$('#addonList input[type=checkbox]').forEach(function (el) { el.addEventListener('change', updateEstimate); });
+  if (timeSelect) timeSelect.addEventListener('change', function () { updateEstimate(); });
+
+  /* 5. 모발·두피 현재 상태 칩 — '해당 없음'은 단독 선택 */
+  $$('#stateChips input[type=checkbox]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      if (el.checked && el.getAttribute('data-exclusive')) {
+        $$('#stateChips input[type=checkbox]').forEach(function (o) { if (o !== el) o.checked = false; });
+      } else if (el.checked) {
+        var ex = $('#stateChips input[data-exclusive]');
+        if (ex) ex.checked = false;
+      }
+    });
+  });
+
+  /* 6. 스타일 갤러리 필터 */
+  var filterButtons = $$('#galleryFilter .filter-btn');
+  var galleryCards = $$('#galleryGrid .gallery-card');
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      filterButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      galleryCards.forEach(function (card) {
+        var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        card.hidden = !(f === 'all' || tags.indexOf(f) >= 0);
+      });
+    });
+  });
+
+  /* 7. 디자이너 카드에서 바로 지정 */
+  $$('.pick-designer').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-designer');
+      var sel = $('#f-designer');
+      if (sel) {
+        sel.value = name;
+        $('#booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        sel.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  /* 8. 참고 사진 미리보기 (원본 전송 없이 파일 이름·장수만 기록) */
+  var photoInput = $('#f-photo');
+  var photoPreview = $('#photoPreview');
+  var photoBtn = $('#photoBtn');
+  var photoCount = $('#photoCount');
+  var PHOTO_MAX = 3;
+
+  function clearPreview() {
+    if (!photoPreview) return;
+    $$('img', photoPreview).forEach(function (img) {
+      if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
+    });
+    photoPreview.textContent = '';
+  }
+  function photoSummary() {
+    if (!photoInput || !photoInput.files || !photoInput.files.length) return '';
+    var names = Array.prototype.slice.call(photoInput.files, 0, PHOTO_MAX).map(function (f) { return f.name; });
+    return photoInput.files.length + '장' + (names.length ? ' (' + names.join(', ') + (photoInput.files.length > PHOTO_MAX ? ' 외' : '') + ')' : '');
+  }
+  if (photoInput && photoPreview) {
+    photoInput.addEventListener('change', function () {
+      clearPreview();
+      var files = Array.prototype.slice.call(photoInput.files || []).slice(0, PHOTO_MAX);
+      files.forEach(function (file) {
+        if (!/^image\//.test(file.type)) return;
+        var li = document.createElement('li');
+        var img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name + ' 미리보기';
+        var name = document.createElement('span');
+        name.className = 'file-name';
+        name.textContent = file.name;
+        li.appendChild(img); li.appendChild(name);
+        photoPreview.appendChild(li);
+      });
+      var total = (photoInput.files || []).length;
+      if (photoCount) photoCount.textContent = total ? total + '장 선택됨' : '선택한 사진 없음';
+      if (photoBtn) photoBtn.textContent = total ? '＋ 다시 선택' : '＋ 사진 선택';
+    });
+  }
+
+  /* 9. 페이로드 생성(buildPayload) — Apps Script 13열 호환 */
   var form = $('#bookingForm');
   var doneBox = $('#formDone');
   var doneText = $('#doneText');
@@ -555,21 +1106,50 @@ section[id],.section{scroll-margin-top:64px}
   function makeId() {
     return 'sub-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
   }
-  function collect() {
+
+  function buildPayload() {
+    var cat = topicSelect ? topicSelect.value : '';
+    var detail = detailSelect ? detailSelect.value : '';
+    var est = computeEstimate();
+    var addons = selectedAddons().map(function (a) { return a.label; });
+    var states = stateList();
+    var hair = hairSelect ? hairSelect.value : '';
+    var designer = $('#f-designer') ? $('#f-designer').value : '';
+    var photo = photoSummary();
+    var date = ($('#f-date').value || '').trim();
+    var time = $('#f-time').value || '';
+    var message = ($('#f-msg').value || '').trim();
+    var summaryParts = [];
+    if (cat) summaryParts.push('시술=' + cat + (detail ? ' · ' + detail : ''));
+    if (designer) summaryParts.push('담당=' + designer);
+    if (hair && cat !== '커트' && cat !== '상담 후 결정') summaryParts.push('기장=' + hair.replace(/\s*\(.*\)/, ''));
+    if (states.length) summaryParts.push('모발 상태=' + states.join(', '));
+    if (addons.length) summaryParts.push('옵션=' + addons.join(', '));
+    if (est.ready) summaryParts.push('예상=' + est.text.replace(/^예상 /, ''));
+    if (photo) summaryParts.push('사진=' + photo.replace(/\s*\(.*\)$/, ''));
     return {
       submissionId: makeId(),
       name: ($('#f-name').value || '').trim(),
       phone: ($('#f-phone').value || '').trim(),
-      topic: $('#f-topic').value || '',
-      designer: $('#f-designer').value || '',
-      hair: $('#f-hair').value || '',
-      date: ($('#f-date').value || '').trim(),
-      time: $('#f-time').value || '',
+      topic: cat ? (detail ? cat + ' · ' + detail : cat) : '',
+      category: cat,
+      detail: detail,
+      designer: designer,
+      hair: hair,
+      hairState: states.join(', '),
+      addons: addons.join(', '),
+      duration: est.ready ? est.dur || Math.round(est.minutes) + '분' : '',
+      estimate: est.ready ? est.text : '',
+      date: date,
+      time: time,
       visit: $('#f-visit').value || '',
       people: $('#f-people').value || '',
-      message: ($('#f-msg').value || '').trim(),
+      photo: photo,
+      message: message,
       consent: $('#f-consent').checked === true,
+      policy: $('#f-policy').checked === true,
       website: ($('#f-website').value || '').trim(),
+      extra: summaryParts.join(' / '),
       elapsedMs: Date.now() - loadedAt,
       page: window.location.href.slice(0, 200),
       referrer: document.referrer ? document.referrer.slice(0, 200) : ''
@@ -582,7 +1162,7 @@ section[id],.section{scroll-margin-top:64px}
     if (!wrap || !err) return;
     wrap.classList.toggle('has-error', !!show);
     err.hidden = !show;
-    var input = wrap.querySelector('input, select, textarea');
+    var input = wrap.querySelector('input:not([type=hidden]), select, textarea');
     if (input) input.setAttribute('aria-invalid', show ? 'true' : 'false');
   }
 
@@ -596,7 +1176,9 @@ section[id],.section{scroll-margin-top:64px}
     check('name', data.name.length >= 1);
     check('phone', validPhone(data.phone));
     check('topic', data.topic !== '');
+    check('detail', data.detail !== '');
     check('date', !data.date || data.date >= todayStr());
+    check('policy', data.policy);
     check('consent', data.consent);
     if (first) {
       var el = $('[data-field="' + first + '"] input, [data-field="' + first + '"] select');
@@ -608,7 +1190,7 @@ section[id],.section{scroll-margin-top:64px}
   function saveDemo(data) {
     try {
       var prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || '[]');
-      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date });
+      prev.unshift({ at: new Date().toISOString(), name: data.name, phone: data.phone, topic: data.topic, date: data.date, time: data.time });
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prev.slice(0, 5)));
     } catch (e) { /* 저장 실패해도 시연에는 지장 없음 */ }
   }
@@ -646,6 +1228,14 @@ section[id],.section{scroll-margin-top:64px}
     });
   }
 
+  /* submitBooking — 데모 모드면 지연 후 완료, 실제 모드면 Apps Script로 전송 */
+  function submitBooking(payload) {
+    if (isDemo) {
+      return new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); });
+    }
+    return send(FORM_ENDPOINT, payload);
+  }
+
   function showDone(data, pending) {
     form.hidden = true;
     doneBox.hidden = false;
@@ -666,10 +1256,11 @@ section[id],.section{scroll-margin-top:64px}
       e.preventDefault();
       if (submitting) return;
 
-      var data = collect();
+      var data = buildPayload();
+      window.__lastBookingPayload = data;
       formStatus.textContent = '';
       formStatus.classList.remove('is-error');
-      ['name', 'phone', 'topic', 'date', 'consent'].forEach(function (f) { setError(f, false); });
+      ['name', 'phone', 'topic', 'detail', 'date', 'policy', 'consent'].forEach(function (f) { setError(f, false); });
 
       if (!validate(data)) return;
       if (data.website) { showDone(data); return; }
@@ -678,11 +1269,7 @@ section[id],.section{scroll-margin-top:64px}
       submitBtn.disabled = true;
       submitBtn.textContent = '접수 중…';
 
-      var job = isDemo
-        ? new Promise(function (resolve) { setTimeout(resolve, DEMO_LATENCY_MS); })
-        : send(FORM_ENDPOINT, data);
-
-      job.then(function (result) {
+      submitBooking(data).then(function (result) {
         if (isDemo) saveDemo(data);
         showDone(data, !!(result && result.pending));
       }).catch(function (err) {
@@ -707,7 +1294,11 @@ section[id],.section{scroll-margin-top:64px}
       form.hidden = false;
       doneBox.hidden = true;
       formStatus.textContent = '';
-      if (topicHint) topicHint.textContent = DEFAULT_HINT;
+      clearPreview();
+      if (photoCount) photoCount.textContent = '선택한 사진 없음';
+      if (photoBtn) photoBtn.textContent = '＋ 사진 선택';
+      fillDetail();
+      updateEstimate();
       if (dateInput) dateInput.min = todayStr();
       loadedAt = Date.now();
       var first = $('#f-name');
@@ -716,7 +1307,7 @@ section[id],.section{scroll-margin-top:64px}
     });
   }
 
-  /* 6. 예약 폼이 보이면 하단 고정 버튼 숨김 */
+  /* 10. 예약 폼이 보이면 하단 고정 버튼 숨김 */
   var ctaBar = $('#ctaBar');
   var booking = $('#booking');
   if (ctaBar && booking && 'IntersectionObserver' in window) {
@@ -725,6 +1316,10 @@ section[id],.section{scroll-margin-top:64px}
     }, { threshold: 0.28 });
     io.observe(booking);
   }
+
+  /* 초기화 */
+  fillDetail();
+  updateEstimate();
 })();
 </script>
 </body>
