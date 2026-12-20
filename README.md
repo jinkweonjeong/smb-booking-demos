@@ -20,14 +20,14 @@ smb-booking-demos/
 │   ├── cleaning-interior.html [G6 v2] 방문 청소·이사·가전·방역 — 맑은공간 홈케어 (불광동)
 │   ├── renovation-repair.html [G7 v2 신규] 시공·수리·인테리어 — 바른시공 (영등포 당산동)
 │   └── assets/                히어로·상세 사진 9장(AI 생성 예시 — 실제 매장 아님) + PretendardVariable.woff2(OFL)
-├── stay-leisure.html        [G5] 숙박·레저 — 물결재 독채펜션 (정인우 피클 · 수정 없이 링크만)
-├── education-pro.html       [G8] 교육·학원·상담·전문직 — 한빛 입시·보습학원 / 한빛 세무·법률·노무 (정인우 피클)
-├── pet-care.html            [G9] 펫·돌봄 — 포롱 케어 (정인우 피클)
-├── wedding-custom.html      [G10] 웨딩·이벤트·촬영·주문제작 — 하루결 스튜디오 (정인우 피클)
-└── clinic-health.html       [G11] 병의원·건강 — 늘봄의원 (정인우 피클)
+├── stay-leisure.html        [G5] 숙박·레저 — 물결재 독채펜션 (피클 G · 수정 없이 링크만)
+├── education-pro.html       [G8] 교육·학원·상담·전문직 — 한빛 입시·보습학원 / 한빛 세무·법률·노무 (피클 G)
+├── pet-care.html            [G9] 펫·돌봄 — 포롱 케어 (피클 G)
+├── wedding-custom.html      [G10] 웨딩·이벤트·촬영·주문제작 — 하루결 스튜디오 (피클 G)
+└── clinic-health.html       [G11] 병의원·건강 — 늘봄의원 (피클 G)
 ```
 
-- 루트의 5개 파일(`stay-leisure.html`·`education-pro.html`·`pet-care.html`·`wedding-custom.html`·`clinic-health.html`)은 **정인우 피클이 만든 신규 5개 그룹 데모**(커밋 `2e55522`)이며, 이 저장소의 2차 작업에서는 **파일을 수정하지 않고 `index.html`에서 링크로만 연결**했습니다.
+- 루트의 5개 파일(`stay-leisure.html`·`education-pro.html`·`pet-care.html`·`wedding-custom.html`·`clinic-health.html`)은 **피클 G가 만든 신규 5개 그룹 데모**(커밋 `2e55522`)이며, 이 저장소의 2차 작업에서는 **파일을 수정하지 않고 `index.html`에서 링크로만 연결**했습니다.
 - `demos/` 7종은 `AI-Gathering` → `smb-landing-booking-kit/demos/` 의 최신본을 그대로 복사하고, 배포 주소 기준 URL(canonical·og:url·og:image·twitter:image·JSON-LD url)만 바꾼 것입니다.
 
 ## v2 2차 리뉴얼에서 달라진 점 (2026-12-19)
@@ -51,13 +51,13 @@ smb-booking-demos/
   - `https://jinkweonjeong.github.io/smb-booking-demos/demos/pilates-pt.html` (G2)
   - `https://jinkweonjeong.github.io/smb-booking-demos/demos/workshop-class.html` (G3)
   - `https://jinkweonjeong.github.io/smb-booking-demos/demos/dining-rental.html` (G4)
-  - `https://jinkweonjeong.github.io/smb-booking-demos/stay-leisure.html` (G5 · 정인우 피클)
+  - `https://jinkweonjeong.github.io/smb-booking-demos/stay-leisure.html` (G5 · 피클 G)
   - `https://jinkweonjeong.github.io/smb-booking-demos/demos/cleaning-interior.html` (G6)
   - `https://jinkweonjeong.github.io/smb-booking-demos/demos/renovation-repair.html` (G7)
-  - `https://jinkweonjeong.github.io/smb-booking-demos/education-pro.html` (G8 · 정인우 피클)
-  - `https://jinkweonjeong.github.io/smb-booking-demos/pet-care.html` (G9 · 정인우 피클)
-  - `https://jinkweonjeong.github.io/smb-booking-demos/wedding-custom.html` (G10 · 정인우 피클)
-  - `https://jinkweonjeong.github.io/smb-booking-demos/clinic-health.html` (G11 · 정인우 피클)
+  - `https://jinkweonjeong.github.io/smb-booking-demos/education-pro.html` (G8 · 피클 G)
+  - `https://jinkweonjeong.github.io/smb-booking-demos/pet-care.html` (G9 · 피클 G)
+  - `https://jinkweonjeong.github.io/smb-booking-demos/wedding-custom.html` (G10 · 피클 G)
+  - `https://jinkweonjeong.github.io/smb-booking-demos/clinic-health.html` (G11 · 피클 G)
 - GitHub Pages는 이 저장소의 `main` 브랜치 `/ (root)`를 그대로 배포합니다. 2026-12-19 Pages 활성화되어 위 주소가 열립니다.
 - 각 데모의 `canonical`·`og:url`·`og:image`·`twitter:image`와 JSON-LD `url`은 위 주소 기준으로 맞춰 두었습니다.
   저장소 이름을 바꾸면 `demos/*.html`과 `index.html`에서 `https://jinkweonjeong.github.io/smb-booking-demos` 부분을 같은 방식으로 바꿉니다.
@@ -87,7 +87,7 @@ python3 tools/qa_hub.py --shots /tmp/hub-shots   # 스크린샷도 저장
 
 - 12개 데모의 상호·주소·전화·가격·시간표·메뉴는 **모두 예시**입니다. 실제 매장 정보가 아닙니다.
 - 사진은 AI로 만든 예시 이미지이고, 일부 갤러리·사례·히어로(G7)·클래스 완성품(G3)·룸 그림(G4)은 예시 일러스트입니다(실제 매장 아님).
-- 정인우 피클의 루트 5개 데모(`stay-leisure`·`education-pro`·`pet-care`·`wedding-custom`·`clinic-health`)는 내용을 바꾸지 않고, 2026-12-20 검수 보완 공통분(`form method="post"`·`localStorage` 저장 제거·휴무/영업시간 하드 차단)만 적용했습니다.
+- 피클 G의 루트 5개 데모(`stay-leisure`·`education-pro`·`pet-care`·`wedding-custom`·`clinic-health`)는 내용을 바꾸지 않고, 2026-12-20 검수 보완 공통분(`form method="post"`·`localStorage` 저장 제거·휴무/영업시간 하드 차단)만 적용했습니다.
 - 모든 페이지는 `noindex, nofollow`입니다. 시안이므로 검색에 노출하지 않습니다.
 - 예약 폼은 데모 모드입니다 — 빈 제출 오류·완료 화면까지 동작하지만 **접수 내용은 어디에도 저장·전송되지 않습니다**(2026-12-20: `localStorage` 최근 5건 저장 제거 · `dining-rental` 중복 확인만 같은 탭 `sessionStorage`에 룸·날짜·시간을 임시 기억). 폼은 `method="post"`라 스크립트가 꺼져 있어도 입력값이 주소창 URL에 실리지 않습니다.
 - **하드 차단(2026-12-20 검수 보완)**: 휴무일(진료과별 휴진일·일·월 휴무·월요일 휴무), 영업 종료를 넘는 종료 시각·시간대, 오늘 이미 지난 시간, 정원 마감·정원 밖 인원은 경고가 아니라 접수되지 않습니다(사장님 확인 후 확정하는 구조는 유지, 같은 룸·날짜·시간대 중복만 경고).
